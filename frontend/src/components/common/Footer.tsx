@@ -2,124 +2,74 @@
 
 import * as React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import {
-  GithubLogo,
-  TwitterLogo,
-  LinkedinLogo,
-  ArrowUpRight,
-} from "@phosphor-icons/react";
+import { PixelLogo } from "./PixelLogo";
 
 export function Footer() {
   return (
-    <footer className="w-full border-t border-neutral-800/80 bg-zinc-950 text-neutral-400 pt-16 pb-12">
-      <div className="max-w-6xl mx-auto px-4">
-        {/* Main Footer Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-neutral-800/80">
-          {/* Brand Column (6 cols) */}
-          <div className="md:col-span-6 space-y-3">
-            {/* Brand Logo & Name */}
-            <Link href="/" className="inline-flex items-center gap-2 group">
-              <Image
-                src="/logo.png"
-                alt="Prospail"
-                width={24}
-                height={24}
-                className="w-6 h-6 rounded object-contain transition-transform group-hover:scale-105"
-              />
-              <span className="text-sm font-medium tracking-tight text-white">
-                Prospail
-              </span>
+    <footer className="w-full border-t border-white/[0.06] py-16 md:py-24 px-[3%] bg-[#0A0B0D]">
+      <div className="max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-start md:items-end justify-between gap-12">
+        {/* LEFT: Navigation Links & Legal */}
+        <div className="flex flex-col gap-8">
+          {/* Main Navigation Links */}
+          <div className="flex flex-wrap items-center gap-6 sm:gap-8 text-sm text-[#EDEFF0]/75 font-normal">
+            <a
+              href="#pipeline"
+              className="hover:text-[#FFFFFF] transition-colors focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
+            >
+              Pipeline
+            </a>
+            <a
+              href="#dashboard"
+              className="hover:text-[#FFFFFF] transition-colors focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
+            >
+              System
+            </a>
+            <a
+              href="#faq"
+              className="hover:text-[#FFFFFF] transition-colors focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
+            >
+              Inquiries
+            </a>
+            <Link
+              href="/login"
+              className="hover:text-[#FFFFFF] transition-colors focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
+            >
+              Sign in
             </Link>
-
-            <p className="text-xs text-neutral-400 max-w-sm leading-relaxed font-normal tracking-tight">
-              Autonomous outbound intelligence, vector-grounded account research, and real-time signal enrichment designed for modern revenue organizations.
-            </p>
-
-            {/* Social Icons */}
-            <div className="flex items-center gap-3 pt-2 text-neutral-400">
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="hover:text-white transition-colors"
-              >
-                <GithubLogo className="w-4 h-4" />
-              </a>
-              <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Twitter"
-                className="hover:text-white transition-colors"
-              >
-                <TwitterLogo className="w-4 h-4" />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="hover:text-white transition-colors"
-              >
-                <LinkedinLogo className="w-4 h-4" />
-              </a>
-            </div>
           </div>
 
-          {/* Links Column 1: Platform */}
-          <div className="md:col-span-3 space-y-2.5">
-            <span className="text-xs font-medium tracking-tight text-white block">
-              Product
-            </span>
-            <ul className="space-y-2 text-xs text-neutral-400 font-normal tracking-tight">
-              <li>
-                <a href="#demo" className="hover:text-white transition-colors flex items-center gap-1">
-                  <span>Interactive Engine</span>
-                  <ArrowUpRight className="w-3 h-3 text-neutral-500" />
-                </a>
-              </li>
-              <li>
-                <a href="#features" className="hover:text-white transition-colors flex items-center gap-1">
-                  <span>Capabilities</span>
-                  <ArrowUpRight className="w-3 h-3 text-neutral-500" />
-                </a>
-              </li>
-              <li>
-                <a href="/dashboard" className="hover:text-white transition-colors">
-                  Signal Research Console
-                </a>
-              </li>
-              <li>
-                <a href="/login" className="hover:text-white transition-colors">
-                  Sign In
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Links Column 2: Architecture */}
-          <div className="md:col-span-3 space-y-2.5">
-            <span className="text-xs font-medium tracking-tight text-white block">
-              Standards
-            </span>
-            <ul className="space-y-2 text-xs text-neutral-400 font-normal tracking-tight">
-              <li className="hover:text-white transition-colors cursor-default">Vector Grounding RAG</li>
-              <li className="hover:text-white transition-colors cursor-default">Real-Time Signal Detection</li>
-              <li className="hover:text-white transition-colors cursor-default">Verifiable Source Citations</li>
-              <li className="hover:text-white transition-colors cursor-default">Built-in CRM & CSV Export</li>
-            </ul>
+          {/* Copyright & Legal Links */}
+          <div className="flex flex-wrap items-center gap-6 text-xs text-[#EDEFF0]/50 font-normal">
+            <span>© 2026 Prospail. All rights reserved.</span>
+            <Link
+              href="/terms"
+              className="hover:text-[#FFFFFF] transition-colors focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
+            >
+              Terms
+            </Link>
+            <Link
+              href="/privacy"
+              className="hover:text-[#FFFFFF] transition-colors focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
+            >
+              Privacy
+            </Link>
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Operational Status */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500 font-normal tracking-tight">
-          <p>© {new Date().getFullYear()} Prospail Inc. All rights reserved.</p>
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-neutral-400">All systems operational</span>
-          </div>
+        {/* RIGHT: Large Logo with Product Name */}
+        <div className="flex flex-col items-start md:items-end gap-3 text-left md:text-right">
+          <Link
+            href="/"
+            className="flex items-center gap-4 group focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
+          >
+            <PixelLogo size={52} roundedRadius={12} />
+            <span className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-[#FFFFFF]">
+              Prospail
+            </span>
+          </Link>
+          <p className="text-xs sm:text-sm text-[#EDEFF0]/60 font-normal max-w-xs">
+            Autonomous pipeline with human approval.
+          </p>
         </div>
       </div>
     </footer>
