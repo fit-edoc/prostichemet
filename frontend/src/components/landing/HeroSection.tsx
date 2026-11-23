@@ -1,265 +1,288 @@
 "use client";
 
 import * as React from "react";
-import { useRouter } from "next/navigation";
-import {
-  ArrowRight,
-  MagnifyingGlass,
-  Check,
-  ShieldCheck,
-  Cpu,
-  Database,
-  LinkedinLogo,
-  EnvelopeSimple,
-  Buildings,
-} from "@phosphor-icons/react";
+import { ChromeButton } from "./ChromeButton";
 
 export function HeroSection() {
-  const router = useRouter();
-
   return (
-    <section className="relative w-full pt-24 pb-14 md:pt-32 md:pb-20 flex flex-col items-center text-center overflow-hidden bg-[radial-gradient(ellipse_100%_80%_at_50%_-20%,rgba(65,65,70,0.55),rgba(20,20,23,0.95)_55%,rgba(9,9,11,1)_100%)] bg-zinc-950 text-white border-b border-neutral-800/80">
-      {/* Background subtle radial ambient glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-80 bg-gradient-to-b from-neutral-600/15 via-neutral-800/30 to-transparent blur-3xl pointer-events-none rounded-full" />
-
-      {/* Floating Shapes Layer (Medium-sized, scattered across hero background) */}
-      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
-        {/* Shape 1: Top-Left Floating Glass Pill (w-36 h-11) */}
-        <div
-          className="absolute top-20 left-4 md:left-10  lg:top-30 animate-float-slow hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-900/80 backdrop-blur-md border border-neutral-700/60 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.5)]"
-          style={{ animationDelay: "0s" }}
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500" />
-          </span>
-          <span className="text-[11px] font-normal tracking-tight text-neutral-200">Intent Signal · 98%</span>
+    <section className="pt-36 pb-0 px-[3%] flex flex-col w-full border-b border-white/[0.06]">
+      {/* Top Row: Heading 60% / CTA block 40% with balanced vertical alignment */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start mb-16 max-w-6xl mx-auto w-full">
+        {/* Heading 60% */}
+        <div className="md:col-span-7">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-medium text-[#FFFFFF] leading-[1.12] tracking-tight">
+            Turn business descriptions into qualified B2B pipeline.
+          </h1>
         </div>
 
-        {/* Shape 2: Top-Right Tilted Glass Diamond (w-14 h-14 / 56px) */}
-        <div
-          className="absolute top-14 right-4 md:right-12 lg:right-24 animate-float-medium hidden sm:flex items-center justify-center w-14 h-14 rounded-2xl rotate-12 bg-gradient-to-br from-neutral-800/90 to-neutral-900/90 backdrop-blur-md border border-neutral-700/70 shadow-[0_8px_24px_-6px_rgba(0,0,0,0.6)]"
-          style={{ animationDelay: "-2.2s" }}
-        >
-          <div className="w-6 h-6 rounded-lg rotate-45 border border-blue-400/40 bg-blue-950/60 flex items-center justify-center">
-            <div className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-          </div>
-        </div>
-
-        {/* Shape 3: Mid-Left Concentric Orbital Torus Ring (w-20 h-20 / 80px) */}
-        <div
-          className="absolute top-[34%] -left-3 md:left-6 lg:left-16 animate-float-drift hidden md:flex items-center justify-center w-20 h-20 rounded-full border border-neutral-700/60 bg-neutral-900/50 backdrop-blur-sm shadow-[0_6px_20px_-4px_rgba(0,0,0,0.5)]"
-          style={{ animationDelay: "-3.8s" }}
-        >
-          <div className="w-12 h-12 rounded-full border border-dashed border-neutral-600/60 flex items-center justify-center">
-            <div className="w-4 h-4 rounded-full bg-gradient-to-tr from-neutral-700 to-neutral-800 shadow-inner" />
-          </div>
-        </div>
-
-        {/* Shape 4: Mid-Right Floating Lead Pill Card (w-44 h-12) */}
-        <div
-          className="absolute top-[36%] -right-4 md:right-6 lg:right-16 animate-float-pulse hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-neutral-900/85 backdrop-blur-md border border-neutral-700/70 shadow-[0_8px_28px_-6px_rgba(0,0,0,0.6)]"
-          style={{ animationDelay: "-1.5s" }}
-        >
-          <div className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400">
-            <span className="w-2 h-2 rounded-full bg-emerald-400" />
-          </div>
-          <div className="text-left">
-            <div className="text-[11px] font-normal tracking-tight text-white">+48 Live Accounts</div>
-            <div className="text-[9px] text-neutral-400 font-normal tracking-tight">SEC Form D Detected</div>
-          </div>
-        </div>
-
-        {/* Shape 5: Lower-Left Frosted Rounded Glass Shield (w-16 h-16 / 64px) */}
-        <div
-          className="absolute bottom-28 left-4 md:left-14 lg:left-28 animate-float-medium hidden lg:flex items-center justify-center w-16 h-16 rounded-2xl -rotate-6 bg-neutral-900/80 backdrop-blur-md border border-neutral-700/60 shadow-[0_8px_24px_-6px_rgba(0,0,0,0.5)]"
-          style={{ animationDelay: "-4.6s" }}
-        >
-          <div className="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center">
-            <div className="w-2 h-2 rounded-sm bg-purple-400 rotate-45" />
-          </div>
-        </div>
-
-        {/* Shape 6: Lower-Right Floating Glass Orb Sphere (w-18 h-18 / 72px) */}
-        <div
-          className="absolute bottom-32 right-4 md:right-14 lg:right-28 animate-float-slow hidden md:flex items-center justify-center w-18 h-18 rounded-full bg-gradient-to-b from-neutral-800/90 to-neutral-950/90 backdrop-blur-md border border-neutral-700/70 shadow-[inset_0px_2px_4px_rgba(255,255,255,0.15),0_10px_30px_-8px_rgba(0,0,0,0.7)]"
-          style={{ animationDelay: "-5.2s" }}
-        >
-          <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-500/20 to-amber-700/40 border border-amber-500/30 flex items-center justify-center">
-            <div className="w-2 h-2 rounded-full bg-amber-400" />
-          </div>
-        </div>
-
-        {/* Shape 7: Upper-Center-Right Subtle Floating Geometric Cross (w-10 h-10) */}
-        <div
-          className="absolute top-8 right-1/4 animate-float-drift hidden xl:flex items-center justify-center w-10 h-10 rounded-xl bg-neutral-900/60 backdrop-blur-xs border border-neutral-800 shadow-xs"
-          style={{ animationDelay: "-1.2s" }}
-        >
-          <div className="w-3.5 h-[1.5px] bg-neutral-500 absolute" />
-          <div className="h-3.5 w-[1.5px] bg-neutral-500 absolute" />
+        {/* Lead sentence (max 18 words) + Chrome CTA on far right with balanced left-alignment */}
+        <div className="md:col-span-5 flex flex-col items-start text-left gap-6 md:pt-1.5">
+          <p className="text-sm sm:text-base text-[#EDEFF0]/75 leading-relaxed font-normal max-w-md">
+            Prospail researches matching companies, attaches source evidence, scores leads, and drafts outreach requiring your approval.
+          </p>
+          <ChromeButton size="lg" href="/login">
+            <span>Start research</span>
+            <i className="lni lni-arrow-right text-xs ml-2" aria-hidden="true" />
+          </ChromeButton>
         </div>
       </div>
 
-      {/* Hero Content */}
-      <div className="relative z-10 flex flex-col items-center w-full max-w-4xl mx-auto px-4">
-        {/* Multi-color Badge: Blue Engine */}
-       
+      {/* Real Dashboard Preview (Light Theme, Borderless, Cropped ~60% Bleeding Off Bottom) */}
+      <div
+        id="dashboard"
+        className="relative w-full max-w-6xl mx-auto max-h-[500px] md:max-h-[580px] overflow-hidden rounded-t-[24px] bg-[#FFFFFF] text-[#0A0B0D] select-none"
+      >
+        {/* Bottom gradient fade to near-black #0A0B0D */}
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#0A0B0D] via-[#0A0B0D]/80 to-transparent z-20" />
 
-        {/* Main Headline in Instrument Sans weight 400 tracking tight */}
-        <h1 className="text-3xl sm:text-5xl md:text-6xl text-white font-normal tracking-tight leading-[1.12] max-w-3xl mx-auto">
-          Discover verified buyers with{" "}
-          <span className="text-neutral-400">live signal evidence.</span>
-        </h1>
+        {/* Dashboard Top App Bar */}
+        <div className="flex items-center justify-between bg-[#F4F6F7] px-6 py-3.5 text-xs">
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#E6EAEC]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#E6EAEC]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#E6EAEC]" />
+            </div>
+            <span className="font-medium text-[#0A0B0D]">Acme Outbound</span>
+            <span className="text-[#0A0B0D]/30">/</span>
+            <span className="text-[#0A0B0D]/60">B2B Research Workspace</span>
+          </div>
 
-        {/* Subtitle */}
-        <p className="text-sm sm:text-base text-neutral-300 max-w-xl mx-auto mt-5 mb-8 leading-relaxed font-normal tracking-tight">
-          Automate multi-source account discovery, real-time trigger classification, and evidence-grounded buyer synthesis — fully backed by public citations.
-        </p>
-
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center gap-3 mb-12">
-          <button
-            onClick={() => router.push("/login")}
-            className="btn-bevel bg-gradient-to-b from-neutral-800 to-neutral-900 hover:from-neutral-700 hover:to-neutral-800 text-white border border-neutral-600/80 px-5 py-2.5 flex items-center justify-center gap-2 text-xs font-medium tracking-tight cursor-pointer group shadow-[inset_0px_1px_1px_rgba(255,255,255,0.25),0_6px_20px_-2px_rgba(0,0,0,0.6)] w-full sm:w-auto"
-          >
-            <span className="text-white font-medium">Start Free Research</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 text-white" />
-          </button>
-
-          <button
-            onClick={() => {
-              document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="btn-bevel bg-teal-800/90 hover:bg-neutral-800 text-white border border-neutral-700/80 px-5 py-2.5 flex items-center justify-center gap-2 text-xs font-medium tracking-tight cursor-pointer shadow-[inset_0px_1px_1px_rgba(255,255,255,0.18),0_4px_16px_-2px_rgba(0,0,0,0.5)] w-full sm:w-auto backdrop-blur-sm"
-          >
-            <MagnifyingGlass className="w-3.5 h-3.5 text-white" />
-            <span className="text-white font-medium">Explore Demo</span>
-          </button>
+          <div className="flex items-center gap-3">
+            {/* Sample Data Clearly Flagged */}
+            <span className="px-2 py-0.5 rounded-[4px] bg-[#E6EAEC] text-[#0A0B0D] text-[11px] font-medium tracking-tight">
+              Sample data
+            </span>
+            <span className="text-[#0A0B0D]/60 text-[11px] hidden sm:inline">CSV export enabled</span>
+          </div>
         </div>
 
-        {/* Telemetry Preview Card: Clean Editorial Design */}
-        <div className="w-full max-w-4xl mx-auto">
-          <div className="rounded-xl border border-neutral-800 bg-neutral-900/90 shadow-2xl backdrop-blur-md overflow-hidden text-left">
-            {/* Header bar */}
-            <div className="flex items-center justify-between border-b border-neutral-800 px-5 py-3 bg-neutral-950/70">
-              <div className="flex items-center gap-2.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-xs font-normal tracking-tight text-white">
-                  Sample Account Briefing
-                </span>
-                <span className="text-neutral-600">/</span>
-                <span className="text-xs font-normal tracking-tight text-neutral-400">
-                  CloudFlow Technologies
+        {/* Dashboard Main Grid Layout (Borderless, Light Surfaces) */}
+        <div className="grid grid-cols-12 min-h-[580px]">
+          {/* Sidebar: Leads, ICP, Research, Campaigns, Pipeline, Analytics */}
+          <aside className="col-span-3 lg:col-span-2 bg-[#F4F6F7] p-4 flex flex-col justify-between">
+            <div className="space-y-1">
+              <div className="px-2 py-1 text-[11px] font-medium text-[#0A0B0D]/50 uppercase tracking-wider mb-2">
+                Navigation
+              </div>
+
+              {/* Active nav item in #B9E4E8 */}
+              <div className="flex items-center justify-between px-2.5 py-1.5 rounded-[6px] bg-[#B9E4E8] text-[#0A0B0D] font-medium text-xs">
+                <div className="flex items-center gap-2">
+                  <i className="lni lni-user-4 text-xs" aria-hidden="true" />
+                  <span>Leads</span>
+                </div>
+                <span className="text-[11px] bg-[#FFFFFF] px-1.5 py-0.2 rounded font-medium text-[#0A0B0D]">
+                  48
                 </span>
               </div>
 
-              {/* Multi-color Badge: Green Match */}
-              <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-[2px] py-[2px] px-2 text-[11px] font-normal tracking-tight">
-                98.4% Match
+              <div className="flex items-center justify-between px-2.5 py-1.5 rounded-[6px] text-[#0A0B0D]/80 hover:bg-[#E6EAEC] text-xs">
+                <div className="flex items-center gap-2">
+                  <i className="lni lni-target-user text-xs" aria-hidden="true" />
+                  <span>ICP</span>
+                </div>
+                <span className="text-[10px] text-[#0A0B0D]/50">v1.0</span>
+              </div>
+
+
+              <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-[6px] text-[#0A0B0D]/80 hover:bg-[#E6EAEC] text-xs">
+                <i className="lni lni-database-2 text-xs" aria-hidden="true" />
+                <span>Research</span>
+              </div>
+
+              <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-[6px] text-[#0A0B0D]/80 hover:bg-[#E6EAEC] text-xs">
+                <i className="lni lni-envelope-1 text-xs" aria-hidden="true" />
+                <span>Campaigns</span>
+              </div>
+
+              <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-[6px] text-[#0A0B0D]/80 hover:bg-[#E6EAEC] text-xs">
+                <i className="lni lni-layers-1 text-xs" aria-hidden="true" />
+                <span>Pipeline</span>
+              </div>
+
+              <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-[6px] text-[#0A0B0D]/80 hover:bg-[#E6EAEC] text-xs">
+                <i className="lni lni-pie-chart-2 text-xs" aria-hidden="true" />
+                <span>Analytics</span>
+              </div>
+            </div>
+
+            <div className="pt-4 text-[11px] text-[#0A0B0D]/60 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#B9E4E8]" aria-hidden="true" />
+              <span>Human gate: Active</span>
+            </div>
+          </aside>
+
+          {/* Center: Lead Table with Fit Score and Source Count */}
+          <div className="col-span-5 lg:col-span-6 bg-[#FFFFFF] p-4 overflow-hidden">
+            <div className="flex items-center justify-between pb-3 mb-2">
+              <span className="text-xs font-medium text-[#0A0B0D]">Discovered Accounts (48)</span>
+              <span className="text-[11px] text-[#0A0B0D]/60">Filtered by Series A-C ICP</span>
+            </div>
+
+            <table className="w-full text-left text-xs">
+              <thead className="text-[10px] uppercase tracking-wider text-[#0A0B0D]/50 bg-[#F4F6F7]">
+                <tr>
+                  <th className="py-2 px-2 font-medium">Company</th>
+                  <th className="py-2 px-2 font-medium">Contact</th>
+                  <th className="py-2 px-2 font-medium">Fit</th>
+                  <th className="py-2 px-2 font-medium text-right">Sources</th>
+                </tr>
+              </thead>
+              <tbody className="text-xs">
+                {/* Selected Lead Row (highlighted with #B9E4E8 accent) */}
+                <tr className="bg-[#B9E4E8]/20">
+                  <td className="py-2.5 px-2 font-medium text-[#0A0B0D]">
+                    <div>CloudFlow Technologies</div>
+                    <div className="text-[10px] text-[#0A0B0D]/60 font-normal">cloudflow.io</div>
+                  </td>
+                  <td className="py-2.5 px-2 text-[#0A0B0D]">
+                    <div>Sarah Jenkins</div>
+                    <div className="text-[10px] text-[#0A0B0D]/60">Head of RevOps</div>
+                  </td>
+                  <td className="py-2.5 px-2">
+                    {/* Score chip in #B9E4E8 */}
+                    <span className="px-2 py-0.5 rounded bg-[#B9E4E8] text-[#0A0B0D] font-medium text-[11px]">
+                      94
+                    </span>
+                  </td>
+                  <td className="py-2.5 px-2 text-right text-[#0A0B0D]/70 text-[11px]">
+                    4 links
+                  </td>
+                </tr>
+
+                {/* Lead Row 2 */}
+                <tr className="hover:bg-[#F4F6F7]">
+                  <td className="py-2.5 px-2 font-medium text-[#0A0B0D]">
+                    <div>Vektor Metrics</div>
+                    <div className="text-[10px] text-[#0A0B0D]/60 font-normal">vektormetrics.com</div>
+                  </td>
+                  <td className="py-2.5 px-2 text-[#0A0B0D]">
+                    <div>Marcus Vance</div>
+                    <div className="text-[10px] text-[#0A0B0D]/60">VP Sales</div>
+                  </td>
+                  <td className="py-2.5 px-2">
+                    <span className="px-2 py-0.5 rounded bg-[#E6EAEC] text-[#0A0B0D] font-medium text-[11px]">
+                      91
+                    </span>
+                  </td>
+                  <td className="py-2.5 px-2 text-right text-[#0A0B0D]/70 text-[11px]">
+                    3 links
+                  </td>
+                </tr>
+
+                {/* Lead Row 3 */}
+                <tr className="hover:bg-[#F4F6F7]">
+                  <td className="py-2.5 px-2 font-medium text-[#0A0B0D]">
+                    <div>TraceScale Systems</div>
+                    <div className="text-[10px] text-[#0A0B0D]/60 font-normal">tracescale.io</div>
+                  </td>
+                  <td className="py-2.5 px-2 text-[#0A0B0D]">
+                    <div>Elena Rostova</div>
+                    <div className="text-[10px] text-[#0A0B0D]/60">Director Demand Gen</div>
+                  </td>
+                  <td className="py-2.5 px-2">
+                    <span className="px-2 py-0.5 rounded bg-[#E6EAEC] text-[#0A0B0D] font-medium text-[11px]">
+                      88
+                    </span>
+                  </td>
+                  <td className="py-2.5 px-2 text-right text-[#0A0B0D]/70 text-[11px]">
+                    5 links
+                  </td>
+                </tr>
+
+                {/* Lead Row 4 */}
+                <tr className="hover:bg-[#F4F6F7]">
+                  <td className="py-2.5 px-2 font-medium text-[#0A0B0D]">
+                    <div>HyperQuery AI</div>
+                    <div className="text-[10px] text-[#0A0B0D]/60 font-normal">hyperquery.dev</div>
+                  </td>
+                  <td className="py-2.5 px-2 text-[#0A0B0D]">
+                    <div>David Park</div>
+                    <div className="text-[10px] text-[#0A0B0D]/60">Head of Growth</div>
+                  </td>
+                  <td className="py-2.5 px-2">
+                    <span className="px-2 py-0.5 rounded bg-[#E6EAEC] text-[#0A0B0D] font-medium text-[11px]">
+                      85
+                    </span>
+                  </td>
+                  <td className="py-2.5 px-2 text-right text-[#0A0B0D]/70 text-[11px]">
+                    2 links
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {/* Right: Selected Lead Panel with Evidence Links and Suggested Contact */}
+          <div className="col-span-4 lg:col-span-4 bg-[#F4F6F7] p-4 flex flex-col gap-3">
+            <div className="flex items-center justify-between pb-2 bg-[#E6EAEC] p-2.5 rounded-[8px]">
+              <div>
+                <div className="font-medium text-[#0A0B0D] text-xs">CloudFlow Technologies</div>
+                <div className="text-[10px] text-[#0A0B0D]/60">Selected prospect · Score 94</div>
+              </div>
+              <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-[#B9E4E8] text-[#0A0B0D]">
+                Pending review
               </span>
             </div>
 
-            {/* Content 2-column editorial layout */}
-            <div className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-neutral-800">
-              {/* Left Column: Detected Buying Signal */}
-              <div className="md:col-span-7 p-5 space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs text-neutral-400">
-                    <Buildings className="w-3.5 h-3.5 text-neutral-300" />
-                    <span>Series B SaaS · 120 Employees</span>
-                  </div>
-                  <span className="bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-[2px] py-[2px] px-2 text-[10px] font-normal tracking-tight">
-                    Active Timing Intent
-                  </span>
-                </div>
+            {/* Suggested Contact */}
+            <div className="bg-[#FFFFFF] p-3 rounded-[8px] space-y-1">
+              <span className="text-[10px] font-medium text-[#0A0B0D]/50 uppercase tracking-wider block">
+                Suggested Contact
+              </span>
+              <div className="font-medium text-[#0A0B0D]">Sarah Jenkins</div>
+              <div className="text-[11px] text-[#0A0B0D]/70">Head of Revenue Operations</div>
+              <div className="text-[11px] text-[#0A0B0D]/50 font-mono">s.jenkins@cloudflow.io</div>
+            </div>
 
-                <div className="space-y-1.5">
-                  <h3 className="text-sm font-normal tracking-tight text-white">
-                    Hiring 4x Senior SDRs & RevOps Director
-                  </h3>
-                  <p className="text-xs text-neutral-300 leading-relaxed font-normal tracking-tight">
-                    "Expanding outbound revenue team after closing $18M Series B. Seeking outbound automation & verified prospect enrichment infrastructure."
-                  </p>
-                </div>
+            {/* Evidence Links Per Claim */}
+            <div className="bg-[#FFFFFF] p-3 rounded-[8px] space-y-2">
+              <span className="text-[10px] font-medium text-[#0A0B0D]/50 uppercase tracking-wider block">
+                Claim Evidence Sources
+              </span>
 
-                <div className="pt-2 flex items-center gap-3 text-xs text-neutral-400">
-                  <span className="inline-flex items-center gap-1">
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    Verified careers page source
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    SEC filing confirmed
-                  </span>
+              <div className="space-y-1 text-[11px]">
+                <div className="text-[#0A0B0D]">Closed $18M Series B round</div>
+                <div className="text-[#0A0B0D]/60 flex items-center gap-1 font-mono text-[10px]">
+                  <i className="lni lni-link-2-angular-right text-xs" aria-hidden="true" />
+                  <span>sec.gov/edgar/data/000189</span>
                 </div>
               </div>
 
-              {/* Right Column: Real Avatar Decision Maker */}
-              <div className="md:col-span-5 p-5 bg-neutral-950/40 flex flex-col justify-between space-y-4">
-                <div>
-                  <div className="text-[11px] text-neutral-400 font-normal tracking-tight uppercase mb-3">
-                    Resolved Decision Maker
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    {/* Real Avatar */}
-                    <img
-                      src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&auto=format&fit=crop&q=80"
-                      alt="Sarah Jenkins"
-                      className="w-10 h-10 rounded-full object-cover border border-neutral-700 shadow-xs"
-                    />
-                    <div>
-                      <div className="text-xs font-normal tracking-tight text-white">
-                        Sarah Jenkins
-                      </div>
-                      <div className="text-[11px] text-neutral-400 font-normal tracking-tight">
-                        Head of Revenue Operations
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-2 pt-2 border-t border-neutral-800">
-                  <div className="flex items-center justify-between text-xs font-normal tracking-tight text-neutral-200">
-                    <span className="flex items-center gap-1.5 text-neutral-400">
-                      <EnvelopeSimple className="w-3.5 h-3.5 text-neutral-300" />
-                      s.jenkins@cloudflow.io
-                    </span>
-                    <span className="bg-purple-500/10 text-purple-400 border border-purple-500/20 rounded-[2px] py-[2px] px-1.5 text-[10px]">
-                      SMTP Verified
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs font-normal tracking-tight text-neutral-200">
-                    <span className="flex items-center gap-1.5 text-neutral-400">
-                      <LinkedinLogo className="w-3.5 h-3.5 text-neutral-300" />
-                      linkedin.com/in/sjenkins-revops
-                    </span>
-                    <span className="bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-[2px] py-[2px] px-1.5 text-[10px]">
-                      Active
-                    </span>
-                  </div>
+              <div className="space-y-1 text-[11px] pt-1">
+                <div className="text-[#0A0B0D]">Hiring 4 Senior SDR positions</div>
+                <div className="text-[#0A0B0D]/60 flex items-center gap-1 font-mono text-[10px]">
+                  <i className="lni lni-link-2-angular-right text-xs" aria-hidden="true" />
+                  <span>careers.cloudflow.io/sdr-roles</span>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        {/* Guarantees with RAW Phosphor Icons */}
-        <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-neutral-400 mt-8 font-normal tracking-tight">
-          <div className="flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-white" />
-            <span>Verifiable Evidence Only</span>
-          </div>
-          <span className="text-neutral-600">·</span>
-          <div className="flex items-center gap-1.5">
-            <Cpu className="w-3.5 h-3.5 text-white" />
-            <span>RAG Vector Grounded</span>
-          </div>
-          <span className="text-neutral-600">·</span>
-          <div className="flex items-center gap-1.5">
-            <Database className="w-3.5 h-3.5 text-white" />
-            <span>Multi-Source Signal Scoring</span>
+            {/* Draft Outreach Requiring Human Review */}
+            <div className="bg-[#FFFFFF] p-3 rounded-[8px] space-y-2">
+              <div className="flex items-center justify-between text-[10px]">
+                <span className="font-medium text-[#0A0B0D]/50 uppercase tracking-wider">Drafted Outreach</span>
+                <span className="text-[#0A0B0D]/50">64 words</span>
+              </div>
+              <p className="text-[11px] text-[#0A0B0D]/80 leading-relaxed">
+                Noticed CloudFlow is hiring 4 SDRs following your Series B. Ramping new outbound reps without structured evidence slows time to first meeting.
+              </p>
+              <div className="pt-1 flex items-center gap-2">
+                <button
+                  type="button"
+                  className="px-3 py-1.5 rounded-[6px] bg-[#0A0B0D] text-[#FFFFFF] text-[11px] font-medium"
+                >
+                  Approve send
+                </button>
+                <button
+                  type="button"
+                  className="px-3 py-1.5 rounded-[6px] bg-[#E6EAEC] text-[#0A0B0D] text-[11px] font-medium"
+                >
+                  Edit draft
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
