@@ -9,7 +9,6 @@ import {
   Check,
   MapPin,
   User,
-  Briefcase,
 } from "@phosphor-icons/react";
 import { SMB_INDUSTRY_CATEGORIES, SMB_COMPANY_SCALE_OPTIONS } from "./dashboardUtils";
 

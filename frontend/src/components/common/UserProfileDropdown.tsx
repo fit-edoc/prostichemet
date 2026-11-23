@@ -9,7 +9,6 @@ import { logout } from "../../store/slices/authSlice";
 import { toggleTheme } from "../../store/slices/uiSlice";
 import {
   User,
-  Buildings,
   SignOut,
   Sun,
   Moon,

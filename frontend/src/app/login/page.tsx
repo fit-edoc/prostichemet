@@ -2,19 +2,14 @@
 
 import * as React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { signIn, useSession } from "next-auth/react";
 import { useAppDispatch, useAppSelector } from "../../hooks/useRedux";
 import { loginWithGoogle } from "../../store/slices/authSlice";
 import { fetchProfiles } from "../../store/slices/profileSlice";
-import {
-  ArrowLeft,
-  ShieldCheck,
-  Check,
-  CircleNotch,
-  Lock,
-} from "@phosphor-icons/react";
+import { ChromeButton } from "../../components/landing/ChromeButton";
+import { PixelLogo } from "../../components/common/PixelLogo";
+import "lineicons/dist/lineicons.css";
 
 declare global {
   interface Window {
@@ -48,7 +43,7 @@ export default function LoginPage() {
     if (isNavigatingRef.current) return;
     isNavigatingRef.current = true;
     setIsProcessing(true);
-    setStatusMessage("Navigating to Dashboard...");
+    setStatusMessage("Navigating to dashboard...");
 
     // Silently prefetch profile data in background
     dispatch(fetchProfiles()).catch(() => {});
@@ -169,7 +164,6 @@ export default function LoginPage() {
           });
           gsiInitializedRef.current = true;
 
-          // Render official Google button into dedicated element if available
           const gsiContainer = document.getElementById("gsi-button-container");
           if (gsiContainer) {
             window.google.accounts.id.renderButton(gsiContainer, {
@@ -224,109 +218,100 @@ export default function LoginPage() {
   const isLoading = isAuthLoading || isProcessing || sessionStatus === "loading";
 
   return (
-    <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-2 bg-[#FAFAFA] text-zinc-950 font-normal tracking-tight selection:bg-zinc-900 selection:text-white">
+    <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-2 bg-[#0A0B0D] text-[#EDEFF0] font-sans selection:bg-[#B9E4E8] selection:text-[#0A0B0D]">
       {/* LEFT: Clean Minimal Brand Showcase */}
-      <div className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-zinc-950 p-12 lg:p-16 text-white border-r border-zinc-800">
+      <div className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-[#0A0B0D] p-12 lg:p-16 text-[#EDEFF0]">
         {/* Background Animated 400px Gradient Orb */}
         <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full blur-2xl pointer-events-none opacity-35 bg-gradient-to-tr from-white via-neutral-700 to-black animate-gradient-orb z-0"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full blur-2xl pointer-events-none opacity-30 bg-gradient-to-tr from-white via-neutral-700 to-black animate-gradient-orb z-0"
           aria-hidden="true"
         />
 
         {/* Top: Logo and Name of Company */}
-        <Link href="/" className="relative z-10 flex items-center gap-2.5 group w-fit">
-          <Image
-            src="/logo.png"
-            alt="Prospail"
-            width={28}
-            height={28}
-            className="w-7 h-7 rounded object-contain transition-transform group-hover:scale-105"
-            priority
-          />
-          <span className="text-base font-medium tracking-tight text-white">Prospail</span>
+        <Link href="/" className="relative z-10 flex items-center gap-3 group w-fit">
+          <PixelLogo size={32} />
+          <span className="text-base font-medium tracking-tight text-[#FFFFFF]">Prospail</span>
         </Link>
 
-        {/* Center: Heading and Subheading about the project */}
+        {/* Center: Heading and Subheading about the project (Heading <= 8 words, Subtext <= 20 words) */}
         <div className="relative z-10 my-auto max-w-lg space-y-4">
-          <h1 className="text-3xl sm:text-4xl font-normal tracking-tight text-white leading-[1.2]">
-            Turn unverified domains into verified, signal-backed pipeline.
+          <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#FFFFFF] leading-tight">
+            Turn business descriptions into qualified pipeline.
           </h1>
-          <p className="text-sm sm:text-base text-zinc-400 leading-relaxed font-normal tracking-tight">
-            Prospail autonomously monitors real-time buyer intent, hiring surges, and tech stack shifts to deliver high-converting B2B accounts.
+          <p className="text-sm sm:text-base text-[#EDEFF0]/70 leading-relaxed font-normal">
+            Autonomous research, evidence links, and scored leads requiring human approval before sending.
           </p>
         </div>
 
-        {/* Bottom subtle copyright / branding note */}
-        <div className="relative z-10 text-xs text-zinc-500 font-normal tracking-tight">
-          © {new Date().getFullYear()} Prospail. All rights reserved.
+        {/* Bottom subtle copyright note */}
+        <div className="relative z-10 text-xs text-[#EDEFF0]/50 font-normal">
+          © 2026 Prospail. All rights reserved.
         </div>
       </div>
 
-      {/* RIGHT: Editorial Login Section */}
-      <div className="flex flex-col justify-between min-h-screen p-6 sm:p-10 lg:p-14 relative bg-[#FAFAFA]">
+      {/* RIGHT: Editorial Login Section (Dark Theme, Borderless Card) */}
+      <div className="flex flex-col justify-between min-h-screen p-6 sm:p-10 lg:p-14 relative bg-[#0A0B0D]">
         {/* Top Bar Navigation */}
         <div className="flex items-center justify-between w-full">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs text-zinc-600 hover:text-zinc-950 transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-[#EDEFF0]/70 hover:text-[#FFFFFF] transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Home</span>
+            <i className="lni lni-arrow-left text-sm" aria-hidden="true" />
+            <span>Back home</span>
           </Link>
         </div>
 
-        {/* Centered Login Card */}
+        {/* Centered Borderless Login Card */}
         <div className="w-full max-w-sm mx-auto my-auto py-8">
-          <div className="bg-white border border-zinc-200/80 rounded-md p-6 sm:p-8 shadow-xs space-y-5">
-            {/* Header */}
-            <div className="space-y-1.5">
-              <h2 className="text-xl font-normal tracking-tight text-zinc-950">
-                Welcome to <span className="bg-black text-white px-0.5">Prospail</span>
+          <div className="bg-white/[0.04] rounded-3xl p-8 sm:p-10 space-y-6">
+            {/* Header (Heading <= 8 words, Subtext <= 20 words) */}
+            <div className="space-y-2">
+              <h2 className="text-2xl font-medium tracking-tight text-[#FFFFFF]">
+                Access your workspace.
               </h2>
-              <p className="text-xs text-zinc-500 leading-relaxed font-normal tracking-tight">
-                Sign in with your verified Google account to access your autonomous GTM workspace and enrichment pipeline.
+              <p className="text-sm text-[#EDEFF0]/70 leading-relaxed font-normal">
+                Sign in with Google to review campaigns, manage research, and inspect evidence.
               </p>
             </div>
 
             {/* Error Message Notice */}
             {(errorMessage || reduxError) && (
-              <div className="p-3 rounded-[3px] bg-rose-50 border border-rose-200 text-rose-700 text-xs flex flex-col gap-1.5">
-                <div className="flex items-start gap-2">
-                  <Lock className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                  <span>
-                    {(errorMessage || reduxError)?.includes("Failed to fetch")
-                      ? "Unable to reach the backend API. Please ensure 'npm run dev' is active in the backend directory."
-                      : errorMessage || reduxError}
-                  </span>
-                </div>
+              <div className="p-4 rounded-2xl bg-white/[0.08] text-[#EDEFF0] text-xs flex items-start gap-3">
+                <i className="lni lni-locked-2 text-[#B9E4E8] text-base mt-0.5 shrink-0" aria-hidden="true" />
+                <span>
+                  {(errorMessage || reduxError)?.includes("Failed to fetch")
+                    ? "Unable to reach the backend API. Please ensure the backend server is running."
+                    : errorMessage || reduxError}
+                </span>
               </div>
             )}
 
             {/* Status Processing Indicator */}
             {statusMessage && (
-              <div className="p-3 rounded-[3px] bg-zinc-50 border border-zinc-200 text-zinc-700 text-xs flex items-center gap-2">
-                <CircleNotch className="w-3.5 h-3.5 animate-spin shrink-0 text-zinc-900" />
+              <div className="p-4 rounded-2xl bg-white/[0.08] text-[#EDEFF0] text-xs flex items-center gap-3">
+                <i className="lni lni-spinner-3 animate-spin text-[#B9E4E8] text-base shrink-0" aria-hidden="true" />
                 <span>{statusMessage}</span>
               </div>
             )}
 
-            {/* Google Login Button */}
-            <div className="pt-1">
-              <button
-                type="button"
+            {/* Primary Google Login Button (Halftone Chrome Material) */}
+            <div className="pt-2">
+              <ChromeButton
                 id="google-primary-login-btn"
                 onClick={handleGoogleSignInClick}
                 disabled={isLoading}
-                className="w-full flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-[4px] bg-white border border-zinc-200 hover:border-zinc-400 hover:bg-zinc-50 active:translate-y-[0.5px] text-zinc-800 text-xs font-normal tracking-tight transition-all shadow-xs cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                size="lg"
+                className="w-full justify-center"
               >
                 {isLoading ? (
                   <>
-                    <CircleNotch className="w-4 h-4 animate-spin text-zinc-700" />
-                    <span>Connecting to Google...</span>
+                    <i className="lni lni-spinner-3 animate-spin text-base mr-2" aria-hidden="true" />
+                    <span>Connecting</span>
                   </>
                 ) : (
                   <>
-                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 shrink-0 mr-2.5" viewBox="0 0 24 24" aria-hidden="true">
                       <path
                         fill="#4285F4"
                         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -344,34 +329,37 @@ export default function LoginPage() {
                         d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
                       />
                     </svg>
-                    <span>Continue with Google</span>
+                    <span>Google sign-in</span>
                   </>
                 )}
-              </button>
+              </ChromeButton>
             </div>
 
-            {/* Trust and Security Highlights */}
-            <div className="pt-3 border-t border-zinc-100 space-y-2 text-xs text-zinc-500 font-normal tracking-tight">
-              <div className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-green-600 shrink-0" />
-                <span>Instant workspace access</span>
+            {/* Silent Fallback container for GIS button mount */}
+            <div id="gsi-button-container" className="hidden" aria-hidden="true" />
+
+            {/* Trust and Policy Highlights */}
+            <div className="pt-4 space-y-3 text-xs text-[#EDEFF0]/60 font-normal">
+              <div className="flex items-center gap-2.5">
+                <i className="lni lni-check text-[#B9E4E8] text-sm shrink-0" aria-hidden="true" />
+                <span>Human approval required for sending</span>
               </div>
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-zinc-700 shrink-0" />
-                <span>Enterprise OAuth token encryption</span>
+              <div className="flex items-center gap-2.5">
+                <i className="lni lni-shield-2-check text-[#B9E4E8] text-sm shrink-0" aria-hidden="true" />
+                <span>Encrypted OAuth token authentication</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* Footer legal notes */}
-        <div className="w-full max-w-sm mx-auto text-center text-[11px] text-zinc-400 py-2">
-          By signing in, you agree to Prospail&apos;s{" "}
-          <Link href="/terms" className="underline hover:text-zinc-600">
+        <div className="w-full max-w-sm mx-auto text-center text-xs text-[#EDEFF0]/50 py-2">
+          By signing in you agree to Prospail{" "}
+          <Link href="/terms" className="underline hover:text-[#FFFFFF] transition-colors">
             Terms
           </Link>{" "}
           and{" "}
-          <Link href="/privacy" className="underline hover:text-zinc-600">
+          <Link href="/privacy" className="underline hover:text-[#FFFFFF] transition-colors">
             Privacy
           </Link>
           .

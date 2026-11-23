@@ -1,4 +1,4 @@
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { KnowledgeDocument, ScrapedCompanyProfile } from '../../types';
 import { ragApi } from '../../services/api';
 

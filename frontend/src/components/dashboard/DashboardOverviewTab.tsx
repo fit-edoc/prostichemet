@@ -8,8 +8,6 @@ import {
   CaretRight,
   Globe,
   ArrowSquareOut,
-  EnvelopeSimple,
-  MapPin,
   PaperPlaneTilt,
 } from "@phosphor-icons/react";
 import { ProspectLead, BusinessProfile, IcpProfile } from "../../types";
