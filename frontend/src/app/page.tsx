@@ -1,80 +1,33 @@
-"use client";
-
-import * as React from "react";
-import dynamic from "next/dynamic";
+import "lineicons/dist/lineicons.css";
 import { Navbar } from "../components/common/Navbar";
-import { Footer } from "../components/common/Footer";
 import { HeroSection } from "../components/landing/HeroSection";
-import { LogoMarquee } from "../components/landing/LogoMarquee";
-import { SectionSkeleton } from "../components/ui/Skeleton";
-import { useScrollReveal } from "../hooks/useScrollReveal";
-
-const LiveTeaserDemo = dynamic(
-  () => import("../components/landing/LiveTeaserDemo").then((mod) => mod.LiveTeaserDemo),
-  { loading: () => <SectionSkeleton />, ssr: true }
-);
-
-const TrustProof = dynamic(
-  () => import("../components/landing/TrustProof").then((mod) => mod.TrustProof),
-  { loading: () => <SectionSkeleton />, ssr: true }
-);
-
-const FeatureGrid = dynamic(
-  () => import("../components/landing/FeatureGrid").then((mod) => mod.FeatureGrid),
-  { loading: () => <SectionSkeleton />, ssr: true }
-);
-
-const TestimonialWall = dynamic(
-  () => import("../components/landing/TestimonialWall").then((mod) => mod.TestimonialWall),
-  { loading: () => <SectionSkeleton />, ssr: true }
-);
-
-const FAQAccordion = dynamic(
-  () => import("../components/landing/FAQAccordion").then((mod) => mod.FAQAccordion),
-  { loading: () => <SectionSkeleton />, ssr: true }
-);
-
-const BottomCTA = dynamic(
-  () => import("../components/landing/BottomCTA").then((mod) => mod.BottomCTA),
-  { loading: () => <SectionSkeleton />, ssr: true }
-);
+import { IsometricPipeline } from "../components/landing/IsometricPipeline";
+import { FAQAccordion } from "../components/landing/FAQAccordion";
+import { BottomCTA } from "../components/landing/BottomCTA";
+import { Footer } from "../components/common/Footer";
 
 export default function LandingPage() {
-  useScrollReveal();
-
   return (
-    <div className="landing-page min-h-screen bg-zinc-950 text-white selection:bg-neutral-800 selection:text-white flex flex-col items-center w-full overflow-x-clip">
-      {/* Dynamic Nav */}
+    <div className="min-h-screen bg-[#0A0B0D] text-[#EDEFF0] selection:bg-[#B9E4E8] selection:text-[#0A0B0D] flex flex-col items-center w-full overflow-x-hidden font-sans">
+      {/* 1. Header: Floating centered pill with 3 links + separate right chrome CTA */}
       <Navbar />
 
-      {/* Main Container - Clean Editorial Framing without awkward side gutters */}
-      <main className="w-full flex-grow flex flex-col items-center">
-        {/* Hero Section */}
+      {/* Main Sections */}
+      <main className="w-full flex flex-col">
+        {/* 2. Hero: Left-aligned display heading, lead sentence, right chrome CTA, full-width light dashboard preview */}
         <HeroSection />
 
-        {/* Public Signal Sources Marquee */}
-        <LogoMarquee />
+        {/* 3. How It Works: Centerpiece 2:1 isometric illustration with 14 real stages in 4 zones */}
+        <IsometricPipeline />
 
-        {/* Interactive Engine Preview */}
-        <LiveTeaserDemo />
-
-        {/* Research Standards & Verification */}
-        <TrustProof />
-
-        {/* Core Capabilities Bento */}
-        <FeatureGrid />
-
-        {/* Product Comparison Matrix */}
-        <TestimonialWall />
-
-        {/* Technical FAQ */}
+        {/* 4. FAQ: Two-column split, 5 native details rows in white 6% fill */}
         <FAQAccordion />
 
-        {/* Final Conversion CTA */}
+        {/* 5. Final CTA: Large panel using halftone chrome surface, heading, one-line lead, one button */}
         <BottomCTA />
       </main>
 
-      {/* Editorial Footer */}
+      {/* 6. Footer: Simple one-bar footer */}
       <Footer />
     </div>
   );
