@@ -233,8 +233,8 @@ export function CrmPipelineTab({
                     lead.contactLinkedin && lead.contactLinkedin.startsWith("http")
                       ? lead.contactLinkedin
                       : lead.contactLinkedin
-                      ? `https://${lead.contactLinkedin}`
-                      : `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(
+                        ? `https://${lead.contactLinkedin}`
+                        : `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(
                           (lead.contactName || lead.ownerName || "") + " " + lead.companyName
                         )}`;
 
@@ -249,13 +249,12 @@ export function CrmPipelineTab({
 
                   // Fit score coloring
                   const score = lead.score || 85;
-                  const isTopFit = score >= 95;
                   const isHighFit = score >= 90;
 
                   return (
                     <tr
                       key={lead.id}
-                      className="hover:bg-blue-50/30 transition-colors group"
+                      className="hover:bg-[#F4F6F7] transition-colors group"
                     >
                       {/* 1. Company & Website with Real Favicon */}
                       <td className="py-3 px-3.5 sm:px-4 whitespace-nowrap min-w-[200px]">
@@ -402,15 +401,14 @@ export function CrmPipelineTab({
                                 return (
                                   <span
                                     key={sIdx}
-                                    className={`inline-flex items-center gap-1 text-[10px] font-medium px-1.5 py-0.5 rounded-[3px] border ${
-                                      isFunding
-                                        ? "bg-emerald-50 text-emerald-700 border-emerald-200/90"
-                                        : isHiring
+                                    className={`inline-flex items-center gap-1 text-[10px] font-medium px-1.5 py-0.5 rounded-[3px] border ${isFunding
+                                      ? "bg-emerald-50 text-emerald-700 border-emerald-200/90"
+                                      : isHiring
                                         ? "bg-purple-50 text-purple-700 border-purple-200/90"
                                         : isTech
-                                        ? "bg-sky-50 text-sky-700 border-sky-200/90"
-                                        : "bg-amber-50 text-amber-700 border-amber-200/90"
-                                    }`}
+                                          ? "bg-sky-50 text-sky-700 border-sky-200/90"
+                                          : "bg-amber-50 text-amber-700 border-amber-200/90"
+                                      }`}
                                   >
                                     {isFunding ? (
                                       <TrendUp className="w-2.5 h-2.5 text-emerald-600" />
@@ -429,35 +427,31 @@ export function CrmPipelineTab({
                           <p className="text-[11px] text-zinc-600 line-clamp-2 leading-relaxed">
                             {lead.evidence && typeof lead.evidence === "object"
                               ? (lead.evidence as any).trigger ||
-                                (lead.evidence as any).reason ||
-                                (lead.evidence as any).painPointMatch ||
-                                "Verified Buying Signal"
+                              (lead.evidence as any).reason ||
+                              (lead.evidence as any).painPointMatch ||
+                              "Verified Buying Signal"
                               : typeof lead.evidence === "string"
-                              ? lead.evidence
-                              : "Verified buying trigger active"}
+                                ? lead.evidence
+                                : "Verified buying trigger active"}
                           </p>
                         </div>
                       </td>
 
-                      {/* 6. Fit Score with Colorful Tiered Badge */}
+                      {/* 6. Fit Score with Hero Preview Styling */}
                       <td className="py-3 px-3.5 sm:px-4 whitespace-nowrap min-w-[100px]">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] text-[11px] font-semibold border shadow-2xs ${
-                            isTopFit
-                              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                              : isHighFit
-                              ? "bg-blue-50 text-blue-700 border-blue-200"
-                              : "bg-amber-50 text-amber-700 border-amber-200"
-                          }`}
+                          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-medium ${
+                            isHighFit
+                              ? "bg-[#B9E4E8]/40 text-[#0A0B0D]"
+                              : "bg-[#E6EAEC] text-[#0A0B0D]"
+                            }`}
                         >
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${
-                              isTopFit
-                                ? "bg-emerald-500 animate-pulse"
-                                : isHighFit
-                                ? "bg-blue-500"
-                                : "bg-amber-500"
-                            }`}
+                              isHighFit
+                                ? "bg-[#B9E4E8]"
+                                : "bg-[#0A0B0D]/40"
+                              }`}
                           />
                           {score}% Fit
                         </span>
@@ -470,17 +464,16 @@ export function CrmPipelineTab({
                           onChange={(e) =>
                             onUpdateLeadStatus(lead.id, e.target.value as ProspectLead["status"])
                           }
-                          className={`rounded-[4px] px-2.5 py-1 text-[11px] font-medium border focus:outline-none cursor-pointer transition-all shadow-2xs ${
-                            lead.status === "New"
-                              ? "bg-sky-50 text-sky-700 border-sky-300 hover:bg-sky-100"
-                              : lead.status === "Contacted"
+                          className={`rounded-[4px] px-2.5 py-1 text-[11px] font-medium border focus:outline-none cursor-pointer transition-all shadow-2xs ${lead.status === "New"
+                            ? "bg-sky-50 text-sky-700 border-sky-300 hover:bg-sky-100"
+                            : lead.status === "Contacted"
                               ? "bg-purple-50 text-purple-700 border-purple-300 hover:bg-purple-100"
                               : lead.status === "Qualified"
-                              ? "bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100"
-                              : lead.status === "Meeting Booked"
-                              ? "bg-indigo-50 text-indigo-700 border-indigo-300 hover:bg-indigo-100"
-                              : "bg-green-50 text-green-700 border-green-300 hover:bg-green-100"
-                          }`}
+                                ? "bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100"
+                                : lead.status === "Meeting Booked"
+                                  ? "bg-indigo-50 text-indigo-700 border-indigo-300 hover:bg-indigo-100"
+                                  : "bg-green-50 text-green-700 border-green-300 hover:bg-green-100"
+                            }`}
                         >
                           <option value="New">● New</option>
                           <option value="Contacted">● Contacted</option>

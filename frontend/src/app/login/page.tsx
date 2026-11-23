@@ -227,11 +227,21 @@ export default function LoginPage() {
           aria-hidden="true"
         />
 
-        {/* Top: Logo and Name of Company */}
-        <Link href="/" className="relative z-10 flex items-center gap-3 group w-fit">
-          <PixelLogo size={32} />
-          <span className="text-base font-medium tracking-tight text-[#FFFFFF]">Prospail</span>
-        </Link>
+        {/* Top: Logo and Back to home right next to it */}
+        <div className="relative z-10 flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <PixelLogo size={28} />
+            <span className="text-base font-medium tracking-tight text-[#FFFFFF]">Prospail</span>
+          </Link>
+          <span className="text-white/20 select-none">/</span>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs text-[#EDEFF0]/70 hover:text-[#FFFFFF] transition-colors"
+          >
+            <i className="lni lni-arrow-left text-xs" aria-hidden="true" />
+            <span>Back to home</span>
+          </Link>
+        </div>
 
         {/* Center: Heading and Subheading about the project (Heading <= 8 words, Subtext <= 20 words) */}
         <div className="relative z-10 my-auto max-w-lg space-y-4">
@@ -251,14 +261,19 @@ export default function LoginPage() {
 
       {/* RIGHT: Editorial Login Section (Dark Theme, Borderless Card) */}
       <div className="flex flex-col justify-between min-h-screen p-6 sm:p-10 lg:p-14 relative bg-[#0A0B0D]">
-        {/* Top Bar Navigation */}
-        <div className="flex items-center justify-between w-full">
+        {/* Top Bar Navigation (With Logo on mobile, Back to home next to it) */}
+        <div className="flex items-center gap-3 w-full">
+          <Link href="/" className="flex items-center gap-2 lg:hidden">
+            <PixelLogo size={24} />
+            <span className="text-sm font-medium text-[#FFFFFF]">Prospail</span>
+          </Link>
+          <span className="text-white/20 select-none lg:hidden">/</span>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm text-[#EDEFF0]/70 hover:text-[#FFFFFF] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs text-[#EDEFF0]/70 hover:text-[#FFFFFF] transition-colors"
           >
-            <i className="lni lni-arrow-left text-sm" aria-hidden="true" />
-            <span>Back home</span>
+            <i className="lni lni-arrow-left text-xs" aria-hidden="true" />
+            <span>Back to home</span>
           </Link>
         </div>
 
@@ -339,27 +354,27 @@ export default function LoginPage() {
             <div id="gsi-button-container" className="hidden" aria-hidden="true" />
 
             {/* Trust and Policy Highlights */}
-            <div className="pt-4 space-y-3 text-xs text-[#EDEFF0]/60 font-normal">
+            <div className="pt-4 space-y-3 text-xs text-[#EDEFF0]/80 font-normal">
               <div className="flex items-center gap-2.5">
                 <i className="lni lni-check text-[#B9E4E8] text-sm shrink-0" aria-hidden="true" />
-                <span>Human approval required for sending</span>
+                <span className="text-[#EDEFF0]">Human approval required for sending</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <i className="lni lni-shield-2-check text-[#B9E4E8] text-sm shrink-0" aria-hidden="true" />
-                <span>Encrypted OAuth token authentication</span>
+                <span className="text-[#EDEFF0]">Encrypted OAuth token authentication</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Footer legal notes */}
+        {/* Footer legal notes with highlighted Terms and Privacy in white */}
         <div className="w-full max-w-sm mx-auto text-center text-xs text-[#EDEFF0]/50 py-2">
           By signing in you agree to Prospail{" "}
-          <Link href="/terms" className="underline hover:text-[#FFFFFF] transition-colors">
+          <Link href="/terms" className="text-[#FFFFFF] font-medium underline underline-offset-2 hover:text-[#B9E4E8] transition-colors">
             Terms
           </Link>{" "}
           and{" "}
-          <Link href="/privacy" className="underline hover:text-[#FFFFFF] transition-colors">
+          <Link href="/privacy" className="text-[#FFFFFF] font-medium underline underline-offset-2 hover:text-[#B9E4E8] transition-colors">
             Privacy
           </Link>
           .

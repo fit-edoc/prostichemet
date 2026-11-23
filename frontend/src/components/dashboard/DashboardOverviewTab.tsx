@@ -33,59 +33,59 @@ export function DashboardOverviewTab({
 
   return (
     <div className="space-y-6">
-      {/* Quick Metrics Bar with Multi-color Badges */}
+      {/* Quick Metrics Bar with High-Contrast Hero Preview Badges */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 rounded-md bg-white border border-zinc-200/80 shadow-xs space-y-1">
-          <span className="text-xs text-zinc-500 font-normal tracking-tight block">
+        <div className="p-4 rounded-xl bg-[#F4F6F7] border border-[#E6EAEC] space-y-1">
+          <span className="text-xs text-[#0A0B0D]/60 font-medium tracking-tight block">
             Discovered Leads
           </span>
           <div className="flex items-baseline justify-between pt-1">
-            <span className="text-2xl sm:text-3xl font-normal text-zinc-950 tracking-tight">
+            <span className="text-2xl sm:text-3xl font-medium text-[#0A0B0D] tracking-tight">
               {leads.length}
             </span>
-            <span className="bg-green-700/10 text-green-600 rounded-[2px] border-0 py-[2px] px-2 text-[10px] font-normal tracking-tight">
+            <span className="bg-[#B9E4E8]/40 text-[#0A0B0D] rounded px-2 py-0.5 text-[10px] font-medium tracking-tight">
               Live Evidence
             </span>
           </div>
         </div>
 
-        <div className="p-4 rounded-md bg-white border border-zinc-200/80 shadow-xs space-y-1">
-          <span className="text-xs text-zinc-500 font-normal tracking-tight block">
+        <div className="p-4 rounded-xl bg-[#F4F6F7] border border-[#E6EAEC] space-y-1">
+          <span className="text-xs text-[#0A0B0D]/60 font-medium tracking-tight block">
             High Fit ICP Matches
           </span>
           <div className="flex items-baseline justify-between pt-1">
-            <span className="text-2xl sm:text-3xl font-normal text-zinc-950 tracking-tight">
+            <span className="text-2xl sm:text-3xl font-medium text-[#0A0B0D] tracking-tight">
               {leads.filter((l) => (l.score || 0) >= 80).length}
             </span>
-            <span className="bg-blue-700/10 text-blue-600 rounded-[2px] border-0 py-[2px] px-2 text-[10px] font-normal tracking-tight">
+            <span className="bg-[#E6EAEC] text-[#0A0B0D] rounded px-2 py-0.5 text-[10px] font-medium tracking-tight">
               Score ≥ 80%
             </span>
           </div>
         </div>
 
-        <div className="p-4 rounded-md bg-white border border-zinc-200/80 shadow-xs space-y-1">
-          <span className="text-xs text-zinc-500 font-normal tracking-tight block">
+        <div className="p-4 rounded-xl bg-[#F4F6F7] border border-[#E6EAEC] space-y-1">
+          <span className="text-xs text-[#0A0B0D]/60 font-medium tracking-tight block">
             Synthesized ICPs
           </span>
           <div className="flex items-baseline justify-between pt-1">
-            <span className="text-2xl sm:text-3xl font-normal text-zinc-950 tracking-tight">
+            <span className="text-2xl sm:text-3xl font-medium text-[#0A0B0D] tracking-tight">
               {icps.length}
             </span>
-            <span className="bg-purple-700/10 text-purple-600 rounded-[2px] border-0 py-[2px] px-2 text-[10px] font-normal tracking-tight">
+            <span className="bg-[#E6EAEC] text-[#0A0B0D] rounded px-2 py-0.5 text-[10px] font-medium tracking-tight">
               RAG Grounded
             </span>
           </div>
         </div>
 
-        <div className="p-4 rounded-md bg-white border border-zinc-200/80 shadow-xs space-y-1">
-          <span className="text-xs text-zinc-500 font-normal tracking-tight block">
+        <div className="p-4 rounded-xl bg-[#F4F6F7] border border-[#E6EAEC] space-y-1">
+          <span className="text-xs text-[#0A0B0D]/60 font-medium tracking-tight block">
             Avg Response Lift
           </span>
           <div className="flex items-baseline justify-between pt-1">
-            <span className="text-2xl sm:text-3xl font-normal text-zinc-950 tracking-tight">
+            <span className="text-2xl sm:text-3xl font-medium text-[#0A0B0D] tracking-tight">
               +3.2x
             </span>
-            <span className="bg-amber-700/10 text-amber-600 rounded-[2px] border-0 py-[2px] px-2 text-[10px] font-normal tracking-tight">
+            <span className="bg-[#E6EAEC] text-[#0A0B0D] rounded px-2 py-0.5 text-[10px] font-medium tracking-tight">
               PAS Framework
             </span>
           </div>
@@ -146,8 +146,8 @@ export function DashboardOverviewTab({
                 lead.contactLinkedin && lead.contactLinkedin.startsWith("http")
                   ? lead.contactLinkedin
                   : lead.contactLinkedin
-                  ? `https://${lead.contactLinkedin}`
-                  : `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(
+                    ? `https://${lead.contactLinkedin}`
+                    : `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(
                       (lead.contactName || lead.ownerName || "") + " " + lead.companyName
                     )}`;
 
@@ -168,8 +168,8 @@ export function DashboardOverviewTab({
                         <span className="text-xs font-semibold text-zinc-950 tracking-tight">
                           {lead.companyName}
                         </span>
-                        <span className="bg-emerald-50 text-emerald-700 border border-emerald-200/80 px-2 py-0.5 rounded-[3px] text-[10px] font-semibold flex items-center gap-1">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        <span className="bg-[#B9E4E8]/35 text-[#0A0B0D] px-2 py-0.5 rounded font-medium text-[10px] flex items-center gap-1 tracking-tight">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#B9E4E8]" />
                           {lead.score || 85}% Fit
                         </span>
                         {lead.websiteLink && (

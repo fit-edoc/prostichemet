@@ -305,7 +305,7 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="h-screen w-full bg-[#FAFAFA] text-zinc-900 flex flex-col md:flex-row overflow-hidden selection:bg-zinc-900 selection:text-white font-normal tracking-tight">
+    <div className="h-screen w-full bg-[#F4F6F7] text-[#0A0B0D] flex flex-col md:flex-row overflow-hidden selection:bg-[#B9E4E8] selection:text-[#0A0B0D] font-sans">
       {/* 1. Sidebar Navigation */}
       <DashboardSidebar
         activeTab={activeTab}
@@ -319,7 +319,7 @@ export default function DashboardPage() {
       />
 
       {/* 2. Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#FAFAFA]">
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#FFFFFF]">
         {/* Top Header Bar */}
         <DashboardHeader
           activeTab={activeTab}
