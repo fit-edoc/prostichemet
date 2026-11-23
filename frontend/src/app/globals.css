@@ -286,3 +286,237 @@ kbd {
 .animate-gradient-orb {
   animation: gradientRotate 16s ease-in-out infinite;
 }
+
+/* ========================================================================= */
+/* HALFTONE DOT-MATRIX CHROME MATERIAL (Matches the Reference Image)        */
+/* ========================================================================= */
+
+@keyframes halftoneDrift {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 200% 200%;
+  }
+}
+
+@keyframes sweepSpecular {
+  0% {
+    transform: skewX(-20deg) translateX(-150%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: skewX(-20deg) translateX(300%);
+    opacity: 0;
+  }
+}
+
+/* Reusable Halftone Chrome Button Base */
+.halftone-chrome-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #0A0B0D;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  font-family: inherit;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.halftone-chrome-btn:hover {
+  transform: scale(1.04);
+}
+
+.halftone-chrome-btn:active {
+  transform: scale(0.96);
+}
+
+/* Diagonal Streaks with Halftone Dot-Matrix Mask */
+.halftone-chrome-btn .halftone-streak-grid {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    transparent 10%,
+    #7FA3C4 24%,
+    #F3ECDC 28%,
+    #7FA3C4 32%,
+    transparent 44%,
+    transparent 56%,
+    #7FA3C4 68%,
+    #F3ECDC 72%,
+    #7FA3C4 76%,
+    transparent 90%
+  );
+  background-size: 200% 200%;
+  animation: halftoneDrift 7s linear infinite;
+  -webkit-mask-image: radial-gradient(circle, #000000 1.2px, transparent 1.2px);
+  mask-image: radial-gradient(circle, #000000 1.2px, transparent 1.2px);
+  -webkit-mask-size: 3.5px 3.5px;
+  mask-size: 3.5px 3.5px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.halftone-chrome-btn:hover .halftone-streak-grid {
+  animation-duration: 2.5s;
+}
+
+/* Specular Light Sweep on Hover */
+.halftone-chrome-btn .halftone-sweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(243, 236, 220, 0.95), transparent);
+  transform: skewX(-20deg) translateX(-150%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.halftone-chrome-btn:hover .halftone-sweep {
+  animation: sweepSpecular 1.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Soft dark radial vignette behind label for guaranteed >4.5:1 contrast */
+.halftone-chrome-btn .halftone-vignette {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at center, rgba(10, 11, 13, 0.88) 0%, rgba(10, 11, 13, 0.45) 65%, transparent 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.halftone-chrome-btn .halftone-label {
+  position: relative;
+  z-index: 4;
+  color: #FFFFFF;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1;
+}
+
+/* ========================================================================= */
+/* LARGE HALFTONE SURFACE PANEL (For Final CTA)                              */
+/* ========================================================================= */
+
+.halftone-surface-panel {
+  position: relative;
+  background-color: #0A0B0D;
+  border-radius: 40px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.halftone-surface-panel .halftone-surface-grid {
+  position: absolute;
+  inset: 0;
+  border-radius: 40px;
+  background: linear-gradient(
+    135deg,
+    transparent 15%,
+    #7FA3C4 28%,
+    #F3ECDC 32%,
+    #7FA3C4 36%,
+    transparent 50%,
+    transparent 62%,
+    #7FA3C4 74%,
+    #F3ECDC 78%,
+    #7FA3C4 82%,
+    transparent 92%
+  );
+  background-size: 200% 200%;
+  animation: halftoneDrift 10s linear infinite;
+  -webkit-mask-image: radial-gradient(circle, #000000 2px, transparent 2px);
+  mask-image: radial-gradient(circle, #000000 2px, transparent 2px);
+  -webkit-mask-size: 6px 6px;
+  mask-size: 6px 6px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.halftone-surface-panel .halftone-surface-center {
+  position: absolute;
+  inset: 0;
+  border-radius: 40px;
+  background: radial-gradient(ellipse at center, rgba(10, 11, 13, 0.94) 0%, rgba(10, 11, 13, 0.6) 70%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.halftone-surface-panel .halftone-surface-content {
+  position: relative;
+  z-index: 3;
+}
+
+/* ========================================================================= */
+/* SIGNATURE ANIMATION: PIPELINE FLOW DOTS (8s loop)                         */
+/* ========================================================================= */
+
+@keyframes pipelineFlowDots {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -208;
+  }
+}
+
+.pipeline-flow-dots {
+  animation: pipelineFlowDots 8s linear infinite;
+}
+
+/* Details toggle chevron rotation */
+details[open] summary svg.chevron-toggle {
+  transform: rotate(180deg);
+}
+
+/* Visible Focus Ring in #B9E4E8 */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 2px solid #B9E4E8 !important;
+  outline-offset: 2px !important;
+}
+
+/* Accessibility: Prefers-Reduced-Motion Disables Every Animation */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .pipeline-flow-dots,
+  .halftone-chrome-btn .halftone-streak-grid,
+  .halftone-chrome-btn:hover .halftone-sweep,
+  .halftone-surface-panel .halftone-surface-grid {
+    animation: none !important;
+    transition: none !important;
+  }
+}
