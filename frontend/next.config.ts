@@ -9,7 +9,6 @@ const backendUrl = rawBackendUrl.replace(/\/api\/v1\/?$/, "").replace(/\/+$/, ""
 
 const nextConfig: NextConfig = {
   /* config options here */
-  reactCompiler: true,
   async rewrites() {
     return [
       {
