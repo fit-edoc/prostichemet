@@ -2,196 +2,106 @@
 
 import * as React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useAppDispatch, useAppSelector } from "../../hooks/useRedux";
-import { fetchCurrentUser, logout } from "../../store/slices/authSlice";
-import { signOut } from "next-auth/react";
-import { UserProfileDropdown } from "./UserProfileDropdown";
-import {
-  ArrowRight,
-  List,
-  X,
-  SquaresFour,
-} from "@phosphor-icons/react";
+import { PixelLogo } from "./PixelLogo";
 
 export function Navbar() {
-  const router = useRouter();
-  const dispatch = useAppDispatch();
-  const { user, token } = useAppSelector((state) => state.auth);
-  const [isScrolled, setIsScrolled] = React.useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const handleLogout = async () => {
-    setMobileMenuOpen(false);
-    dispatch(logout());
-    try {
-      await signOut({ redirect: false });
-    } catch {
-      // ignore
-    }
-    router.push("/login");
-  };
-
-  React.useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const hasFetchedUserRef = React.useRef(false);
-
-  React.useEffect(() => {
-    if (token && !user && !hasFetchedUserRef.current) {
-      hasFetchedUserRef.current = true;
-      dispatch(fetchCurrentUser());
-    }
-  }, [token, user, dispatch]);
-
-  const isAuthenticated = mounted && Boolean(token || user);
 
   return (
-    <>
-      <header
-        className={`fixed left-0 right-0 z-50 transition-all duration-300 flex items-center justify-between max-w-6xl mx-auto px-4 sm:px-6 pointer-events-none ${
-          isScrolled ? "top-2.5" : "top-4"
-        }`}
+    <header className="fixed top-0 left-0 right-0 z-50 px-[3%] py-6 flex justify-center pointer-events-none">
+      {/* Container matching hero section max-w-6xl with transparent background */}
+      <nav
+        aria-label="Primary navigation"
+        className="w-full max-w-6xl pointer-events-auto flex items-center justify-between bg-transparent"
       >
-        {/* Div 1 (Left): Brand Logo & Name */}
-        <div className="pointer-events-auto flex items-center px-4 py-2 rounded-full  backdrop-blur-md ">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <Image
-              src="/logo.png"
-              alt="Prospail"
-              width={100}
-              height={100}
-              className="w-7 h-7 rounded-md object-contain transition-transform group-hover:scale-105"
-              priority
-            />
-            <span className="text-sm font-medium tracking-tight text-white group-hover:text-neutral-200 transition-colors">
-              Prospail
-            </span>
-          </Link>
-        </div>
+        {/* LEFT: ONLY Logo */}
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 text-[#FFFFFF] font-medium text-sm focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
+        >
+          <PixelLogo size={24} />
+          <span className="tracking-tight text-base font-medium text-[#FFFFFF]">Prospail</span>
+        </Link>
 
-        {/* Div 2 (Center): Navigation Links */}
-        <nav className="pointer-events-auto hidden md:flex items-center gap-1 px-3 py-1.5 rounded-full bg-neutral-900/85 backdrop-blur-md border border-neutral-800/90 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.6)]">
-          <a
-            href="#demo"
-            className="px-3.5 py-1.5 rounded-full text-xs font-normal text-neutral-300 hover:text-white hover:bg-neutral-800/70 transition-all tracking-tight"
-          >
-            Product
-          </a>
-          <a
-            href="#features"
-            className="px-3.5 py-1.5 rounded-full text-xs font-normal text-neutral-300 hover:text-white hover:bg-neutral-800/70 transition-all tracking-tight"
-          >
-            Capabilities
-          </a>
-          <a
-            href="#comparison"
-            className="px-3.5 py-1.5 rounded-full text-xs font-normal text-neutral-300 hover:text-white hover:bg-neutral-800/70 transition-all tracking-tight"
-          >
-            Comparison
-          </a>
-          <a
-            href="#faq"
-            className="px-3.5 py-1.5 rounded-full text-xs font-normal text-neutral-300 hover:text-white hover:bg-neutral-800/70 transition-all tracking-tight"
-          >
-            FAQ
-          </a>
-        </nav>
-
-        {/* Div 3 (Right): Action Links & Controls */}
-        <div className="pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-900/85 backdrop-blur-md border border-neutral-800/90 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.6)]">
-          {isAuthenticated ? (
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => router.push("/dashboard")}
-                className="btn-bevel bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-white px-3 py-1.5 flex items-center gap-1.5 text-xs font-normal cursor-pointer"
-              >
-                <SquaresFour className="w-3.5 h-3.5 text-white" />
-                <span>Dashboard</span>
-              </button>
-              <UserProfileDropdown />
-            </div>
-          ) : (
-            <button
-              onClick={() => router.push("/login")}
-              className="btn-bevel bg-gradient-to-b from-neutral-800 to-neutral-900 hover:from-neutral-700 hover:to-neutral-800 text-white border border-neutral-600/80 font-medium px-3.5 py-1.5 flex items-center gap-1.5 text-xs tracking-tight cursor-pointer group shadow-[inset_0px_1px_1px_rgba(255,255,255,0.25),0_4px_16px_-2px_rgba(0,0,0,0.5)]"
+        {/* RIGHT: Three Nav Items + White CTA Button with relaxed spacing */}
+        <div className="flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-8 text-sm text-[#EDEFF0]/75 font-normal">
+            <a
+              href="#pipeline"
+              className="hover:text-[#FFFFFF] transition-colors focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
             >
-              <span className="text-white font-medium">Sign In</span>
-              <ArrowRight className="w-3 h-3 text-white transition-transform group-hover:translate-x-0.5" />
-            </button>
-          )}
+              Pipeline
+            </a>
+            <a
+              href="#dashboard"
+              className="hover:text-[#FFFFFF] transition-colors focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
+            >
+              System
+            </a>
+            <a
+              href="#faq"
+              className="hover:text-[#FFFFFF] transition-colors focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
+            >
+              Inquiries
+            </a>
+          </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Menu"
-            className="md:hidden w-7 h-7 rounded-full border border-neutral-700 bg-neutral-800/80 flex items-center justify-center text-neutral-300 hover:text-white transition-all cursor-pointer"
+          <Link
+            href="/login"
+            className="inline-flex items-center justify-center px-5 py-2 rounded-full bg-[#FFFFFF] text-[#0A0B0D] text-xs font-medium tracking-tight hover:bg-[#EDEFF0] transition-colors focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none"
           >
-            {mobileMenuOpen ? (
-              <X className="w-3.5 h-3.5" />
-            ) : (
-              <List className="w-3.5 h-3.5" />
-            )}
+            Start research
+          </Link>
+
+          {/* Mobile Menu Toggle Button (Visible below 768px) */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+            className="md:hidden flex items-center justify-center w-7 h-7 text-[#EDEFF0] focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
+          >
+            <i
+              className={`lni ${mobileMenuOpen ? "lni-xmark" : "lni-menu-hamburger-1"} text-base`}
+              aria-hidden="true"
+            />
           </button>
         </div>
-      </header>
+      </nav>
 
-      {/* Mobile Drawer (Dark Neutral Theme) */}
+      {/* Mobile Drawer (Below 768px) */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed top-20 left-4 right-4 bg-neutral-950/95 border border-neutral-800 rounded-2xl p-5 shadow-2xl backdrop-blur-xl flex flex-col gap-3 text-xs font-normal tracking-tight z-50 text-neutral-200">
+        <div className="pointer-events-auto md:hidden fixed top-20 left-[3%] right-[3%] max-w-6xl mx-auto bg-[#0A0B0D] p-6 rounded-2xl flex flex-col gap-4 text-sm font-medium z-50 border border-white/[0.08]">
           <a
-            href="#demo"
+            href="#pipeline"
             onClick={() => setMobileMenuOpen(false)}
-            className="py-1.5 px-3 rounded-lg hover:bg-neutral-900 text-neutral-300 hover:text-white transition-colors"
+            className="text-[#EDEFF0] hover:text-[#FFFFFF] transition-colors py-2"
           >
-            Product
+            Pipeline
           </a>
           <a
-            href="#features"
+            href="#dashboard"
             onClick={() => setMobileMenuOpen(false)}
-            className="py-1.5 px-3 rounded-lg hover:bg-neutral-900 text-neutral-300 hover:text-white transition-colors"
+            className="text-[#EDEFF0] hover:text-[#FFFFFF] transition-colors py-2"
           >
-            Capabilities
-          </a>
-          <a
-            href="#comparison"
-            onClick={() => setMobileMenuOpen(false)}
-            className="py-1.5 px-3 rounded-lg hover:bg-neutral-900 text-neutral-300 hover:text-white transition-colors"
-          >
-            Comparison
+            System
           </a>
           <a
             href="#faq"
             onClick={() => setMobileMenuOpen(false)}
-            className="py-1.5 px-3 rounded-lg hover:bg-neutral-900 text-neutral-300 hover:text-white transition-colors"
+            className="text-[#EDEFF0] hover:text-[#FFFFFF] transition-colors py-2"
           >
-            FAQ
+            Inquiries
           </a>
-          <div className="pt-2 border-t border-neutral-800 flex flex-col gap-2">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                router.push("/login");
-              }}
-              className="btn-bevel bg-gradient-to-b from-neutral-800 to-neutral-900 hover:from-neutral-700 hover:to-neutral-800 text-white border border-neutral-600/80 font-medium py-2 flex items-center justify-center gap-1.5 text-xs tracking-tight cursor-pointer shadow-[inset_0px_1px_1px_rgba(255,255,255,0.25),0_4px_16px_-2px_rgba(0,0,0,0.5)]"
-            >
-              <span className="text-white font-medium">Sign In</span>
-              <ArrowRight className="w-3 h-3 text-white" />
-            </button>
-          </div>
+          <Link
+            href="/login"
+            onClick={() => setMobileMenuOpen(false)}
+            className="text-[#EDEFF0] hover:text-[#FFFFFF] transition-colors py-2"
+          >
+            Sign in
+          </Link>
         </div>
       )}
-    </>
+    </header>
   );
 }
