@@ -268,13 +268,7 @@ export default function LoginPage() {
             <span className="text-sm font-medium text-[#FFFFFF]">Prospail</span>
           </Link>
           <span className="text-white/20 select-none lg:hidden">/</span>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs text-[#EDEFF0]/70 hover:text-[#FFFFFF] transition-colors"
-          >
-            <i className="lni lni-arrow-left text-xs" aria-hidden="true" />
-            <span>Back to home</span>
-          </Link>
+          
         </div>
 
         {/* Centered Borderless Login Card */}
