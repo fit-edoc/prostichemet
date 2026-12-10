@@ -43,7 +43,10 @@ class ApiClient {
 
   async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
     const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
-    const primaryBase = this.getBaseUrl();
+    // Keep the Google credential exchange on the frontend origin in browsers.
+    const useAuthProxy = typeof window !== 'undefined' &&
+      (cleanEndpoint === '/auth/google' || cleanEndpoint === '/auth/me');
+    const primaryBase = useAuthProxy ? '/api/v1' : this.getBaseUrl();
     const primaryUrl = primaryBase === '/api/v1' ? `/api/v1${cleanEndpoint}` : `${primaryBase}${cleanEndpoint}`;
     const token = this.getAuthToken();
 

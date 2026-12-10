@@ -29,11 +29,11 @@ export default function LoginPage() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { data: session, status: sessionStatus } = useSession();
-  const { isLoading: isAuthLoading, error: reduxError, token } = useAppSelector((state) => state.auth);
+  const { isLoading: isAuthLoading, token } = useAppSelector((state) => state.auth);
 
   const [isProcessing, setIsProcessing] = React.useState(false);
   const [statusMessage, setStatusMessage] = React.useState<string | null>(null);
-  const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
+  const [showSignInNotice, setShowSignInNotice] = React.useState(false);
   const hasAttemptedSessionSync = React.useRef(false);
 
   const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "";
@@ -74,7 +74,7 @@ export default function LoginPage() {
       if (!response.credential) return;
 
       setIsProcessing(true);
-      setErrorMessage(null);
+      setShowSignInNotice(false);
       setStatusMessage("Authenticating with Google...");
 
       try {
@@ -88,17 +88,13 @@ export default function LoginPage() {
           await routeUserAfterLogin();
         } else {
           console.error("[Login Error]:", resultAction.payload);
-          setErrorMessage(
-            typeof resultAction.payload === "string"
-              ? resultAction.payload
-              : "Sign in could not be completed. Please try again."
-          );
+          setShowSignInNotice(true);
           setIsProcessing(false);
           setStatusMessage(null);
         }
       } catch (err: any) {
         console.error("[Login Exception]:", err);
-        setErrorMessage(err?.message || "Sign in could not be completed. Please try again.");
+        setShowSignInNotice(true);
         setIsProcessing(false);
         setStatusMessage(null);
       }
@@ -126,17 +122,13 @@ export default function LoginPage() {
           await routeUserAfterLogin();
         } else {
           console.error("[Session Sync Error]:", resultAction.payload);
-          setErrorMessage(
-            typeof resultAction.payload === "string"
-              ? resultAction.payload
-              : "Could not connect to workspace. Please ensure the backend server is running."
-          );
+          setShowSignInNotice(true);
           setIsProcessing(false);
           setStatusMessage(null);
         }
       }).catch((err: any) => {
         console.error("[Session Sync Exception]:", err);
-        setErrorMessage(err?.message || "Could not connect to workspace. Please ensure the backend server is running.");
+        setShowSignInNotice(true);
         setIsProcessing(false);
         setStatusMessage(null);
       });
@@ -200,7 +192,7 @@ export default function LoginPage() {
 
   const handleGoogleSignInClick = async () => {
     try {
-      setErrorMessage(null);
+      setShowSignInNotice(false);
       setIsProcessing(true);
       setStatusMessage("Connecting to Google Sign-In...");
 
@@ -209,14 +201,14 @@ export default function LoginPage() {
       });
     } catch (err: any) {
       console.warn("Google sign-in error:", err?.message);
-      setErrorMessage(err?.message || "Failed to connect to Google Sign-In. Please try again.");
+      setShowSignInNotice(true);
       setIsProcessing(false);
       setStatusMessage(null);
     }
   };
 
   const handleDevBypassLogin = async () => {
-    setErrorMessage(null);
+    setShowSignInNotice(false);
     setIsProcessing(true);
     setStatusMessage("Signing into local dev workspace...");
     try {
@@ -226,12 +218,12 @@ export default function LoginPage() {
       if (loginWithGoogle.fulfilled.match(resultAction)) {
         await routeUserAfterLogin();
       } else {
-        setErrorMessage("Dev login failed. Ensure backend is running.");
+        setShowSignInNotice(true);
         setIsProcessing(false);
         setStatusMessage(null);
       }
     } catch (err: any) {
-      setErrorMessage(err?.message || "Dev login error.");
+      setShowSignInNotice(true);
       setIsProcessing(false);
       setStatusMessage(null);
     }
@@ -305,18 +297,6 @@ export default function LoginPage() {
                 Sign in with Google to review campaigns, manage research, and inspect evidence.
               </p>
             </div>
-
-            {/* Error Message Notice */}
-            {(errorMessage || reduxError) && (
-              <div className="p-4 rounded-2xl bg-white/[0.08] text-[#EDEFF0] text-xs flex items-start gap-3">
-                <i className="lni lni-locked-2 text-[#B9E4E8] text-base mt-0.5 shrink-0" aria-hidden="true" />
-                <span>
-                  {(errorMessage || reduxError)?.includes("Failed to fetch")
-                    ? "Unable to reach the backend API. Please ensure the backend server is running."
-                    : errorMessage || reduxError}
-                </span>
-              </div>
-            )}
 
             {/* Status Processing Indicator */}
             {statusMessage && (
@@ -408,6 +388,21 @@ export default function LoginPage() {
           .
         </div>
       </div>
+      {showSignInNotice && (
+        <div className="fixed inset-x-4 bottom-4 z-50 flex items-start gap-4 rounded-xl border border-white/15 bg-[#202226] px-4 py-3 shadow-lg sm:left-auto sm:right-6 sm:w-80">
+          <p role="alert" className="flex-1 text-sm text-white">
+            We couldn?t sign you in. Please try again in a moment.
+          </p>
+          <button
+            type="button"
+            aria-label="Dismiss notification"
+            onClick={() => setShowSignInNotice(false)}
+            className="rounded px-2 py-1 text-xs text-white/80 hover:bg-white/10 hover:text-white"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
     </div>
   );
 }

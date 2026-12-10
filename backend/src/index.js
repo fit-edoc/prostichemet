@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const { isOriginAllowed } = require('./config/corsOptions');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 const apiV1Router = require('./routes');
@@ -16,35 +17,13 @@ const port = process.env.PORT || 4000;
 // Trust reverse proxy (e.g. Render, Cloudflare, Nginx, Vercel) for accurate client IP rate limiting
 app.set('trust proxy', 1);
 
-// Allowed origins including production, preview environments, and local dev
-const defaultOrigins = [
-  'https://prospail.vercel.app',
-  'http://localhost:3000',
-  'http://127.0.0.1:3000',
-];
-
-const envOrigins = process.env.ALLOWED_ORIGINS
-  ? process.env.ALLOWED_ORIGINS.split(',').map(s => s.trim().replace(/\/$/, ''))
-  : [];
-
-const allowedOrigins = [...new Set([...defaultOrigins, ...envOrigins])];
+const envOrigins = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/$/, ''))
+  .filter(Boolean);
 
 app.use(cors({
-  origin: (origin, callback) => {
-    // Allow non-browser requests (e.g. server-to-server, curl, health checks)
-    if (!origin) return callback(null, true);
-
-    const cleanOrigin = origin.replace(/\/$/, '');
-    if (
-      allowedOrigins.includes(cleanOrigin) ||
-      allowedOrigins.includes('*') ||
-      cleanOrigin.endsWith('.vercel.app') ||
-      cleanOrigin.includes('localhost')
-    ) {
-      return callback(null, true);
-    }
-    return callback(null, false);
-  },
+  origin: (origin, callback) => callback(null, isOriginAllowed(origin, envOrigins)),
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
