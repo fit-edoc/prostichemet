@@ -26,14 +26,7 @@ class ApiClient {
         window.location.hostname === 'localhost' ||
         window.location.hostname === '127.0.0.1';
 
-      if (isLocalhost) {
-        const local = (
-          process.env.NEXT_PUBLIC_BACKEND_URL ||
-          process.env.BACKEND_URL ||
-          'http://127.0.0.1:4000/api/v1'
-        ).replace(/\/+$/, '');
-        return local.endsWith('/api/v1') ? local : `${local}/api/v1`;
-      }
+      if (isLocalhost) return '/api/v1';
 
       // In production browser (e.g. deployed on Vercel):
       const configured = process.env.NEXT_PUBLIC_BACKEND_URL || process.env.BACKEND_URL;
@@ -63,12 +56,14 @@ class ApiClient {
       headers['Authorization'] = `Bearer ${token}`;
     }
 
+    let receivedResponse = false;
     try {
       const response = await fetch(primaryUrl, {
         ...options,
         headers,
       });
 
+      receivedResponse = true;
       const contentType = response.headers.get('content-type') || '';
       let json: ApiResponse<T> | null = null;
 
@@ -97,17 +92,10 @@ class ApiClient {
 
       return json.data as T;
     } catch (error: any) {
-      // In-browser resilience fallback:
-      // If primary request failed (e.g., cross-origin Failed to fetch, network timeout, or connection refused),
-      // retry once via the alternate route (proxy vs direct)
-      if (typeof window !== 'undefined') {
-        const isLocalhost =
-          window.location.hostname === 'localhost' ||
-          window.location.hostname === '127.0.0.1';
-
-        const fallbackUrl = primaryUrl.startsWith('http')
-          ? `/api/v1${cleanEndpoint}`
-          : (isLocalhost ? `http://127.0.0.1:4000/api/v1${cleanEndpoint}` : null);
+      // Retry a read on a transport failure. A write may already have reached the backend.
+      const method = options.method?.toUpperCase() || 'GET';
+      if (typeof window !== 'undefined' && !receivedResponse && method === 'GET') {
+        const fallbackUrl = primaryUrl.startsWith('http') ? `/api/v1${cleanEndpoint}` : null;
 
         if (fallbackUrl && fallbackUrl !== primaryUrl) {
           try {

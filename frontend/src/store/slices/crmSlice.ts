@@ -82,6 +82,30 @@ export const runCustomResearch = createAsyncThunk(
   }
 );
 
+export const deleteLead = createAsyncThunk(
+  'crm/deleteLead',
+  async (id: number, { rejectWithValue }) => {
+    try {
+      await crmApi.deleteLead(id);
+      return id;
+    } catch (err: any) {
+      return rejectWithValue(err.message);
+    }
+  }
+);
+
+export const deleteAllLeads = createAsyncThunk(
+  'crm/deleteAllLeads',
+  async (_, { rejectWithValue }) => {
+    try {
+      const data = await crmApi.deleteAllLeads();
+      return data;
+    } catch (err: any) {
+      return rejectWithValue(err.message);
+    }
+  }
+);
+
 const crmSlice = createSlice({
   name: 'crm',
   initialState,
@@ -141,11 +165,25 @@ const crmSlice = createSlice({
       })
       .addCase(runCustomResearch.fulfilled, (state, action) => {
         state.isResearching = false;
-        state.leads = [...action.payload.leads, ...state.leads];
+        const updatedIds = new Set(action.payload.leads.map((lead) => lead.id));
+        state.leads = [...action.payload.leads, ...state.leads.filter((lead) => !updatedIds.has(lead.id))];
       })
       .addCase(runCustomResearch.rejected, (state, action) => {
         state.isResearching = false;
         state.error = action.payload as string;
+      })
+      // deleteLead
+      .addCase(deleteLead.fulfilled, (state, action) => {
+        state.leads = state.leads.filter((l) => l.id !== action.payload);
+        if (state.selectedLead?.id === action.payload) {
+          state.selectedLead = null;
+        }
+      })
+      // deleteAllLeads
+      .addCase(deleteAllLeads.fulfilled, (state) => {
+        state.leads = [];
+        state.selectedLead = null;
+        state.activeColdEmail = null;
       });
   },
 });

@@ -17,24 +17,15 @@ const loginWithGoogle = async (req, res, next) => {
     const result = await authService.loginWithGoogle(req.body);
     return successResponse(res, result, 200);
   } catch (error) {
-    // Log detailed failure to server console (Render logs) for debugging
-    console.error('❌ [AUTH FAILURE] /api/v1/auth/google:', {
-      error: error.message,
-      stack: error.stack,
-      payload: {
-        hasIdToken: !!req.body?.idToken,
-        email: req.body?.email,
-        name: req.body?.name,
-      },
-    });
-
-    // Send generic, safe error message to client without exposing database or system internals
-    return errorResponse(
-      res,
-      'AUTH_FAILED',
-      error.message || 'Sign in could not be completed. Please try again.',
-      401
-    );
+    if (error.code === 'INVALID_GOOGLE_TOKEN') {
+      return errorResponse(res, error.code, error.message, 401);
+    }
+    if (error.code === 'AUTH_CONFIGURATION_UNAVAILABLE') {
+      return errorResponse(res, error.code, error.message, 503);
+    }
+    // Drizzle wraps driver errors in cause. Log codes only to avoid query parameters and user data.
+    console.error('Google sign-in backend failure:', error.cause?.code || error.code || error.name);
+    return errorResponse(res, 'AUTH_BACKEND_UNAVAILABLE', 'Sign-in is temporarily unavailable. Please try again later.', 503);
   }
 };
 

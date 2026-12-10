@@ -76,10 +76,10 @@ export function ColdEmailDrawer({
                 />
                 <div>
                   <h4 className="text-xs font-medium text-zinc-950 tracking-tight">
-                    {lead.contactName || "Decision Maker"}
+                    {lead.contactName || (lead.source === "scraper" ? "Sales team" : "Decision Maker")}
                   </h4>
                   <p className="text-[11px] text-zinc-500">
-                    {lead.contactTitle || "Head of Revenue"} · {lead.companyName}
+                    {lead.contactTitle || (lead.source === "scraper" ? "Company contact" : "Head of Revenue")} · {lead.companyName}
                   </p>
                 </div>
               </div>
@@ -103,11 +103,21 @@ export function ColdEmailDrawer({
               </div>
               <div>
                 <span className="text-[10px] text-zinc-400 block mb-0.5 uppercase">
-                  Verification
+                  Mail Domain
                 </span>
-                <span className="bg-purple-700/10 text-purple-600 rounded-[2px] border-0 py-[2px] px-1.5 text-[10px]">
-                  SMTP Verified
-                </span>
+                {lead.domainHasMx === true ? (
+                  <span className="bg-emerald-700/10 text-emerald-700 rounded-[2px] border-0 py-[2px] px-1.5 text-[10px]">
+                    Domain can receive mail
+                  </span>
+                ) : lead.domainHasMx === false ? (
+                  <span className="bg-amber-700/10 text-amber-700 rounded-[2px] border-0 py-[2px] px-1.5 text-[10px]">
+                    No MX record
+                  </span>
+                ) : (
+                  <span className="bg-zinc-100 text-zinc-600 rounded-[2px] border-0 py-[2px] px-1.5 text-[10px]">
+                    {lead.contactEmail ? "MX unchecked" : "No email"}
+                  </span>
+                )}
               </div>
             </div>
           </div>

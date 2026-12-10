@@ -4,9 +4,10 @@ const cors = require('cors');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 const apiV1Router = require('./routes');
+const { isLocalDevelopmentRequest } = require('./middleware/rateLimiter');
 const { errorHandler } = require('./middleware/errorHandler');
 const { successResponse, errorResponse } = require('./utils/response');
-const { initDatabase } = require('./db');
+const { client: databaseClient, initDatabase } = require('./db');
 const ragService = require('./services/ragService');
 
 const app = express();
@@ -88,7 +89,7 @@ const generalLimiter = rateLimit({
   legacyHeaders: false, // Disable deprecated X-RateLimit-* headers
   skip: (req) => {
     // Skip CORS preflight checks and health check probes so uptime monitors are not blocked
-    return req.method === 'OPTIONS' || req.path === '/health' || req.path.endsWith('/health');
+    return isLocalDevelopmentRequest(req) || req.method === 'OPTIONS' || req.path === '/health' || req.path.endsWith('/health');
   },
   handler: (req, res) => {
     return errorResponse(
@@ -123,7 +124,7 @@ const aiResearchLimiter = rateLimit({
   limit: parseInt(process.env.AI_RATE_LIMIT_MAX_REQUESTS, 10) || 40, // 40 AI operations per window
   standardHeaders: true,
   legacyHeaders: false,
-  skip: (req) => req.method === 'OPTIONS',
+  skip: (req) => req.method === 'OPTIONS' || isLocalDevelopmentRequest(req),
   handler: (req, res) => {
     return errorResponse(
       res,
@@ -171,6 +172,23 @@ app.get('/api/v1/health', (req, res) => {
     service: 'Prospail AI GTM Backend',
     version: '1.0.0',
   });
+});
+
+// Render readiness probe. Keep /health as a process liveness check.
+app.get('/ready', async (_req, res) => {
+  try {
+    const [state] = await databaseClient`
+      SELECT to_regclass('users') IS NOT NULL
+        AND to_regclass('workspaces') IS NOT NULL
+        AND to_regclass('workspace_members') IS NOT NULL
+        AND to_regclass('crm_prospects') IS NOT NULL
+        AND to_regclass('ai_runs') IS NOT NULL AS ready
+    `;
+    if (state.ready) return successResponse(res, { status: 'ready' });
+  } catch (error) {
+    console.warn('Database readiness check failed:', error.code || error.name);
+  }
+  return errorResponse(res, 'DATABASE_UNAVAILABLE', 'Database is not ready.', 503);
 });
 
 // Centralized error handling

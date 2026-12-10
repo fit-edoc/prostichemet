@@ -48,7 +48,10 @@ export type IcpProfile = ICPProfile;
 export interface LeadEvidence {
   trigger?: string;
   painPointMatch?: string;
+  matched_criteria?: string[];
   reason?: string;
+  companyLinkedin?: string | null;
+  quotes?: Array<{ criterion?: string; quote: string; source_url?: string }>;
 }
 
 export interface ProspectLead {
@@ -69,6 +72,16 @@ export interface ProspectLead {
   signals?: string[] | null;
   status: 'New' | 'Contacted' | 'Qualified' | 'Meeting Booked' | 'Replied' | 'Unresponsive';
   score: number;
+  source?: 'gemini' | 'scraper' | string | null;
+  domain?: string | null;
+  emailVerified?: boolean | null;
+  domainHasMx?: boolean | null;
+  noEmail?: boolean;
+  icpScore?: number | null;
+  crawledAt?: string | null;
+  lastVerifiedAt?: string | null;
+  freshnessStatus?: string | null;
+  signalDetails?: Array<{ type: string; text: string; source_url: string; detected_at: string; expires_at: string }> | null;
   createdAt?: string;
 }
 

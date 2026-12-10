@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Button } from "../ui/Button";
 import { UserProfileDropdown } from "../common/UserProfileDropdown";
-import { Sparkle, Cpu } from "@phosphor-icons/react";
+import { MagnifyingGlassIcon, CpuChipIcon } from "@heroicons/react/24/outline";
 import { DashboardTab } from "./DashboardSidebar";
 
 interface DashboardHeaderProps {
@@ -26,58 +26,44 @@ export function DashboardHeader({
   const getTabTitle = (tab: DashboardTab) => {
     switch (tab) {
       case "overview":
-        return "GTM Overview";
+        return "Overview";
       case "profile":
-        return "Business Profile";
+        return "Company Profile";
       case "icp":
-        return "AI ICP Generator";
+        return "ICP Engine";
       case "pipeline":
-        return "Evidence Pipeline & CRM";
+        return "Leads";
       case "research":
-        return "Signal Detector Agent";
+        return "Signal Research";
       case "rag":
-        return "Web Scraping & RAG";
+        return "Knowledge Base";
       default:
         return "Dashboard";
     }
   };
 
   return (
-    <header className="h-14 px-6 border-b border-[#E6EAEC] bg-[#F4F6F7] flex items-center justify-between shrink-0 sticky top-0 z-20 select-none">
-      {/* Left Breadcrumb & Window Dots (Matching Hero Section Preview) */}
-      <div className="flex items-center gap-3 text-xs">
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#E6EAEC]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#E6EAEC]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#E6EAEC]" />
-        </div>
-        <span className="font-medium text-[#0A0B0D]">
-          {workspaceName || "Acme Outbound"}
+    <header className="h-14 px-5 border-b border-zinc-200/70 bg-white flex items-center justify-between shrink-0 sticky top-0 z-20 select-none">
+      <div className="flex items-center gap-2 text-sm min-w-0">
+        <span className="font-medium text-zinc-950 truncate">
+          {workspaceName || "Workspace"}
         </span>
-        <span className="text-[#0A0B0D]/30">/</span>
-        <span className="text-[#0A0B0D]/60 truncate max-w-[200px]">
+        <span className="text-zinc-300">/</span>
+        <h1 className="font-medium text-zinc-600 truncate">
           {getTabTitle(activeTab)}
-        </span>
+        </h1>
       </div>
 
-      {/* Right Controls & Status Badges */}
       <div className="flex items-center gap-3">
-        <span className="px-2 py-0.5 rounded-[4px] bg-[#E6EAEC] text-[#0A0B0D] text-[11px] font-medium tracking-tight">
-          Active Workspace
-        </span>
-        <span className="text-[#0A0B0D]/60 text-[11px] hidden sm:inline">
-          CSV export enabled
-        </span>
-
         {activeTab === "pipeline" && (
           <Button
             variant="primary"
             size="sm"
             onClick={onRunResearch}
             isLoading={isResearching}
-            leftIcon={<Sparkle className="w-3.5 h-3.5" />}
+            leftIcon={<MagnifyingGlassIcon className="w-3.5 h-3.5" />}
           >
-            Discover Signals
+            Find Leads
           </Button>
         )}
 
@@ -87,9 +73,9 @@ export function DashboardHeader({
             size="sm"
             onClick={onGenerateIcp}
             isLoading={isIcpGenerating}
-            leftIcon={<Cpu className="w-3.5 h-3.5" />}
+            leftIcon={<CpuChipIcon className="w-3.5 h-3.5" />}
           >
-            Synthesize ICP
+            Generate ICP
           </Button>
         )}
 

@@ -1,0 +1,1060 @@
+{
+  "generatedAt": "2026-12-04T13:21:56.136Z",
+  "embeddingModel": "gemini-embedding-001",
+  "embeddingDimensions": 768,
+  "indexStats": {
+    "totalChunks": 144,
+    "cacheHits": 144,
+    "geminiEmbedCalls": 0
+  },
+  "txUpsertVerifiedCount": 13,
+  "crmProspectsScraperCount": 0,
+  "companies": {
+    "scaleAgentAI": {
+      "businessProfile": {
+        "id": 7,
+        "workspaceId": 1,
+        "companyName": "ScaleAgent AI",
+        "industry": "AI & Workflow Automation",
+        "valueProposition": "We build custom AI voice & SDR research agents for B2B tech companies to 3x outbound conversions.",
+        "targetAudience": "B2B SaaS and high-growth sales teams",
+        "region": null
+      },
+      "icpProfile": {
+        "id": 5,
+        "title": "B2B SaaS and High-Growth Sales Teams",
+        "targetIndustries": [
+          "B2B SaaS",
+          "High-Growth Tech Startups",
+          "AI & Software"
+        ],
+        "targetRoles": [
+          "Founder",
+          "CEO",
+          "CRO",
+          "VP of Sales",
+          "Head of Growth"
+        ]
+      },
+      "summary": {
+        "domainsEvaluated": 18,
+        "leadsQualifiedCount": 13,
+        "rejectedCount": 5,
+        "totalScorerTokensUsed": 28830,
+        "avgTokensPerDomain": 1602
+      },
+      "leads": [
+        {
+          "diagnosticMaxSimilarity": 0.648,
+          "tokensUsedForDomain": null,
+          "modelUsed": "gemini-3.8-flash",
+          "lead": {
+            "workspaceId": 1,
+            "icpProfileId": 5,
+            "companyName": "Mintlify",
+            "ownerName": null,
+            "companySize": null,
+            "websiteLink": "https://www.mintlify.com/",
+            "industry": null,
+            "location": null,
+            "contactName": null,
+            "contactTitle": null,
+            "contactEmail": null,
+            "contactLinkedin": "https://www.linkedin.com/company/mintlify",
+            "socialLinks": {
+              "github": "https://github.com/mintlify",
+              "twitter": "https://x.com/mintlify",
+              "youtube": "https://www.youtube.com/@getmintlify",
+              "linkedin": "https://www.linkedin.com/company/mintlify"
+            },
+            "phones": [],
+            "evidence": {
+              "trigger": "The intelligent documentation platform Self-updating documentation for startups , enterprises , and agents .",
+              "painPointMatch": "Industry: B2B SaaS, Industry: AI & Software, Industry: High-Growth Tech Startups, Geography: Global",
+              "reason": "Mintlify directly fits the target buyer profile as a high-growth B2B SaaS and AI/software documentation platform catering to developers and enterprise technology teams. While exact employee numbers are not specified in the text, its product, market, and business model align closely with the target buyer profile.",
+              "companyLinkedin": "https://www.linkedin.com/company/mintlify",
+              "quotes": [
+                {
+                  "quote": "The intelligent documentation platform Self-updating documentation for startups , enterprises , and agents .",
+                  "source_url": "https://www.mintlify.com/"
+                },
+                {
+                  "quote": "One platform for your entire knowledge stack. Agents that keep work moving 24/7.",
+                  "source_url": "https://www.mintlify.com/"
+                },
+                {
+                  "quote": "Join 20,000+ of the world's most ambitious companies building for agents.",
+                  "source_url": "https://www.mintlify.com/"
+                }
+              ]
+            },
+            "signals": [],
+            "signalDetails": [],
+            "status": "New",
+            "score": 80,
+            "source": "scraper",
+            "domain": "mintlify.com",
+            "emailVerified": null,
+            "icpScore": 0.8,
+            "crawledAt": "2026-12-04T13:04:32.372Z",
+            "lastVerifiedAt": "2026-12-04T13:19:55.801Z",
+            "freshnessStatus": "fresh",
+            "contentHash": "bb728fdc288f875be926ec4849bbcd2106eeac865a6a1a216b428fcbd057a5e3"
+          }
+        },
+        {
+          "diagnosticMaxSimilarity": 0.6414,
+          "tokensUsedForDomain": null,
+          "modelUsed": "gemini-3.8-flash",
+          "lead": {
+            "workspaceId": 1,
+            "icpProfileId": 5,
+            "companyName": "Agentic Infrastructure",
+            "ownerName": null,
+            "companySize": null,
+            "websiteLink": "https://vercel.com/",
+            "industry": null,
+            "location": "Global (United States, United Kingdom, Germany, Australia)",
+            "contactName": null,
+            "contactTitle": null,
+            "contactEmail": null,
+            "contactLinkedin": "https://www.linkedin.com/company/vercel",
+            "socialLinks": {
+              "github": "https://github.com/vercel",
+              "twitter": "https://x.com/vercel",
+              "youtube": "https://www.youtube.com/@VercelHQ",
+              "facebook": "https://www.facebook.com/VercelHQ",
+              "linkedin": "https://www.linkedin.com/company/vercel",
+              "instagram": "https://www.instagram.com/vercel"
+            },
+            "phones": [],
+            "evidence": {
+              "trigger": "Actively hiring 6 roles including Account Executive, Business Development Representative, Marketing Manager",
+              "painPointMatch": "B2B SaaS, High-Growth Tech Startups, AI & Software, Global geography, Active outbound sales team with SDR/BDR presence",
+              "reason": "Vercel is an AI and software infrastructure company operating globally within the B2B tech sector. Their active hiring of Business Development Representatives and Account Executives indicates an outbound GTM team that matches the target customer profile for SDR research and outbound acceleration tools.",
+              "companyLinkedin": "https://www.linkedin.com/company/vercel",
+              "quotes": [
+                {
+                  "quote": "Vercel is agentic infrastructure for every app and agent. We’re the platform where humans and agents build software together.",
+                  "source_url": "https://vercel.com/"
+                },
+                {
+                  "quote": "Business Development Representative, Majors Austin, New York City, San Francisco",
+                  "source_url": "https://vercel.com/"
+                },
+                {
+                  "quote": "Business Development Representative, UK&I London",
+                  "source_url": "https://vercel.com/"
+                }
+              ]
+            },
+            "signals": [
+              "Actively hiring 6 roles including Account Executive, Business Development Representative, Marketing Manager"
+            ],
+            "signalDetails": [
+              {
+                "text": "Actively hiring 6 roles including Account Executive, Business Development Representative, Marketing Manager",
+                "type": "hiring",
+                "event_date": null,
+                "expires_at": "2027-01-18T08:59:27.788Z",
+                "source_url": "https://vercel.com/careers",
+                "detected_at": "2026-12-04T08:59:27.788Z"
+              }
+            ],
+            "status": "New",
+            "score": 85,
+            "source": "scraper",
+            "domain": "vercel.com",
+            "emailVerified": null,
+            "icpScore": 0.85,
+            "crawledAt": "2026-12-04T08:59:31.319Z",
+            "lastVerifiedAt": "2026-12-04T13:19:55.801Z",
+            "freshnessStatus": "fresh",
+            "contentHash": "f95c6d5da60ebfeb8821ba07bdcfe990d9401f4fc8061e3000d41b455bd578d6"
+          }
+        },
+        {
+          "diagnosticMaxSimilarity": 0.64,
+          "tokensUsedForDomain": 1834,
+          "modelUsed": "gemini-2.5-flash",
+          "lead": {
+            "workspaceId": 1,
+            "icpProfileId": 5,
+            "companyName": "Trigger.dev",
+            "ownerName": null,
+            "companySize": null,
+            "websiteLink": "https://trigger.dev/",
+            "industry": null,
+            "location": null,
+            "contactName": null,
+            "contactTitle": null,
+            "contactEmail": null,
+            "contactLinkedin": "https://www.linkedin.com/company/triggerdotdev",
+            "socialLinks": {
+              "twitter": "https://x.com/triggerdotdev",
+              "linkedin": "https://www.linkedin.com/company/triggerdotdev"
+            },
+            "phones": [],
+            "evidence": {
+              "trigger": "Actively hiring 3 roles including Senior Software Engineer, Senior Backend Engineer, Security Lead",
+              "painPointMatch": "B2B SaaS, AI & Software, High-Growth Tech Startups, Global geography",
+              "reason": "Trigger.dev is a B2B AI & software tech company building developer tooling and AI agent platforms, aligning well with the B2B SaaS and AI & Software target buyer industries in the ICP.",
+              "companyLinkedin": "https://www.linkedin.com/company/triggerdotdev",
+              "quotes": [
+                {
+                  "quote": "Trigger.dev is the open source platform for building AI agents in TypeScript.",
+                  "source_url": "https://trigger.dev/"
+                }
+              ]
+            },
+            "signals": [
+              "Actively hiring 3 roles including Senior Software Engineer, Senior Backend Engineer, Security Lead",
+              "Changelog • December 22, 2025 Trigger.dev raises $16M Series A We've raised a $16M Series A led by Standard Capital, with participation from Y Combinator."
+            ],
+            "signalDetails": [
+              {
+                "text": "Actively hiring 3 roles including Senior Software Engineer, Senior Backend Engineer, Security Lead",
+                "type": "hiring",
+                "event_date": null,
+                "expires_at": "2027-01-18T09:00:13.648Z",
+                "source_url": "https://trigger.dev/careers",
+                "detected_at": "2026-12-04T09:00:13.648Z"
+              },
+              {
+                "text": "Changelog • December 22, 2025 Trigger.dev raises $16M Series A We've raised a $16M Series A led by Standard Capital, with participation from Y Combinator.",
+                "type": "funding",
+                "event_date": "2025-12-21T18:30:00.000Z",
+                "expires_at": "2026-03-21T18:30:00.000Z",
+                "source_url": "https://trigger.dev/blog",
+                "detected_at": "2026-12-04T09:00:18.152Z"
+              }
+            ],
+            "status": "New",
+            "score": 85,
+            "source": "scraper",
+            "domain": "trigger.dev",
+            "emailVerified": null,
+            "icpScore": 0.85,
+            "crawledAt": "2026-12-04T09:00:18.165Z",
+            "lastVerifiedAt": "2026-12-04T13:19:55.801Z",
+            "freshnessStatus": "fresh",
+            "contentHash": "a0e6c0efd676cf25db3384ad119213995d5182f4f604b7503644fe98186ca150"
+          }
+        },
+        {
+          "diagnosticMaxSimilarity": 0.6319,
+          "tokensUsedForDomain": 1816,
+          "modelUsed": "gemini-2.5-flash",
+          "lead": {
+            "workspaceId": 1,
+            "icpProfileId": 5,
+            "companyName": "Raycast",
+            "ownerName": null,
+            "companySize": null,
+            "websiteLink": "https://www.raycast.com/",
+            "industry": null,
+            "location": null,
+            "contactName": null,
+            "contactTitle": null,
+            "contactEmail": null,
+            "contactLinkedin": null,
+            "socialLinks": {
+              "github": "https://github.com/raycast",
+              "twitter": "https://x.com/raycast",
+              "youtube": "https://www.youtube.com/@raycastapp"
+            },
+            "phones": [],
+            "evidence": {
+              "trigger": "Raycast AI uses the tools you already rely on to get work done.",
+              "painPointMatch": "B2B SaaS, High-Growth Tech Startups, AI & Software, Founder, CEO roles",
+              "reason": "Raycast is a B2B software and tech startup developing AI-powered productivity tools, perfectly matching the target buyer industry of B2B SaaS and AI & Software, with recognized tech founders and CEOs among its users.",
+              "companyLinkedin": null,
+              "quotes": [
+                {
+                  "quote": "Raycast AI uses the tools you already rely on to get work done.",
+                  "source_url": "https://www.raycast.com/"
+                }
+              ]
+            },
+            "signals": [],
+            "signalDetails": [],
+            "status": "New",
+            "score": 85,
+            "source": "scraper",
+            "domain": "raycast.com",
+            "emailVerified": true,
+            "icpScore": 0.85,
+            "crawledAt": "2026-12-04T08:59:33.854Z",
+            "lastVerifiedAt": "2026-12-04T13:19:55.801Z",
+            "freshnessStatus": "fresh",
+            "contentHash": "94704fead10b2c6c2e16fc1c3a332c0caab6730f4a37d57a7331276ee77f467d"
+          }
+        },
+        {
+          "diagnosticMaxSimilarity": 0.625,
+          "tokensUsedForDomain": 1786,
+          "modelUsed": "gemini-2.5-flash",
+          "lead": {
+            "workspaceId": 1,
+            "icpProfileId": 5,
+            "companyName": "Axiom",
+            "ownerName": null,
+            "companySize": null,
+            "websiteLink": "https://axiom.co/",
+            "industry": null,
+            "location": "Global",
+            "contactName": null,
+            "contactTitle": null,
+            "contactEmail": "sales@axiom.co",
+            "contactLinkedin": "https://www.linkedin.com/company/axiomhq",
+            "socialLinks": {
+              "github": "https://github.com/axiomhq",
+              "twitter": "https://x.com/axiomhq",
+              "linkedin": "https://www.linkedin.com/company/axiomhq"
+            },
+            "phones": [],
+            "evidence": {
+              "trigger": "Built for engineers and their agents. AI agents are showing up in the on-call rotation, the eval pipeline, the analytics workflow.",
+              "painPointMatch": "B2B SaaS, High-Growth Tech Startups, AI & Software, Global",
+              "reason": "Axiom is a B2B tech/software company building machine data and observability platforms, aligning well with the B2B SaaS and AI & Software ICP. They operate globally and are a strong potential buyer for AI SDR and outbound scaling solutions.",
+              "companyLinkedin": "https://www.linkedin.com/company/axiomhq",
+              "quotes": [
+                {
+                  "quote": "Built for engineers and their agents. AI agents are showing up in the on-call rotation, the eval pipeline, the analytics workflow.",
+                  "source_url": "https://axiom.co/"
+                }
+              ]
+            },
+            "signals": [],
+            "signalDetails": [],
+            "status": "New",
+            "score": 85,
+            "source": "scraper",
+            "domain": "axiom.co",
+            "emailVerified": true,
+            "icpScore": 0.85,
+            "crawledAt": "2026-12-04T09:00:07.626Z",
+            "lastVerifiedAt": "2026-12-04T13:19:55.802Z",
+            "freshnessStatus": "fresh",
+            "contentHash": "b8c75f47f7b0f217fef6cf4324a37d6871a5054661a9836c2a925b00be83ccd6"
+          }
+        },
+        {
+          "diagnosticMaxSimilarity": 0.6248,
+          "tokensUsedForDomain": 1803,
+          "modelUsed": "gemini-2.5-flash",
+          "lead": {
+            "workspaceId": 1,
+            "icpProfileId": 5,
+            "companyName": "Linear",
+            "ownerName": null,
+            "companySize": null,
+            "websiteLink": "https://linear.app/",
+            "industry": null,
+            "location": null,
+            "contactName": null,
+            "contactTitle": null,
+            "contactEmail": "hello@linear.app",
+            "contactLinkedin": null,
+            "socialLinks": {
+              "github": "https://github.com/linear",
+              "twitter": "https://x.com/linear",
+              "youtube": "https://www.youtube.com/@linear"
+            },
+            "phones": [],
+            "evidence": {
+              "trigger": "Actively hiring 5 roles including Account Executive, Customer Success Manager, Solutions Engineer",
+              "painPointMatch": "B2B SaaS, High-Growth Tech Startups, AI & Software, company size",
+              "reason": "Linear is a B2B software and tech company building tools for product teams and AI workflows, fitting the ICP for B2B SaaS and high-growth tech companies with scale matching the target buyer size.",
+              "companyLinkedin": null,
+              "quotes": [
+                {
+                  "quote": "The product development system for teams and agents Powering the companies building the future",
+                  "source_url": "https://linear.app/"
+                },
+                {
+                  "quote": "Linear powers over 50,000 product teams. From ambitious startups to major enterprises.",
+                  "source_url": "https://linear.app/"
+                }
+              ]
+            },
+            "signals": [
+              "Actively hiring 5 roles including Account Executive, Customer Success Manager, Solutions Engineer"
+            ],
+            "signalDetails": [
+              {
+                "text": "Actively hiring 5 roles including Account Executive, Customer Success Manager, Solutions Engineer",
+                "type": "hiring",
+                "event_date": null,
+                "expires_at": "2027-01-18T08:59:17.894Z",
+                "source_url": "https://linear.app/careers",
+                "detected_at": "2026-12-04T08:59:17.894Z"
+              }
+            ],
+            "status": "New",
+            "score": 90,
+            "source": "scraper",
+            "domain": "linear.app",
+            "emailVerified": true,
+            "icpScore": 0.9,
+            "crawledAt": "2026-12-04T08:59:17.989Z",
+            "lastVerifiedAt": "2026-12-04T13:19:55.802Z",
+            "freshnessStatus": "fresh",
+            "contentHash": "b98b5400a9bd3cbef8440082c1d0e3c9a4f2c2319533666df742d092947356b0"
+          }
+        },
+        {
+          "diagnosticMaxSimilarity": 0.6235,
+          "tokensUsedForDomain": 1755,
+          "modelUsed": "gemini-2.5-flash",
+          "lead": {
+            "workspaceId": 1,
+            "icpProfileId": 5,
+            "companyName": "Build internal software better, with AI.",
+            "ownerName": null,
+            "companySize": null,
+            "websiteLink": "https://retool.com/",
+            "industry": null,
+            "location": null,
+            "contactName": null,
+            "contactTitle": null,
+            "contactEmail": null,
+            "contactLinkedin": "https://www.linkedin.com/company/tryretool",
+            "socialLinks": {
+              "twitter": "https://x.com/retool",
+              "youtube": "https://www.youtube.com/@Retool",
+              "linkedin": "https://www.linkedin.com/company/tryretool"
+            },
+            "phones": [],
+            "evidence": {
+              "trigger": "Actively hiring 5 roles including Software Engineer, Product Manager, Principal Solutions Architect",
+              "painPointMatch": "B2B SaaS, High-Growth Tech Startups, AI & Software, Global",
+              "reason": "Retool is a B2B software company providing developer tools and AI agent harnesses, perfectly matching the target ICP of B2B SaaS and AI & Software companies.",
+              "companyLinkedin": "https://www.linkedin.com/company/tryretool",
+              "quotes": [
+                {
+                  "quote": "Founded in 2017, Retool is where the promise of AI meets trusted enterprise governance. Over 10,000 organizations, including Amazon, Stripe, Brex, and Orangetheory Fitness, operate production-ready software on their business data in Retool.",
+                  "source_url": "https://retool.com/"
+                }
+              ]
+            },
+            "signals": [
+              "Actively hiring 5 roles including Software Engineer, Product Manager, Principal Solutions Architect",
+              "Singapore’s framework for agentic AI (opens in a new tab) , launched in January, says each agent’s identity should be linked to a person, a department, or a supervising agent, with human approval for."
+            ],
+            "signalDetails": [
+              {
+                "text": "Actively hiring 5 roles including Software Engineer, Product Manager, Principal Solutions Architect",
+                "type": "hiring",
+                "event_date": null,
+                "expires_at": "2027-01-18T08:59:44.141Z",
+                "source_url": "https://retool.com/careers",
+                "detected_at": "2026-12-04T08:59:44.141Z"
+              },
+              {
+                "text": "Singapore’s framework for agentic AI (opens in a new tab) , launched in January, says each agent’s identity should be linked to a person, a department, or a supervising agent, with human approval for.",
+                "type": "expansion",
+                "event_date": "2026-11-10T00:00:00.000Z",
+                "expires_at": "2027-01-09T00:00:00.000Z",
+                "source_url": "https://retool.com/blog/ai-agent-governance-agent-org-chart",
+                "detected_at": "2026-12-04T08:59:49.185Z"
+              }
+            ],
+            "status": "New",
+            "score": 90,
+            "source": "scraper",
+            "domain": "retool.com",
+            "emailVerified": true,
+            "icpScore": 0.9,
+            "crawledAt": "2026-12-04T08:59:49.218Z",
+            "lastVerifiedAt": "2026-12-04T13:19:55.802Z",
+            "freshnessStatus": "fresh",
+            "contentHash": "6ac1078fb224666c5a31f7256dae00fe5193717fff0af601b1da9527092eec34"
+          }
+        },
+        {
+          "diagnosticMaxSimilarity": 0.6213,
+          "tokensUsedForDomain": 2005,
+          "modelUsed": "gemini-2.5-flash",
+          "lead": {
+            "workspaceId": 1,
+            "icpProfileId": 5,
+            "companyName": "Cal.com",
+            "ownerName": null,
+            "companySize": null,
+            "websiteLink": "https://cal.com/",
+            "industry": null,
+            "location": null,
+            "contactName": null,
+            "contactTitle": null,
+            "contactEmail": null,
+            "contactLinkedin": "https://www.linkedin.com/company/cal-com",
+            "socialLinks": {
+              "github": "https://github.com/calcom",
+              "twitter": "https://x.com/calcom",
+              "youtube": "https://www.youtube.com/@calcominc",
+              "linkedin": "https://www.linkedin.com/company/cal-com",
+              "instagram": "https://www.instagram.com/cal.com.inc"
+            },
+            "phones": [],
+            "evidence": {
+              "trigger": "The fastest-growing companies use Cal.com for scheduling",
+              "painPointMatch": "B2B SaaS, High-Growth Tech Startups, Global, ICP Industry and Tech Focus",
+              "reason": "Cal.com is a high-growth B2B SaaS tech company building scheduling infrastructure and developer tools. As a B2B tech company scaling its operations and outbound, they represent a strong target buyer for AI sales development and voice research agents.",
+              "companyLinkedin": "https://www.linkedin.com/company/cal-com",
+              "quotes": [
+                {
+                  "quote": "The fastest-growing companies use Cal.com for scheduling",
+                  "source_url": "https://cal.com/"
+                }
+              ]
+            },
+            "signals": [],
+            "signalDetails": [],
+            "status": "New",
+            "score": 90,
+            "source": "scraper",
+            "domain": "cal.com",
+            "emailVerified": null,
+            "icpScore": 0.9,
+            "crawledAt": "2026-12-04T08:59:39.058Z",
+            "lastVerifiedAt": "2026-12-04T13:19:55.802Z",
+            "freshnessStatus": "fresh",
+            "contentHash": "8909e3d1f1a7ea14aa05b0cf70292dd4b59f99007c1a1d2168a4fc28c1e9cfff"
+          }
+        },
+        {
+          "diagnosticMaxSimilarity": 0.6164,
+          "tokensUsedForDomain": 1436,
+          "modelUsed": "gemini-2.5-flash",
+          "lead": {
+            "workspaceId": 1,
+            "icpProfileId": 5,
+            "companyName": "Supabase",
+            "ownerName": null,
+            "companySize": null,
+            "websiteLink": "https://supabase.com/",
+            "industry": null,
+            "location": null,
+            "contactName": null,
+            "contactTitle": null,
+            "contactEmail": null,
+            "contactLinkedin": "https://www.linkedin.com/company/supabase",
+            "socialLinks": {
+              "github": "https://github.com/supabase",
+              "twitter": "https://x.com/supabase",
+              "youtube": "https://www.youtube.com/c/supabase",
+              "linkedin": "https://www.linkedin.com/company/supabase",
+              "instagram": "https://www.instagram.com/supabasecom"
+            },
+            "phones": [],
+            "evidence": {
+              "trigger": "Trusted by fast-growing companies worldwide",
+              "painPointMatch": "B2B SaaS / AI & Software / Developer Tools industry, High-Growth Tech Startup, Global geography",
+              "reason": "Supabase is a high-growth B2B tech company providing developer tools and Postgres database infrastructure. While the text does not mention sales roles or exact headcount numbers, its profile as a fast-growing tech platform strongly aligns with the B2B SaaS and software target buyer ICP for sales/outbound AI agent solutions.",
+              "companyLinkedin": "https://www.linkedin.com/company/supabase",
+              "quotes": [
+                {
+                  "quote": "Trusted by fast-growing companies worldwide",
+                  "source_url": "https://supabase.com/"
+                }
+              ]
+            },
+            "signals": [],
+            "signalDetails": [],
+            "status": "New",
+            "score": 85,
+            "source": "scraper",
+            "domain": "supabase.com",
+            "emailVerified": null,
+            "icpScore": 0.85,
+            "crawledAt": "2026-12-04T08:59:18.302Z",
+            "lastVerifiedAt": "2026-12-04T13:19:55.802Z",
+            "freshnessStatus": "fresh",
+            "contentHash": "30a85c11de7638591a1e9892f13b21cfdc4839288739b410383738ce8161c7b8"
+          }
+        },
+        {
+          "diagnosticMaxSimilarity": 0.6148,
+          "tokensUsedForDomain": 1887,
+          "modelUsed": "gemini-2.5-flash",
+          "lead": {
+            "workspaceId": 1,
+            "icpProfileId": 5,
+            "companyName": "PostHog",
+            "ownerName": null,
+            "companySize": null,
+            "websiteLink": "https://posthog.com/",
+            "industry": null,
+            "location": "Global",
+            "contactName": null,
+            "contactTitle": null,
+            "contactEmail": "sales@posthog.com",
+            "contactLinkedin": "https://www.linkedin.com/company/posthog",
+            "socialLinks": {
+              "github": "https://github.com/PostHog",
+              "twitter": "https://x.com/PostHog",
+              "linkedin": "https://www.linkedin.com/company/posthog"
+            },
+            "phones": [],
+            "evidence": {
+              "trigger": "Actively hiring 3 roles including Product Manager, product engineer, Customer Success Manager",
+              "painPointMatch": "B2B SaaS, High-Growth Tech Startups, AI & Software, Global, Founder / CEO roles mentioned",
+              "reason": "PostHog is a well-known B2B SaaS product and software analytics company that fits the target buyer ICP for AI and software tools.",
+              "companyLinkedin": "https://www.linkedin.com/company/posthog",
+              "quotes": [
+                {
+                  "quote": "James Hawkins Co-CEO Tim Glaser Co-CEO PostHog was hatched in Y Combinator's W20 batch.",
+                  "source_url": "https://posthog.com/"
+                }
+              ]
+            },
+            "signals": [
+              "Actively hiring 3 roles including Product Manager, product engineer, Customer Success Manager"
+            ],
+            "signalDetails": [
+              {
+                "text": "Actively hiring 3 roles including Product Manager, product engineer, Customer Success Manager",
+                "type": "hiring",
+                "event_date": null,
+                "expires_at": "2027-01-18T13:00:36.966Z",
+                "source_url": "https://posthog.com/careers",
+                "detected_at": "2026-12-04T13:00:36.966Z"
+              }
+            ],
+            "status": "New",
+            "score": 90,
+            "source": "scraper",
+            "domain": "posthog.com",
+            "emailVerified": true,
+            "icpScore": 0.9,
+            "crawledAt": "2026-12-04T13:00:40.194Z",
+            "lastVerifiedAt": "2026-12-04T13:19:55.802Z",
+            "freshnessStatus": "fresh",
+            "contentHash": "448434180d58d7517d38dd568ee32dd7dfef025fc970da5701167a021636c356"
+          }
+        },
+        {
+          "diagnosticMaxSimilarity": 0.6106,
+          "tokensUsedForDomain": 1753,
+          "modelUsed": "gemini-2.5-flash",
+          "lead": {
+            "workspaceId": 1,
+            "icpProfileId": 5,
+            "companyName": "Free screen recorder for Mac and PC",
+            "ownerName": null,
+            "companySize": null,
+            "websiteLink": "https://www.loom.com/",
+            "industry": null,
+            "location": null,
+            "contactName": null,
+            "contactTitle": null,
+            "contactEmail": null,
+            "contactLinkedin": "https://www.linkedin.com/company/useloom",
+            "socialLinks": {
+              "twitter": "https://x.com/loom",
+              "youtube": "https://www.youtube.com/channel/UCnqj2rfVX8V0t377WcOjYoA",
+              "facebook": "https://www.facebook.com/useloom",
+              "linkedin": "https://www.linkedin.com/company/useloom"
+            },
+            "phones": [],
+            "evidence": {
+              "trigger": "Easily record and share AI-powered video messages with your teammates and customers to supercharge productivity",
+              "painPointMatch": "B2B SaaS, High-Growth Tech Startups, AI & Software, Global",
+              "reason": "Loom is a B2B SaaS software company offering video messaging products, which matches the B2B SaaS and AI & Software target buyer industries in the ICP.",
+              "companyLinkedin": "https://www.linkedin.com/company/useloom",
+              "quotes": [
+                {
+                  "quote": "Easily record and share AI-powered video messages with your teammates and customers to supercharge productivity",
+                  "source_url": "https://www.loom.com/"
+                }
+              ]
+            },
+            "signals": [],
+            "signalDetails": [],
+            "status": "New",
+            "score": 85,
+            "source": "scraper",
+            "domain": "loom.com",
+            "emailVerified": null,
+            "icpScore": 0.85,
+            "crawledAt": "2026-12-04T08:59:40.816Z",
+            "lastVerifiedAt": "2026-12-04T13:19:55.802Z",
+            "freshnessStatus": "fresh",
+            "contentHash": "959f5aa7ef690d335484fa7e5436033555d49014e6f56d6e4933760b534be370"
+          }
+        },
+        {
+          "diagnosticMaxSimilarity": 0.6061,
+          "tokensUsedForDomain": 1903,
+          "modelUsed": "gemini-2.5-flash",
+          "lead": {
+            "workspaceId": 1,
+            "icpProfileId": 5,
+            "companyName": "Dub",
+            "ownerName": null,
+            "companySize": null,
+            "websiteLink": "https://dub.co/",
+            "industry": null,
+            "location": "Global",
+            "contactName": null,
+            "contactTitle": null,
+            "contactEmail": null,
+            "contactLinkedin": "https://www.linkedin.com/company/dubinc",
+            "socialLinks": {
+              "github": "https://github.com/steven-tey",
+              "twitter": "https://x.com/dubdotco",
+              "youtube": "https://www.youtube.com/@dubdotco",
+              "linkedin": "https://www.linkedin.com/company/dubinc"
+            },
+            "phones": [],
+            "evidence": {
+              "trigger": "Actively hiring 2 roles including Growth Lead, Staff Software Engineer",
+              "painPointMatch": "B2B SaaS, High-Growth Tech Startups, AI & Software, Company size / Global scale, Target buyer roles (Founders, CEOs mentioned in testimonials)",
+              "reason": "Dub is a B2B SaaS tech company building link attribution and partner infrastructure, fitting the target ICP of B2B SaaS and High-Growth Tech Startups.",
+              "companyLinkedin": "https://www.linkedin.com/company/dubinc",
+              "quotes": [
+                {
+                  "quote": "Dub is the modern link attribution platform for short links, conversion tracking, and affiliate programs.",
+                  "source_url": "https://dub.co/"
+                },
+                {
+                  "quote": "Dub API Enterprise-grade link infrastructure Programmatically generate millions of short links, with deferred deep linking and real-time webhooks built in.",
+                  "source_url": "https://dub.co/"
+                }
+              ]
+            },
+            "signals": [
+              "Actively hiring 2 roles including Growth Lead, Staff Software Engineer"
+            ],
+            "signalDetails": [
+              {
+                "text": "Actively hiring 2 roles including Growth Lead, Staff Software Engineer",
+                "type": "hiring",
+                "event_date": null,
+                "expires_at": "2027-01-18T09:00:13.920Z",
+                "source_url": "https://dub.co/careers",
+                "detected_at": "2026-12-04T09:00:13.920Z"
+              }
+            ],
+            "status": "New",
+            "score": 90,
+            "source": "scraper",
+            "domain": "dub.co",
+            "emailVerified": true,
+            "icpScore": 0.9,
+            "crawledAt": "2026-12-04T09:00:16.954Z",
+            "lastVerifiedAt": "2026-12-04T13:19:55.802Z",
+            "freshnessStatus": "fresh",
+            "contentHash": "42d81ec77f2c6cb8b62e7f8a1de4fb07d4fb53d9fb92260ad0ae3b4236a6faf5"
+          }
+        },
+        {
+          "diagnosticMaxSimilarity": 0.6006,
+          "tokensUsedForDomain": 1847,
+          "modelUsed": "gemini-2.5-flash",
+          "lead": {
+            "workspaceId": 1,
+            "icpProfileId": 5,
+            "companyName": "Resend · Email for developers",
+            "ownerName": null,
+            "companySize": null,
+            "websiteLink": "https://resend.com/",
+            "industry": null,
+            "location": null,
+            "contactName": null,
+            "contactTitle": null,
+            "contactEmail": null,
+            "contactLinkedin": "https://www.linkedin.com/company/resend",
+            "socialLinks": {
+              "github": "https://github.com/resend",
+              "twitter": "https://x.com/resend",
+              "youtube": "https://www.youtube.com/@resendlabs",
+              "linkedin": "https://www.linkedin.com/company/resend"
+            },
+            "phones": [],
+            "evidence": {
+              "trigger": "Actively hiring 2 roles including Security Engineer, Software Engineer",
+              "painPointMatch": "B2B SaaS, High-Growth Tech Startups, AI & Software, Global",
+              "reason": "Resend is a B2B software and developer tools company fitting the AI & Software and High-Growth Tech Startup ICP, making them a strong target buyer for ScaleAgent AI's outbound SDR and research agents.",
+              "companyLinkedin": "https://www.linkedin.com/company/resend",
+              "quotes": [
+                {
+                  "quote": "Resend is transforming email for developers.",
+                  "source_url": "https://resend.com/"
+                }
+              ]
+            },
+            "signals": [
+              "Actively hiring 2 roles including Security Engineer, Software Engineer"
+            ],
+            "signalDetails": [
+              {
+                "text": "Actively hiring 2 roles including Security Engineer, Software Engineer",
+                "type": "hiring",
+                "event_date": null,
+                "expires_at": "2027-01-18T08:59:20.754Z",
+                "source_url": "https://resend.com/careers",
+                "detected_at": "2026-12-04T08:59:20.754Z"
+              }
+            ],
+            "status": "New",
+            "score": 90,
+            "source": "scraper",
+            "domain": "resend.com",
+            "emailVerified": true,
+            "icpScore": 0.9,
+            "crawledAt": "2026-12-04T08:59:26.365Z",
+            "lastVerifiedAt": "2026-12-04T13:19:55.802Z",
+            "freshnessStatus": "fresh",
+            "contentHash": "ad1f669fa533ca92cc29522138f3a16e210a123a971bf14ade57a51222b6d322"
+          }
+        }
+      ],
+      "rejected": [
+        {
+          "rootDomain": "fly.io",
+          "diagnosticMaxSimilarity": 0.6337,
+          "fit": "strong",
+          "score": 0.85,
+          "rejectionReason": "no_verifiable_evidence",
+          "reason": "Fly.io is a B2B tech company providing cloud and VM infrastructure for developers and AI agents, matching the B2B tech/software startup ICP profile for ScaleAgent AI.",
+          "tokensUsed": 1547
+        },
+        {
+          "rootDomain": "clerk.com",
+          "diagnosticMaxSimilarity": 0.6249,
+          "fit": "strong",
+          "score": 0.9,
+          "rejectionReason": "no_verifiable_evidence",
+          "reason": "Clerk is a B2B SaaS software company providing developer infrastructure (authentication and user management), matching the core ICP industries (B2B SaaS, AI & Software, High-Growth Tech Startups) with clear outbound motion needs.",
+          "tokensUsed": 1533
+        },
+        {
+          "rootDomain": "stripe.com",
+          "diagnosticMaxSimilarity": 0.6175,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "Stripe is a massive global enterprise provider of financial infrastructure and payment processing with tens of thousands of employees, far exceeding the 20-500 employee size limit for the ICP, and operates as a financial services/infrastructure provider rather than a target B2B SaaS/AI tech startup buyer.",
+          "tokensUsed": 1825
+        },
+        {
+          "rootDomain": "figma.com",
+          "diagnosticMaxSimilarity": 0.6154,
+          "fit": "strong",
+          "score": 0.9,
+          "rejectionReason": "no_verifiable_evidence",
+          "reason": "Figma is a major B2B software company operating globally that develops product design and development tools, fitting the ICP for B2B SaaS and AI & Software companies that can benefit from AI voice and SDR research agents to scale outbound conversions.",
+          "tokensUsed": 1651
+        },
+        {
+          "rootDomain": "planetscale.com",
+          "diagnosticMaxSimilarity": 0.58,
+          "fit": "strong",
+          "score": 0.85,
+          "rejectionReason": "no_verifiable_evidence",
+          "reason": "PlanetScale is a B2B software and cloud infrastructure provider operating globally in the high-growth tech sector, making it an ideal target buyer for B2B tech outbound tools.",
+          "tokensUsed": 2449
+        }
+      ]
+    },
+    "meraProfitNegativeControl": {
+      "businessProfile": {
+        "id": 11,
+        "workspaceId": 2,
+        "companyName": "mera profit",
+        "industry": "gst service and accounting",
+        "valueProposition": "we manage the audit and accounting",
+        "targetAudience": "Founders, VP of Sales, CROs at Growing SMBs",
+        "region": "delhi ncr"
+      },
+      "icpProfile": {
+        "id": 9,
+        "title": "Founders",
+        "targetIndustries": [
+          "gst service and accounting",
+          "gst service and accounting Scaleups",
+          "High-Growth Companies"
+        ],
+        "targetRoles": [
+          "Founders",
+          "VP of Sales",
+          "Founder & CEO"
+        ]
+      },
+      "summary": {
+        "domainsEvaluated": 18,
+        "leadsQualifiedCount": 0,
+        "rejectedCount": 18,
+        "totalScorerTokensUsed": 31022,
+        "avgTokensPerDomain": 1723
+      },
+      "leads": [],
+      "rejected": [
+        {
+          "rootDomain": "stripe.com",
+          "diagnosticMaxSimilarity": 0.6436,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "Stripe is a global financial infrastructure and payment processing company, not a company in the GST service and accounting industry located in Delhi NCR. Therefore, it does not match the target buyer ICP.",
+          "tokensUsed": 1729
+        },
+        {
+          "rootDomain": "dub.co",
+          "diagnosticMaxSimilarity": 0.6274,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "The company does not operate in the target buyer industry of GST service and accounting, nor is it located in Delhi NCR.",
+          "tokensUsed": 1764
+        },
+        {
+          "rootDomain": "clerk.com",
+          "diagnosticMaxSimilarity": 0.6152,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "Clerk is a software and authentication provider, not a company in the GST service and accounting industry, nor is it located in Delhi NCR. Therefore, it does not match the target buyer ICP.",
+          "tokensUsed": 1484
+        },
+        {
+          "rootDomain": "axiom.co",
+          "diagnosticMaxSimilarity": 0.6124,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "The company operates in the observability and machine data platform space, which does not match the target buyer industry of GST service and accounting. Furthermore, there is no evidence of operations in Delhi NCR.",
+          "tokensUsed": 1756
+        },
+        {
+          "rootDomain": "mintlify.com",
+          "diagnosticMaxSimilarity": 0.6051,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "Mintlify is a software and documentation platform, not a GST service and accounting company located in Delhi NCR as required by the ICP.",
+          "tokensUsed": 1777
+        },
+        {
+          "rootDomain": "cal.com",
+          "diagnosticMaxSimilarity": 0.6048,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "The company operates in the scheduling software industry and is not in the targeted GST service and accounting industry, nor is there any evidence of a Delhi NCR location matching the ICP.",
+          "tokensUsed": 1907
+        },
+        {
+          "rootDomain": "retool.com",
+          "diagnosticMaxSimilarity": 0.6021,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "Retool operates in the software development tooling industry and does not belong to the target buyer industry of GST service and accounting, nor is there any evidence of a Delhi NCR location in the text.",
+          "tokensUsed": 1623
+        },
+        {
+          "rootDomain": "supabase.com",
+          "diagnosticMaxSimilarity": 0.6017,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "Supabase is a developer platform/database company, not in the GST service and accounting industry, nor located in Delhi NCR as required by the ICP.",
+          "tokensUsed": 1337
+        },
+        {
+          "rootDomain": "figma.com",
+          "diagnosticMaxSimilarity": 0.5975,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "The company (Figma) does not operate in the GST service and accounting industry, nor is it located in Delhi NCR. Furthermore, the seller offers audit and accounting management, which does not align with Figma's core software business.",
+          "tokensUsed": 1623
+        },
+        {
+          "rootDomain": "planetscale.com",
+          "diagnosticMaxSimilarity": 0.5961,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "PlanetScale operates in the cloud database infrastructure industry and does not match the target buyer industry (GST service and accounting) or the target geography (Delhi NCR).",
+          "tokensUsed": 2374
+        },
+        {
+          "rootDomain": "posthog.com",
+          "diagnosticMaxSimilarity": 0.5949,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "PostHog operates in the software and product analytics industry and does not belong to the target buyer industries of GST service and accounting, nor is it located in Delhi NCR as required by the ICP.",
+          "tokensUsed": 1931
+        },
+        {
+          "rootDomain": "linear.app",
+          "diagnosticMaxSimilarity": 0.5943,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "Linear is a software development and product tool company, which does not match the target buyer industry of GST service and accounting, nor is there any evidence of being located in Delhi NCR.",
+          "tokensUsed": 1776
+        },
+        {
+          "rootDomain": "vercel.com",
+          "diagnosticMaxSimilarity": 0.5877,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "Vercel operates in the cloud infrastructure and developer tooling industry, which does not match the target buyer industry of GST service and accounting. Furthermore, its locations (New York City, San Francisco, etc.) do not match the target geography of Delhi NCR.",
+          "tokensUsed": 1579
+        },
+        {
+          "rootDomain": "fly.io",
+          "diagnosticMaxSimilarity": 0.5822,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "Fly.io is a cloud infrastructure and deployment platform, not a GST service and accounting company, and it does not operate in the required Delhi NCR geography as defined in the ICP.",
+          "tokensUsed": 1476
+        },
+        {
+          "rootDomain": "resend.com",
+          "diagnosticMaxSimilarity": 0.5789,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "The company is a developer-focused email infrastructure provider, not in the GST service and accounting industry, nor located in Delhi NCR as required by the ICP.",
+          "tokensUsed": 1888
+        },
+        {
+          "rootDomain": "loom.com",
+          "diagnosticMaxSimilarity": 0.5673,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "Loom is a global software product company specializing in video messaging, not a GST service and accounting company in Delhi NCR. They do not match the target buyer industry or geographic criteria.",
+          "tokensUsed": 1531
+        },
+        {
+          "rootDomain": "trigger.dev",
+          "diagnosticMaxSimilarity": 0.5661,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "The company operates in the software development and AI tools space (open source platform for durable AI agents), which does not match the target buyer industry of GST service and accounting, nor is there any indication of being located in Delhi NCR.",
+          "tokensUsed": 1715
+        },
+        {
+          "rootDomain": "raycast.com",
+          "diagnosticMaxSimilarity": 0.5579,
+          "fit": "none",
+          "score": 0,
+          "rejectionReason": "fit_none",
+          "reason": "The company is a software and productivity tool provider (Raycast), not a GST service and accounting firm located in Delhi NCR as required by the ICP.",
+          "tokensUsed": 1752
+        }
+      ]
+    }
+  }
+}

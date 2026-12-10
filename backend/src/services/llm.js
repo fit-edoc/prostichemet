@@ -1,4 +1,5 @@
 const { GoogleGenAI } = require('@google/genai');
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
 
 class LLMProvider {
   constructor() {
@@ -33,7 +34,14 @@ class LLMProvider {
   /**
    * Generates structured response using Gemini 2.5 Flash, with optional real-time Google Search Grounding
    */
-  async generate({ prompt, system, useSearch = false }) {
+  async generateGrounded({ prompt, system }) {
+    return this.generate({ prompt, system, useSearch: true, includeGrounding: true });
+  }
+
+  async generate({ prompt, system, useSearch = false, includeGrounding = false }) {
+    if (!this.ai && includeGrounding) {
+      throw Object.assign(new Error('Gemini discovery is unavailable'), { code: 'RESEARCH_UNAVAILABLE', statusCode: 503 });
+    }
     if (!this.ai) {
       console.warn("No GEMINI_API_KEY found, falling back to structured mock response.");
       return this._mockResponse();
@@ -51,12 +59,13 @@ class LLMProvider {
       if (useSearch) {
         // Enable live Google Search grounding for real SMB business and executive discovery
         config.tools = [{ googleSearch: {} }];
+        if (includeGrounding) config.abortSignal = AbortSignal.timeout(20_000);
       } else {
         config.responseMimeType = "application/json";
       }
 
       const response = await this.ai.models.generateContent({
-        model: 'gemini-3.8-flash',
+        model: MODEL,
         contents: prompt,
         config,
       });
@@ -77,10 +86,27 @@ class LLMProvider {
       }
 
       const parsed = JSON.parse(rawText);
-      return parsed;
+      if (!includeGrounding) return parsed;
+      const chunks = response.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+      return {
+        data: parsed,
+        model: response.modelVersion || MODEL,
+        sources: chunks.flatMap(({ web }) => web?.uri ? [{ url: web.uri, title: web.title }] : []),
+      };
     } catch (error) {
       console.error("Gemini Generation Error:", error.message);
-      // Graceful fallback (Degrade gracefully)
+      if (includeGrounding) {
+        if (Number(error.status) === 429) {
+          throw Object.assign(new Error('Gemini discovery quota was exceeded. Try again when quota is available.', { cause: error }), {
+            code: 'RESEARCH_QUOTA_EXCEEDED', statusCode: 429,
+          });
+        }
+        throw Object.assign(new Error('Gemini discovery failed', { cause: error }), {
+          code: error instanceof SyntaxError ? 'RESEARCH_RESPONSE_INVALID' : 'RESEARCH_UNAVAILABLE',
+          statusCode: error instanceof SyntaxError ? 502 : 503,
+        });
+      }
+      // Preserve fallback behavior for ICP and other generation callers.
       return null;
     }
   }

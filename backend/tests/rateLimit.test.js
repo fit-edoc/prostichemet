@@ -1,6 +1,13 @@
 const assert = require('assert');
 const express = require('express');
 const { rateLimit } = require('express-rate-limit');
+const { isLocalDevelopmentRequest } = require('../src/middleware/rateLimiter');
+
+const local = { ip: '::1', socket: { remoteAddress: '127.0.0.1' } };
+assert.strictEqual(isLocalDevelopmentRequest(local, { npm_lifecycle_event: 'dev' }), true);
+assert.strictEqual(isLocalDevelopmentRequest(local, { NODE_ENV: 'production', npm_lifecycle_event: 'dev' }), false);
+assert.strictEqual(isLocalDevelopmentRequest(local, {}), false);
+assert.strictEqual(isLocalDevelopmentRequest({ ...local, ip: '192.0.2.1' }, { NODE_ENV: 'development' }), false);
 
 async function testRateLimiter() {
   const app = express();

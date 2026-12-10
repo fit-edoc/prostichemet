@@ -44,7 +44,11 @@ export const icpApi = {
 
 export const researchApi = {
   runResearch: (icpId: number, leadCount = 5) =>
-    apiClient.post<{ leadsDiscovered: number; leads: ProspectLead[] }>('/research/run', {
+    apiClient.post<{
+      leadsDiscovered: number;
+      leads: ProspectLead[];
+      research: { counts: { proposed: number; crawled: number; passed: number; saved: number } };
+    }>('/research/run', {
       icpId,
       leadCount,
     }),
@@ -55,6 +59,8 @@ export const crmApi = {
   getLeadsByIcp: (icpId: number) => apiClient.get<ProspectLead[]>(`/crm/icp/${icpId}`),
   updateLeadStatus: (id: number, status: ProspectLead['status']) =>
     apiClient.patch<ProspectLead>(`/crm/prospect/${id}/status`, { status }),
+  deleteLead: (id: number) => apiClient.delete<{ deletedId: number }>(`/crm/prospect/${id}`),
+  deleteAllLeads: () => apiClient.delete<{ deletedCount: number }>('/crm/leads'),
 };
 
 export const emailApi = {

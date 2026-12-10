@@ -1,0 +1,450 @@
+{
+  "generatedAt": "2026-12-04T09:14:15.044Z",
+  "embedder": "llmProvider.embed (128-dim local deterministic hashing, 0 Gemini calls)",
+  "crawledPoolSize": 18,
+  "tests": {
+    "scaleAgentAI": {
+      "businessProfile": {
+        "id": 7,
+        "companyName": "ScaleAgent AI",
+        "industry": "AI & Workflow Automation"
+      },
+      "icpProfile": {
+        "id": 5,
+        "title": "B2B SaaS and High-Growth Sales Teams"
+      },
+      "ragDocsRetrieved": [
+        {
+          "id": 3,
+          "category": "industry",
+          "title": "B2B Software & AI Agencies ICP Intelligence",
+          "similarity": 0.4856
+        },
+        {
+          "id": 4,
+          "category": "industry",
+          "title": "B2B SaaS & Tech Startups Outbound Triggers",
+          "similarity": 0.3424
+        },
+        {
+          "id": 1,
+          "category": "framework",
+          "title": "PAS Cold Email Copywriting Framework (Problem-Agitate-Solve)",
+          "similarity": 0.267
+        }
+      ],
+      "baselineTop5": [
+        {
+          "rootDomain": "vercel.com",
+          "title": "Agentic Infrastructure - Vercel",
+          "baseSimilarity": 0.6778,
+          "ragSimilarity": 0.6778,
+          "amplifiedScore": 0.6778,
+          "ragDelta": 0,
+          "signalsCount": 1,
+          "signalTypes": [
+            "hiring"
+          ],
+          "bestOutreachEmail": null,
+          "emailSuitability": null,
+          "domainHasMx": false
+        },
+        {
+          "rootDomain": "clerk.com",
+          "title": "Clerk | Authentication and User Management",
+          "baseSimilarity": 0.6148,
+          "ragSimilarity": 0.6148,
+          "amplifiedScore": 0.6148,
+          "ragDelta": 0,
+          "signalsCount": 0,
+          "signalTypes": [],
+          "bestOutreachEmail": "support@clerk.com",
+          "emailSuitability": "low",
+          "domainHasMx": true
+        },
+        {
+          "rootDomain": "retool.com",
+          "title": "Build internal software better, with AI. | Retool",
+          "baseSimilarity": 0.6002,
+          "ragSimilarity": 0.6002,
+          "amplifiedScore": 0.6002,
+          "ragDelta": 0,
+          "signalsCount": 2,
+          "signalTypes": [
+            "hiring",
+            "expansion"
+          ],
+          "bestOutreachEmail": null,
+          "emailSuitability": null,
+          "domainHasMx": false
+        },
+        {
+          "rootDomain": "raycast.com",
+          "title": "Raycast - Your shortcut to everything",
+          "baseSimilarity": 0.5984,
+          "ragSimilarity": 0.5984,
+          "amplifiedScore": 0.5984,
+          "ragDelta": 0,
+          "signalsCount": 0,
+          "signalTypes": [],
+          "bestOutreachEmail": null,
+          "emailSuitability": null,
+          "domainHasMx": false
+        },
+        {
+          "rootDomain": "mintlify.com",
+          "title": "Mintlify - The documentation platform for agents",
+          "baseSimilarity": 0.5788,
+          "ragSimilarity": 0.5788,
+          "amplifiedScore": 0.5788,
+          "ragDelta": 0,
+          "signalsCount": 0,
+          "signalTypes": [],
+          "bestOutreachEmail": null,
+          "emailSuitability": null,
+          "domainHasMx": false
+        }
+      ],
+      "ragAmplifiedTop5": [
+        {
+          "rootDomain": "vercel.com",
+          "title": "Agentic Infrastructure - Vercel",
+          "baseSimilarity": 0.6778,
+          "ragSimilarity": 0.7691,
+          "amplifiedScore": 0.8291,
+          "ragDelta": 0.1513,
+          "signalsCount": 1,
+          "signalTypes": [
+            "hiring"
+          ],
+          "bestOutreachEmail": null,
+          "emailSuitability": null,
+          "domainHasMx": false
+        },
+        {
+          "rootDomain": "posthog.com",
+          "title": "PostHog – Your product’s context layer",
+          "baseSimilarity": 0.548,
+          "ragSimilarity": 0.6889,
+          "amplifiedScore": 0.8289,
+          "ragDelta": 0.2809,
+          "signalsCount": 1,
+          "signalTypes": [
+            "hiring"
+          ],
+          "bestOutreachEmail": "sales@posthog.com",
+          "emailSuitability": "good",
+          "domainHasMx": true
+        },
+        {
+          "rootDomain": "retool.com",
+          "title": "Build internal software better, with AI. | Retool",
+          "baseSimilarity": 0.6002,
+          "ragSimilarity": 0.6818,
+          "amplifiedScore": 0.8018,
+          "ragDelta": 0.2016,
+          "signalsCount": 2,
+          "signalTypes": [
+            "hiring",
+            "expansion"
+          ],
+          "bestOutreachEmail": null,
+          "emailSuitability": null,
+          "domainHasMx": false
+        },
+        {
+          "rootDomain": "trigger.dev",
+          "title": "Trigger.dev | The open source platform for durable AI agents",
+          "baseSimilarity": 0.5632,
+          "ragSimilarity": 0.662,
+          "amplifiedScore": 0.782,
+          "ragDelta": 0.2188,
+          "signalsCount": 2,
+          "signalTypes": [
+            "hiring",
+            "funding"
+          ],
+          "bestOutreachEmail": null,
+          "emailSuitability": null,
+          "domainHasMx": false
+        },
+        {
+          "rootDomain": "linear.app",
+          "title": "Linear – The system for product development",
+          "baseSimilarity": 0.5143,
+          "ragSimilarity": 0.6414,
+          "amplifiedScore": 0.7814,
+          "ragDelta": 0.2671,
+          "signalsCount": 1,
+          "signalTypes": [
+            "hiring"
+          ],
+          "bestOutreachEmail": "hello@linear.app",
+          "emailSuitability": "good",
+          "domainHasMx": true
+        }
+      ]
+    },
+    "wiseshiftDevTools": {
+      "businessProfile": {
+        "id": 2,
+        "companyName": "wiseshift studio",
+        "industry": "DevTools & Infrastructure"
+      },
+      "icpProfile": {
+        "id": 1,
+        "title": "Head of Growth"
+      },
+      "ragDocsRetrieved": [
+        {
+          "id": 3,
+          "category": "industry",
+          "title": "B2B Software & AI Agencies ICP Intelligence",
+          "similarity": 0.5375
+        },
+        {
+          "id": 4,
+          "category": "industry",
+          "title": "B2B SaaS & Tech Startups Outbound Triggers",
+          "similarity": 0.4143
+        },
+        {
+          "id": 1,
+          "category": "framework",
+          "title": "PAS Cold Email Copywriting Framework (Problem-Agitate-Solve)",
+          "similarity": 0.2837
+        }
+      ],
+      "ragAmplifiedTop5": [
+        {
+          "rootDomain": "posthog.com",
+          "title": "PostHog – Your product’s context layer",
+          "baseSimilarity": 0.6584,
+          "ragSimilarity": 0.7172,
+          "amplifiedScore": 0.8572,
+          "ragDelta": 0.1988,
+          "signalsCount": 1,
+          "signalTypes": [
+            "hiring"
+          ],
+          "bestOutreachEmail": "sales@posthog.com",
+          "emailSuitability": "good",
+          "domainHasMx": true
+        },
+        {
+          "rootDomain": "vercel.com",
+          "title": "Agentic Infrastructure - Vercel",
+          "baseSimilarity": 0.7389,
+          "ragSimilarity": 0.7779,
+          "amplifiedScore": 0.8379,
+          "ragDelta": 0.099,
+          "signalsCount": 1,
+          "signalTypes": [
+            "hiring"
+          ],
+          "bestOutreachEmail": null,
+          "emailSuitability": null,
+          "domainHasMx": false
+        },
+        {
+          "rootDomain": "retool.com",
+          "title": "Build internal software better, with AI. | Retool",
+          "baseSimilarity": 0.6976,
+          "ragSimilarity": 0.7048,
+          "amplifiedScore": 0.8248,
+          "ragDelta": 0.1272,
+          "signalsCount": 2,
+          "signalTypes": [
+            "hiring",
+            "expansion"
+          ],
+          "bestOutreachEmail": null,
+          "emailSuitability": null,
+          "domainHasMx": false
+        },
+        {
+          "rootDomain": "linear.app",
+          "title": "Linear – The system for product development",
+          "baseSimilarity": 0.6643,
+          "ragSimilarity": 0.6844,
+          "amplifiedScore": 0.8244,
+          "ragDelta": 0.1601,
+          "signalsCount": 1,
+          "signalTypes": [
+            "hiring"
+          ],
+          "bestOutreachEmail": "hello@linear.app",
+          "emailSuitability": "good",
+          "domainHasMx": true
+        },
+        {
+          "rootDomain": "trigger.dev",
+          "title": "Trigger.dev | The open source platform for durable AI agents",
+          "baseSimilarity": 0.6626,
+          "ragSimilarity": 0.6863,
+          "amplifiedScore": 0.8063,
+          "ragDelta": 0.1437,
+          "signalsCount": 2,
+          "signalTypes": [
+            "hiring",
+            "funding"
+          ],
+          "bestOutreachEmail": null,
+          "emailSuitability": null,
+          "domainHasMx": false
+        }
+      ]
+    },
+    "nicheDifferentiation": {
+      "analyticsProfileTop3": [
+        {
+          "rootDomain": "dub.co",
+          "title": "Dub - The Modern Link Attribution Platform",
+          "baseSimilarity": 0.4284,
+          "ragSimilarity": 0.4284,
+          "amplifiedScore": 0.4284,
+          "ragDelta": 0,
+          "signalsCount": 1,
+          "signalTypes": [
+            "hiring"
+          ],
+          "bestOutreachEmail": null,
+          "emailSuitability": null,
+          "domainHasMx": false
+        },
+        {
+          "rootDomain": "posthog.com",
+          "title": "PostHog – Your product’s context layer",
+          "baseSimilarity": 0.3892,
+          "ragSimilarity": 0.3892,
+          "amplifiedScore": 0.3892,
+          "ragDelta": 0,
+          "signalsCount": 1,
+          "signalTypes": [
+            "hiring"
+          ],
+          "bestOutreachEmail": "sales@posthog.com",
+          "emailSuitability": "good",
+          "domainHasMx": true
+        },
+        {
+          "rootDomain": "mintlify.com",
+          "title": "Mintlify - The documentation platform for agents",
+          "baseSimilarity": 0.3613,
+          "ragSimilarity": 0.3613,
+          "amplifiedScore": 0.3613,
+          "ragDelta": 0,
+          "signalsCount": 0,
+          "signalTypes": [],
+          "bestOutreachEmail": null,
+          "emailSuitability": null,
+          "domainHasMx": false
+        }
+      ],
+      "emailAuthProfileTop3": [
+        {
+          "rootDomain": "linear.app",
+          "title": "Linear – The system for product development",
+          "baseSimilarity": 0.4102,
+          "ragSimilarity": 0.4102,
+          "amplifiedScore": 0.4102,
+          "ragDelta": 0,
+          "signalsCount": 1,
+          "signalTypes": [
+            "hiring"
+          ],
+          "bestOutreachEmail": "hello@linear.app",
+          "emailSuitability": "good",
+          "domainHasMx": true
+        },
+        {
+          "rootDomain": "fly.io",
+          "title": "Fly.io | Deploy apps and agents on hardware-isolated VMs",
+          "baseSimilarity": 0.3903,
+          "ragSimilarity": 0.3903,
+          "amplifiedScore": 0.3903,
+          "ragDelta": 0,
+          "signalsCount": 0,
+          "signalTypes": [],
+          "bestOutreachEmail": null,
+          "emailSuitability": null,
+          "domainHasMx": false
+        },
+        {
+          "rootDomain": "resend.com",
+          "title": "Resend · Email for developers",
+          "baseSimilarity": 0.3878,
+          "ragSimilarity": 0.3878,
+          "amplifiedScore": 0.3878,
+          "ragDelta": 0,
+          "signalsCount": 1,
+          "signalTypes": [
+            "hiring"
+          ],
+          "bestOutreachEmail": null,
+          "emailSuitability": null,
+          "domainHasMx": false
+        }
+      ]
+    },
+    "negativeControlGstAccounting": {
+      "businessProfile": {
+        "id": 11,
+        "companyName": "mera profit",
+        "industry": "gst service and accounting",
+        "region": "delhi ncr"
+      },
+      "maxBaselineSimilarity": 0.6662,
+      "top3": [
+        {
+          "rootDomain": "vercel.com",
+          "title": "Agentic Infrastructure - Vercel",
+          "baseSimilarity": 0.6662,
+          "ragSimilarity": 0.6662,
+          "amplifiedScore": 0.6662,
+          "ragDelta": 0,
+          "signalsCount": 1,
+          "signalTypes": [
+            "hiring"
+          ],
+          "bestOutreachEmail": null,
+          "emailSuitability": null,
+          "domainHasMx": false
+        },
+        {
+          "rootDomain": "planetscale.com",
+          "title": "PlanetScale - the world’s fastest and most scalable cloud hosting for Vitess, Neki, and Postgres",
+          "baseSimilarity": 0.5868,
+          "ragSimilarity": 0.5868,
+          "amplifiedScore": 0.5868,
+          "ragDelta": 0,
+          "signalsCount": 1,
+          "signalTypes": [
+            "hiring"
+          ],
+          "bestOutreachEmail": null,
+          "emailSuitability": null,
+          "domainHasMx": false
+        },
+        {
+          "rootDomain": "clerk.com",
+          "title": "Clerk | Authentication and User Management",
+          "baseSimilarity": 0.5608,
+          "ragSimilarity": 0.5608,
+          "amplifiedScore": 0.5608,
+          "ragDelta": 0,
+          "signalsCount": 0,
+          "signalTypes": [],
+          "bestOutreachEmail": "support@clerk.com",
+          "emailSuitability": "low",
+          "domainHasMx": true
+        }
+      ]
+    }
+  },
+  "guardrails": {
+    "crawlerChunksCount": 0,
+    "crmProspectsScraperCount": 0,
+    "aiRunsCount": 32
+  }
+}

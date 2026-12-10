@@ -1,0 +1,183 @@
+{
+  "generatedAt": "2026-12-04T13:08:53.273Z",
+  "crawlResults": [
+    {
+      "rootDomain": "posthog.com",
+      "status": "unchanged",
+      "emailsCount": 1,
+      "signalsCount": 1
+    },
+    {
+      "rootDomain": "mintlify.com",
+      "status": "unchanged",
+      "emailsCount": 0,
+      "signalsCount": 0
+    },
+    {
+      "rootDomain": "axiom.co",
+      "status": "unchanged",
+      "emailsCount": 2,
+      "signalsCount": 0
+    }
+  ],
+  "indexStats": {
+    "totalChunks": 24,
+    "cacheHits": 24,
+    "geminiEmbedCalls": 0
+  },
+  "positiveProfile": {
+    "id": 7,
+    "companyName": "ScaleAgent AI",
+    "icpId": 5
+  },
+  "qualifiedLeadsCount": 3,
+  "qualifiedLeads": [
+    {
+      "diagnosticSimilarity": 0.648,
+      "lead": {
+        "workspaceId": 1,
+        "icpProfileId": 5,
+        "companyName": "Mintlify",
+        "ownerName": null,
+        "companySize": null,
+        "websiteLink": "https://www.mintlify.com/",
+        "industry": null,
+        "location": null,
+        "contactName": null,
+        "contactTitle": null,
+        "contactEmail": null,
+        "contactLinkedin": "https://www.linkedin.com/company/mintlify",
+        "evidence": {
+          "trigger": "The intelligent documentation platform Self-updating documentation for startups , enterprises , and agents .",
+          "painPointMatch": "B2B SaaS, High-Growth Tech Startups, AI & Software, Global",
+          "reason": "Mintlify is a B2B software startup operating in the AI and tech space, aligning well with the ICP of B2B SaaS and high-growth tech startups.",
+          "companyLinkedin": "https://www.linkedin.com/company/mintlify",
+          "quotes": [
+            {
+              "quote": "The intelligent documentation platform Self-updating documentation for startups , enterprises , and agents .",
+              "source_url": "https://www.mintlify.com/"
+            }
+          ]
+        },
+        "signals": [],
+        "signalDetails": [],
+        "status": "New",
+        "score": 90,
+        "source": "scraper",
+        "domain": "mintlify.com",
+        "emailVerified": null,
+        "icpScore": 0.9,
+        "crawledAt": "2026-12-04T13:04:32.372Z",
+        "lastVerifiedAt": "2026-12-04T13:08:41.905Z",
+        "freshnessStatus": "fresh",
+        "contentHash": "bb728fdc288f875be926ec4849bbcd2106eeac865a6a1a216b428fcbd057a5e3"
+      }
+    },
+    {
+      "diagnosticSimilarity": 0.625,
+      "lead": {
+        "workspaceId": 1,
+        "icpProfileId": 5,
+        "companyName": "Axiom",
+        "ownerName": null,
+        "companySize": null,
+        "websiteLink": "https://axiom.co/",
+        "industry": null,
+        "location": "Global",
+        "contactName": null,
+        "contactTitle": null,
+        "contactEmail": "sales@axiom.co",
+        "contactLinkedin": "https://www.linkedin.com/company/axiomhq",
+        "evidence": {
+          "trigger": "Built for engineers and their agents. AI agents are showing up in the on-call rotation, the eval pipeline, the analytics workflow.",
+          "painPointMatch": "B2B SaaS, High-Growth Tech Startups, AI & Software, Global, Company size / tech company scaling signals",
+          "reason": "Axiom is a B2B software and observability tech company that fits the ICP industries (B2B SaaS, AI & Software, High-Growth Tech Startups) and operates globally. They are an ideal target buyer for sales automation and AI SDR research tools to scale their outbound pipeline.",
+          "companyLinkedin": "https://www.linkedin.com/company/axiomhq",
+          "quotes": [
+            {
+              "quote": "Built for engineers and their agents. AI agents are showing up in the on-call rotation, the eval pipeline, the analytics workflow.",
+              "source_url": "https://axiom.co/"
+            }
+          ]
+        },
+        "signals": [],
+        "signalDetails": [],
+        "status": "New",
+        "score": 90,
+        "source": "scraper",
+        "domain": "axiom.co",
+        "emailVerified": true,
+        "icpScore": 0.9,
+        "crawledAt": "2026-12-04T09:00:07.626Z",
+        "lastVerifiedAt": "2026-12-04T13:08:46.360Z",
+        "freshnessStatus": "fresh",
+        "contentHash": "b8c75f47f7b0f217fef6cf4324a37d6871a5054661a9836c2a925b00be83ccd6"
+      }
+    },
+    {
+      "diagnosticSimilarity": 0.6148,
+      "lead": {
+        "workspaceId": 1,
+        "icpProfileId": 5,
+        "companyName": "PostHog",
+        "ownerName": null,
+        "companySize": null,
+        "websiteLink": "https://posthog.com/",
+        "industry": null,
+        "location": null,
+        "contactName": null,
+        "contactTitle": null,
+        "contactEmail": "sales@posthog.com",
+        "contactLinkedin": "https://www.linkedin.com/company/posthog",
+        "evidence": {
+          "trigger": "Actively hiring 3 roles including Product Manager, product engineer, Customer Success Manager",
+          "painPointMatch": "B2B SaaS, High-Growth Tech Startups, AI & Software, Founder, CEO",
+          "reason": "PostHog is a high-growth B2B software/SaaS company founded by James Hawkins and Tim Glaser, matching the ICP criteria for industry and company profile.",
+          "companyLinkedin": "https://www.linkedin.com/company/posthog",
+          "quotes": [
+            {
+              "quote": "From the desk of James Hawkins Co-founder james406",
+              "source_url": "https://posthog.com/"
+            },
+            {
+              "quote": "PostHog was hatched in Y Combinator's W20 batch.",
+              "source_url": "https://posthog.com/"
+            }
+          ]
+        },
+        "signals": [
+          "Actively hiring 3 roles including Product Manager, product engineer, Customer Success Manager"
+        ],
+        "signalDetails": [
+          {
+            "text": "Actively hiring 3 roles including Product Manager, product engineer, Customer Success Manager",
+            "type": "hiring",
+            "event_date": null,
+            "expires_at": "2027-01-18T13:00:36.966Z",
+            "source_url": "https://posthog.com/careers",
+            "detected_at": "2026-12-04T13:00:36.966Z"
+          }
+        ],
+        "status": "New",
+        "score": 85,
+        "source": "scraper",
+        "domain": "posthog.com",
+        "emailVerified": true,
+        "icpScore": 0.85,
+        "crawledAt": "2026-12-04T13:00:40.194Z",
+        "lastVerifiedAt": "2026-12-04T13:08:51.048Z",
+        "freshnessStatus": "fresh",
+        "contentHash": "448434180d58d7517d38dd568ee32dd7dfef025fc970da5701167a021636c356"
+      }
+    }
+  ],
+  "rejectedDomains": [],
+  "negativeControlCheck": {
+    "profile": "mera profit",
+    "domain": "posthog.com",
+    "wouldPublish": false,
+    "rejectionReason": "fit_none"
+  },
+  "txUpsertVerifiedCount": 3,
+  "crmProspectsScraperCountAfterRollback": 0
+}

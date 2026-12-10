@@ -1,4 +1,5 @@
-const { pgTable, serial, text, timestamp, integer, jsonb, doublePrecision } = require('drizzle-orm/pg-core');
+const { pgTable, serial, text, timestamp, integer, jsonb, doublePrecision, boolean, real, index, uniqueIndex } = require('drizzle-orm/pg-core');
+const { sql } = require('drizzle-orm');
 
 // 1. Users Table
 const users = pgTable('users', {
@@ -91,9 +92,22 @@ const crmProspects = pgTable('crm_prospects', {
   signals: jsonb('signals'),   // Growth signals (funding, hiring, tech stack)
   status: text('status').notNull().default('New'), // 'New', 'Contacted', 'Qualified', 'Meeting Booked', 'Replied', 'Unresponsive'
   score: integer('score').default(0), // Fit & Intent score (0-100)
+  source: text('source').default('gemini'), // 'gemini' | 'openai' | 'scraper'
+  domain: text('domain'),
+  emailVerified: boolean('email_verified'),
+  icpScore: real('icp_score'),
+  crawledAt: timestamp('crawled_at'),
+  lastVerifiedAt: timestamp('last_verified_at'),
+  freshnessStatus: text('freshness_status'), // 'fresh' | 'aging' | 'stale'
+  contentHash: text('content_hash'),
+  signalDetails: jsonb('signal_details'), // [{ type, text, source_url, detected_at, expires_at }]
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
-});
+}, (table) => [
+  uniqueIndex('crm_prospects_workspace_domain_uidx')
+    .on(table.workspaceId, table.domain)
+    .where(sql`${table.domain} IS NOT NULL`),
+]);
 
 // 8. Generated Cold Outreach Emails Table
 const emails = pgTable('emails', {
@@ -123,6 +137,70 @@ const aiRuns = pgTable('ai_runs', {
   createdAt: timestamp('created_at').defaultNow().notNull(),
 });
 
+// 10. Crawler Runs Table (workspace-scoped discovery/crawl runs)
+const crawlerRuns = pgTable('crawler_runs', {
+  id: serial('id').primaryKey(),
+  workspaceId: integer('workspace_id').references(() => workspaces.id).notNull(),
+  icpProfileId: integer('icp_profile_id').references(() => icpProfiles.id).notNull(),
+  status: text('status').notNull().default('queued'), // 'queued', 'running', 'completed', 'failed'
+  seedConfig: jsonb('seed_config'),
+  counters: jsonb('counters'), // { seeded, crawled, extracted, verified, scored, published, rejected }
+  error: text('error'),
+  startedAt: timestamp('started_at').defaultNow().notNull(),
+  finishedAt: timestamp('finished_at'),
+}, (table) => [
+  index('crawler_runs_workspace_idx').on(table.workspaceId),
+]);
+
+// 11. Crawler Pages Table (global public web page cache keyed by root domain)
+const crawlerPages = pgTable('crawler_pages', {
+  id: serial('id').primaryKey(),
+  rootDomain: text('root_domain').notNull().unique(),
+  url: text('url').notNull(),
+  companyName: text('company_name'),
+  title: text('title'),
+  hqLocation: text('hq_location'),
+  cleanText: text('clean_text'),
+  textLength: integer('text_length'),
+  language: text('language'),
+  httpStatus: integer('http_status'),
+  emails: jsonb('emails'),
+  phones: jsonb('phones'),
+  socialLinks: jsonb('social_links'),
+  signals: jsonb('signals'),
+  contentHash: text('content_hash'),
+  etag: text('etag'),
+  lastModified: text('last_modified'),
+  crawledAt: timestamp('crawled_at').defaultNow().notNull(),
+});
+
+// 12. Crawler Chunks Table (jsonb 768-dim embeddings; ranked by cosine similarity in JS)
+const crawlerChunks = pgTable('crawler_chunks', {
+  id: serial('id').primaryKey(),
+  rootDomain: text('root_domain').notNull(),
+  pageUrl: text('page_url').notNull(),
+  chunkText: text('chunk_text').notNull(),
+  chunkHash: text('chunk_hash').notNull(),
+  embedding: jsonb('embedding'),
+  crawledAt: timestamp('crawled_at').defaultNow().notNull(),
+}, (table) => [
+  index('crawler_chunks_root_domain_idx').on(table.rootDomain),
+]);
+
+// 13. Crawler Rejections Table (workspace-scoped audit log of rejected domains)
+const crawlerRejections = pgTable('crawler_rejections', {
+  id: serial('id').primaryKey(),
+  workspaceId: integer('workspace_id').references(() => workspaces.id).notNull(),
+  runId: integer('run_id').references(() => crawlerRuns.id),
+  rootDomain: text('root_domain').notNull(),
+  reason: text('reason').notNull(),
+  score: real('score'),
+  details: jsonb('details'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+}, (table) => [
+  index('crawler_rejections_workspace_run_idx').on(table.workspaceId, table.runId),
+]);
+
 module.exports = {
   users,
   workspaces,
@@ -133,4 +211,8 @@ module.exports = {
   crmProspects,
   emails,
   aiRuns,
+  crawlerRuns,
+  crawlerPages,
+  crawlerChunks,
+  crawlerRejections,
 };

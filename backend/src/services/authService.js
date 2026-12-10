@@ -1,6 +1,6 @@
 const { OAuth2Client } = require('google-auth-library');
 const jwt = require('jsonwebtoken');
-const { db, initDatabase } = require('../db');
+const { db } = require('../db');
 const { users, workspaces, workspaceMembers } = require('../db/schema');
 const { eq, and } = require('drizzle-orm');
 
@@ -13,6 +13,11 @@ class AuthService {
    * Verify Google ID token and return user profile data
    */
   async verifyGoogleToken(idToken) {
+    if (process.env.NODE_ENV === 'production' && !GOOGLE_CLIENT_ID) {
+      throw Object.assign(new Error('Google sign-in is temporarily unavailable.'), {
+        code: 'AUTH_CONFIGURATION_UNAVAILABLE',
+      });
+    }
     if (!idToken) {
       throw new Error('Google ID token is required');
     }
@@ -32,6 +37,11 @@ class AuthService {
           avatarUrl: payload.picture,
         };
       } catch (err) {
+        if (process.env.NODE_ENV === 'production') {
+          throw Object.assign(new Error('Invalid or unverified Google token.'), {
+            code: 'INVALID_GOOGLE_TOKEN', cause: err,
+          });
+        }
         console.warn('Google token verification failed via OAuth2Client:', err.message);
       }
     }
@@ -51,7 +61,7 @@ class AuthService {
       // ignore
     }
 
-    throw new Error('Invalid or unverified Google token');
+    throw Object.assign(new Error('Invalid or unverified Google token.'), { code: 'INVALID_GOOGLE_TOKEN' });
   }
 
   /**
@@ -59,7 +69,12 @@ class AuthService {
    */
   async loginWithGoogle({ idToken, email, name, avatarUrl, googleId }) {
     let profile;
-    if (idToken) {
+    if (process.env.NODE_ENV === 'production') {
+      if (!idToken) {
+        throw Object.assign(new Error('Google ID token is required.'), { code: 'INVALID_GOOGLE_TOKEN' });
+      }
+      profile = await this.verifyGoogleToken(idToken);
+    } else if (idToken) {
       try {
         profile = await this.verifyGoogleToken(idToken);
       } catch (tokenErr) {
@@ -88,16 +103,7 @@ class AuthService {
     }
 
     // 1. Find or create user
-    let existingUsers;
-    try {
-      existingUsers = await db.select().from(users).where(eq(users.email, profile.email));
-    } catch (dbErr) {
-      console.warn('⚠️ Users query failed. Initializing missing database tables...', dbErr.message);
-      if (typeof initDatabase === 'function') {
-        await initDatabase();
-      }
-      existingUsers = await db.select().from(users).where(eq(users.email, profile.email));
-    }
+    const existingUsers = await db.select().from(users).where(eq(users.email, profile.email));
     let user;
 
     if (existingUsers.length > 0) {

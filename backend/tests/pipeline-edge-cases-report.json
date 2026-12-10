@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-12-04T13:59:17.332Z",
+  "wiseshiftProfile": {
+    "id": 12,
+    "companyName": "WISESHIFT STUDIO",
+    "region": "delhi"
+  },
+  "dedupeChecks": {
+    "ws1LegacyDetected": true,
+    "skippedBatch": [
+      {
+        "input": "https://www.posthog.com/about",
+        "rootDomain": "posthog.com",
+        "reason": "duplicate_in_seed_batch"
+      },
+      {
+        "input": "https://clerk.com",
+        "rootDomain": "clerk.com",
+        "reason": "duplicate_in_seed_batch"
+      },
+      {
+        "input": "https://dataflowsolutions.com",
+        "rootDomain": "dataflowsolutions.com",
+        "reason": "duplicate_in_workspace"
+      }
+    ]
+  },
+  "usSitesAgainstDelhiIcp": [
+    {
+      "domain": "linear.app",
+      "fit": "none",
+      "score": 0,
+      "rejectionReason": "fit_none"
+    },
+    {
+      "domain": "supabase.com",
+      "fit": "none",
+      "score": 0,
+      "rejectionReason": "fit_none"
+    },
+    {
+      "domain": "resend.com",
+      "fit": "none",
+      "score": 0,
+      "rejectionReason": "fit_none"
+    }
+  ],
+  "regionalEdgeCases": {
+    "delhiD2cBrand": {
+      "wouldPublish": true,
+      "fit": "strong",
+      "score": 0.85,
+      "location": "Hauz Khas, New Delhi, India",
+      "industry": "D2C & Modern Digital Retail Brands",
+      "quotes": [
+        {
+          "criterion": "target_industries",
+          "quote": "Kaira Botanicals is a fast-growing D2C modern digital skincare retail brand based in New Delhi, India."
+        },
+        {
+          "criterion": "pain_points",
+          "quote": "Our digital brand team is expanding e-commerce merchandising and looking to upgrade our online storefront UX."
+        },
+        {
+          "criterion": "geography",
+          "quote": "based in New Delhi, India."
+        }
+      ]
+    },
+    "mumbaiOutOfRegion": {
+      "wouldPublish": false,
+      "fit": "none",
+      "rejectionReason": "fit_none"
+    },
+    "delhiJobPortalExcluded": {
+      "wouldPublish": false,
+      "fit": "none",
+      "rejectionReason": "exclusion_triggered:job portals"
+    }
+  }
+}

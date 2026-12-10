@@ -55,22 +55,25 @@ const generateIcp = async (req, res, next) => {
 
     // 4. If autoDiscoverLeads is true, run the autonomous Research Agent
     let discoveredLeads = [];
+    let research = null;
     if (autoDiscoverLeads) {
       try {
-        discoveredLeads = await researchAgent.conductResearch({
+        ({ leads: discoveredLeads, research } = await researchAgent.conductResearch({
           workspaceId: req.workspaceId,
           icpProfile: newIcp,
           businessProfile: profile,
           leadCount,
-        });
+        }));
       } catch (researchErr) {
         console.warn('Auto lead research failed:', researchErr.message);
+        research = researchErr.research || { status: 'failed', code: researchErr.code || 'RESEARCH_FAILED' };
       }
     }
 
     return successResponse(res, {
       icp: newIcp,
       discoveredLeads,
+      research,
     }, 201);
   } catch (error) {
     next(error);

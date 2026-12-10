@@ -131,6 +131,17 @@ async function initDatabase() {
       );
     `;
 
+    // Additive, idempotent self-healing columns on crm_prospects so schema.js stays compatible across all environments
+    await client`ALTER TABLE crm_prospects ADD COLUMN IF NOT EXISTS source TEXT DEFAULT 'gemini';`;
+    await client`ALTER TABLE crm_prospects ADD COLUMN IF NOT EXISTS domain TEXT;`;
+    await client`ALTER TABLE crm_prospects ADD COLUMN IF NOT EXISTS email_verified BOOLEAN;`;
+    await client`ALTER TABLE crm_prospects ADD COLUMN IF NOT EXISTS icp_score REAL;`;
+    await client`ALTER TABLE crm_prospects ADD COLUMN IF NOT EXISTS crawled_at TIMESTAMP;`;
+    await client`ALTER TABLE crm_prospects ADD COLUMN IF NOT EXISTS last_verified_at TIMESTAMP;`;
+    await client`ALTER TABLE crm_prospects ADD COLUMN IF NOT EXISTS freshness_status TEXT;`;
+    await client`ALTER TABLE crm_prospects ADD COLUMN IF NOT EXISTS content_hash TEXT;`;
+    await client`ALTER TABLE crm_prospects ADD COLUMN IF NOT EXISTS signal_details JSONB;`;
+
     await client`
       CREATE TABLE IF NOT EXISTS emails (
         id SERIAL PRIMARY KEY,

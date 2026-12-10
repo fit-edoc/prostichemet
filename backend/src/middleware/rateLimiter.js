@@ -27,3 +27,13 @@ function simpleRateLimiter({ windowMs = 60000, maxRequests = 100 } = {}) {
 }
 
 module.exports = { simpleRateLimiter };
+
+const loopback = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
+
+function isLocalDevelopmentRequest(req, env = process.env) {
+  const development = env.NODE_ENV === 'development' ||
+    (!env.NODE_ENV && env.npm_lifecycle_event === 'dev');
+  return development && loopback.has(req.socket.remoteAddress) && loopback.has(req.ip);
+}
+
+module.exports.isLocalDevelopmentRequest = isLocalDevelopmentRequest;

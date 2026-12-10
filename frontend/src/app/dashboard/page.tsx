@@ -7,7 +7,7 @@ import { logout, fetchCurrentUser } from "../../store/slices/authSlice";
 import { signOut } from "next-auth/react";
 import { fetchProfiles, createBusinessProfile, updateBusinessProfile } from "../../store/slices/profileSlice";
 import { generateIcpWithRAG, fetchIcps } from "../../store/slices/icpSlice";
-import { fetchAllLeads, updateLeadStatus, generateLeadColdEmail, runCustomResearch } from "../../store/slices/crmSlice";
+import { fetchAllLeads, updateLeadStatus, generateLeadColdEmail, runCustomResearch, deleteLead, deleteAllLeads } from "../../store/slices/crmSlice";
 import { fetchKnowledge, scrapeAndIngest, deleteKnowledge } from "../../store/slices/ragSlice";
 import { ragApi } from "../../services/api";
 import { ProspectLead } from "../../types";
@@ -68,6 +68,7 @@ export default function DashboardPage() {
   const [emailDrawerOpen, setEmailDrawerOpen] = React.useState(false);
   const [selectedFramework, setSelectedFramework] = React.useState("PAS");
   const [leadSearch, setLeadSearch] = React.useState("");
+  const [researchNotice, setResearchNotice] = React.useState("");
 
   // Guard data initialization on mount
   const initializedRef = React.useRef(false);
@@ -278,9 +279,18 @@ export default function DashboardPage() {
   };
 
   const handleRunResearch = async () => {
+    setResearchNotice("");
     const icpId = activeIcp?.id || (icps.length > 0 ? icps[0].id : 1);
-    await dispatch(runCustomResearch({ icpId, leadCount: 5 }));
-    dispatch(fetchAllLeads());
+    const action = await dispatch(runCustomResearch({ icpId, leadCount: 5 }));
+    if (runCustomResearch.fulfilled.match(action)) {
+      const counts = action.payload.research?.counts;
+      setResearchNotice(counts
+        ? `Proposed ${counts.proposed} ? Crawled ${counts.crawled} ? Passed ${counts.passed} ? Saved to CRM ${counts.saved}`
+        : `Saved to CRM ${action.payload.leadsDiscovered}`);
+      dispatch(fetchAllLeads());
+    } else {
+      setResearchNotice(typeof action.payload === "string" ? action.payload : "Research could not complete. Try again.");
+    }
   };
 
   const handleOpenEmailDrawer = async (lead: ProspectLead) => {
@@ -319,7 +329,7 @@ export default function DashboardPage() {
       />
 
       {/* 2. Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#FFFFFF]">
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#FAFAFA]">
         {/* Top Header Bar */}
         <DashboardHeader
           activeTab={activeTab}
@@ -331,7 +341,7 @@ export default function DashboardPage() {
         />
 
         {/* Dashboard Main View Container */}
-        <main className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 lg:p-8 space-y-6 pb-24">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 space-y-6 pb-20">
           {/* TAB 1: OVERVIEW */}
           {activeTab === "overview" && (
             <DashboardOverviewTab
@@ -339,6 +349,7 @@ export default function DashboardPage() {
               profiles={profiles}
               icps={icps}
               onOpenEmailDrawer={handleOpenEmailDrawer}
+              onDeleteLead={(id) => dispatch(deleteLead(id))}
               onNavigateToPipeline={() => setActiveTab("pipeline")}
             />
           )}
@@ -398,6 +409,8 @@ export default function DashboardPage() {
               targetAudience={targetAudience}
               onNavigateToProfile={() => setActiveTab("profile")}
               onUpdateLeadStatus={(id, status) => dispatch(updateLeadStatus({ id, status }))}
+              onDeleteLead={(id) => dispatch(deleteLead(id))}
+              onDeleteAllLeads={() => dispatch(deleteAllLeads())}
               onOpenEmailDrawer={handleOpenEmailDrawer}
             />
           )}
@@ -405,6 +418,7 @@ export default function DashboardPage() {
           {/* TAB 5: SIGNAL RESEARCH AGENT */}
           {activeTab === "research" && (
             <SignalResearchTab
+              researchNotice={researchNotice}
               icps={icps}
               profiles={profiles}
               isResearching={isResearching}

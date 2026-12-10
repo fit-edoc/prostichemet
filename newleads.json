@@ -1,0 +1,127 @@
+{
+  "companyUrl": "https://www.meraprofit.com/",
+  "crmWrites": 0,
+  "originalProviderRun": "not_run",
+  "discoveryMode": "public_search_seeds",
+  "leads": [
+    {
+      "companyName": "iThinkLogistics",
+      "websiteLink": "https://www.ithinklogistics.com/",
+      "domain": "ithinklogistics.com",
+      "location": "Mumbai, Maharashtra, IN",
+      "industry": "Logistics",
+      "contactName": null,
+      "contactTitle": null,
+      "contactEmail": null,
+      "emailVerified": null,
+      "crawledAt": "2026-12-10T16:06:24.111Z",
+      "contentHash": "b5814d53a9daada995f34b286d78479cbfdca36b814033cee11dad472117004a",
+      "signals": [],
+      "signalDetails": [],
+      "evidence": {
+        "company": {
+          "url": "https://www.ithinklogistics.com/",
+          "name": "iThinkLogistics"
+        },
+        "territory": {
+          "url": "https://www.ithinklogistics.com/",
+          "location": "Mumbai, Maharashtra, IN"
+        },
+        "industry": {
+          "url": "https://www.ithinklogistics.com/",
+          "quote": "iThink Logistics shipping solutions are designed to help"
+        },
+        "role": null,
+        "contact": null,
+        "verification": {
+          "mailbox": "unavailable"
+        }
+      },
+      "source": "public_search_seeds"
+    }
+  ],
+  "businessProfile": {
+    "companyName": "MeraProfit",
+    "region": "India",
+    "offer": "Business formation, bookkeeping, tax filings and compliance services",
+    "sourceUrl": "https://www.meraprofit.com/about-us"
+  },
+  "icp": {
+    "id": 0,
+    "title": "India-based logistics businesses",
+    "targetIndustries": [
+      "Logistics"
+    ],
+    "targetRoles": [
+      "Founder",
+      "CFO"
+    ],
+    "note": "Logistics is an assumed test segment. Employee count and buying intent are unverified."
+  },
+  "candidateSources": [
+    {
+      "companyName": "Shipyaari",
+      "url": "https://www.shipyaari.com/"
+    },
+    {
+      "companyName": "iThink Logistics",
+      "url": "https://www.ithinklogistics.com/"
+    }
+  ],
+  "crawlResults": [
+    {
+      "url": "https://www.shipyaari.com/",
+      "status": "skipped",
+      "reason": "public_fetch_failed"
+    },
+    {
+      "url": "https://www.ithinklogistics.com/",
+      "status": "fetched",
+      "companyName": "iThinkLogistics",
+      "location": "Mumbai, Maharashtra, IN"
+    }
+  ],
+  "companyCrawl": {
+    "status": "fetched"
+  },
+  "run": {
+    "status": "empty",
+    "provider": "public_search_seeds",
+    "candidates": 2,
+    "qualifiedCompanies": 0,
+    "mailboxVerified": 0,
+    "counts": {
+      "proposed": 2,
+      "crawlAttempted": 2,
+      "crawled": 1,
+      "passed": 0,
+      "selectedForSave": 0,
+      "saved": 0
+    },
+    "rejected": {
+      "crawl_unavailable": 1,
+      "company_unconfirmed": 1
+    }
+  },
+  "diagnosticRetry": {
+    "adjustedCompanyName": "iThinkLogistics",
+    "adjustedRegion": "India; IN",
+    "note": "Used the official-site company spelling and included the ISO alpha-2 country code reported in its address. No application code or CRM records were changed.",
+    "run": {
+      "status": "complete",
+      "provider": "public_search_seeds",
+      "candidates": 1,
+      "qualifiedCompanies": 1,
+      "mailboxVerified": 0,
+      "counts": {
+        "proposed": 1,
+        "crawlAttempted": 1,
+        "crawled": 1,
+        "passed": 1,
+        "selectedForSave": 1,
+        "saved": 1
+      },
+      "rejected": {}
+    }
+  }
+}

@@ -1,0 +1,1710 @@
+{
+  "generatedAt": "2026-12-04T13:31:15.309Z",
+  "scoreDistributionRun1": {
+    "total": 18,
+    "min": 0,
+    "max": 0.85,
+    "mean": 0.4222,
+    "buckets": {
+      "below_0_4": 10,
+      "between_0_4_and_0_74": 2,
+      "between_0_75_and_0_84": 0,
+      "gte_0_85": 6
+    },
+    "majorityAtOrAbove85": false
+  },
+  "scoreDistributionRun2": {
+    "total": 18,
+    "min": 0,
+    "max": 0.85,
+    "mean": 0.4722,
+    "buckets": {
+      "below_0_4": 7,
+      "between_0_4_and_0_74": 5,
+      "between_0_75_and_0_84": 0,
+      "gte_0_85": 6
+    },
+    "majorityAtOrAbove85": false
+  },
+  "run1VsRun2Changes": [
+    {
+      "rootDomain": "mintlify.com",
+      "run1Fit": "none",
+      "run1Score": 0.2,
+      "run1Publish": false,
+      "run2Fit": "strong",
+      "run2Score": 0.85,
+      "run2Publish": true
+    },
+    {
+      "rootDomain": "trigger.dev",
+      "run1Fit": "none",
+      "run1Score": 0.2,
+      "run1Publish": false,
+      "run2Fit": "none",
+      "run2Score": 0.1,
+      "run2Publish": false
+    },
+    {
+      "rootDomain": "fly.io",
+      "run1Fit": "none",
+      "run1Score": 0.1,
+      "run1Publish": false,
+      "run2Fit": "none",
+      "run2Score": 0.2,
+      "run2Publish": false
+    },
+    {
+      "rootDomain": "raycast.com",
+      "run1Fit": "none",
+      "run1Score": 0.2,
+      "run1Publish": false,
+      "run2Fit": "none",
+      "run2Score": 0.1,
+      "run2Publish": false
+    },
+    {
+      "rootDomain": "axiom.co",
+      "run1Fit": "strong",
+      "run1Score": 0.85,
+      "run1Publish": true,
+      "run2Fit": "none",
+      "run2Score": 0.2,
+      "run2Publish": false
+    },
+    {
+      "rootDomain": "linear.app",
+      "run1Fit": "none",
+      "run1Score": 0.1,
+      "run1Publish": false,
+      "run2Fit": "partial",
+      "run2Score": 0.5,
+      "run2Publish": false
+    },
+    {
+      "rootDomain": "retool.com",
+      "run1Fit": "none",
+      "run1Score": 0.2,
+      "run1Publish": false,
+      "run2Fit": "partial",
+      "run2Score": 0.5,
+      "run2Publish": false
+    },
+    {
+      "rootDomain": "cal.com",
+      "run1Fit": "none",
+      "run1Score": 0.2,
+      "run1Publish": false,
+      "run2Fit": "none",
+      "run2Score": 0.1,
+      "run2Publish": false
+    },
+    {
+      "rootDomain": "stripe.com",
+      "run1Fit": "none",
+      "run1Score": 0.1,
+      "run1Publish": false,
+      "run2Fit": "none",
+      "run2Score": 0,
+      "run2Publish": false
+    },
+    {
+      "rootDomain": "supabase.com",
+      "run1Fit": "insufficient_data",
+      "run1Score": 0,
+      "run1Publish": false,
+      "run2Fit": "partial",
+      "run2Score": 0.5,
+      "run2Publish": false
+    },
+    {
+      "rootDomain": "figma.com",
+      "run1Fit": "strong",
+      "run1Score": 0.85,
+      "run1Publish": true,
+      "run2Fit": "partial",
+      "run2Score": 0.5,
+      "run2Publish": false
+    },
+    {
+      "rootDomain": "posthog.com",
+      "run1Fit": "strong",
+      "run1Score": 0.85,
+      "run1Publish": true,
+      "run2Fit": "none",
+      "run2Score": 0.2,
+      "run2Publish": false
+    },
+    {
+      "rootDomain": "loom.com",
+      "run1Fit": "none",
+      "run1Score": 0.2,
+      "run1Publish": false,
+      "run2Fit": "strong",
+      "run2Score": 0.85,
+      "run2Publish": true
+    },
+    {
+      "rootDomain": "planetscale.com",
+      "run1Fit": "partial",
+      "run1Score": 0.5,
+      "run1Publish": false,
+      "run2Fit": "strong",
+      "run2Score": 0.85,
+      "run2Publish": false
+    }
+  ],
+  "linkedinProvenance": [
+    {
+      "rootDomain": "axiom.co",
+      "storedUrl": "https://www.linkedin.com/company/axiomhq",
+      "verifiedLiveUrl": "https://www.linkedin.com/company/axiomhq",
+      "foundIn": "json_ld_sameAs",
+      "sourcePageUrl": "https://axiom.co/",
+      "snippet": "JSON-LD Organization.sameAs: https://www.linkedin.com/company/axiomhq"
+    },
+    {
+      "rootDomain": "clerk.com",
+      "storedUrl": "https://www.linkedin.com/company/clerkinc",
+      "verifiedLiveUrl": "https://www.linkedin.com/company/clerkinc",
+      "foundIn": "json_ld_sameAs",
+      "sourcePageUrl": "https://clerk.com/",
+      "snippet": "JSON-LD Organization.sameAs: https://www.linkedin.com/company/clerkinc"
+    },
+    {
+      "rootDomain": "figma.com",
+      "storedUrl": "https://www.linkedin.com/company/figma",
+      "verifiedLiveUrl": "https://www.linkedin.com/company/figma",
+      "foundIn": "json_ld_sameAs",
+      "sourcePageUrl": "https://www.figma.com/",
+      "snippet": "JSON-LD Organization.sameAs: https://www.linkedin.com/company/figma"
+    },
+    {
+      "rootDomain": "posthog.com",
+      "storedUrl": "https://www.linkedin.com/company/posthog",
+      "verifiedLiveUrl": "https://www.linkedin.com/company/posthog",
+      "foundIn": "json_ld_sameAs",
+      "sourcePageUrl": "https://posthog.com/",
+      "snippet": "JSON-LD Organization.sameAs: https://www.linkedin.com/company/posthog"
+    },
+    {
+      "rootDomain": "dub.co",
+      "storedUrl": "https://www.linkedin.com/company/dubinc",
+      "verifiedLiveUrl": "https://www.linkedin.com/company/dubinc",
+      "foundIn": "json_ld_sameAs",
+      "sourcePageUrl": "https://dub.co/",
+      "snippet": "JSON-LD Organization.sameAs: https://www.linkedin.com/company/dubinc"
+    },
+    {
+      "rootDomain": "resend.com",
+      "storedUrl": "https://www.linkedin.com/company/resend",
+      "verifiedLiveUrl": "https://www.linkedin.com/company/resend",
+      "foundIn": "json_ld_sameAs",
+      "sourcePageUrl": "https://resend.com/",
+      "snippet": "JSON-LD Organization.sameAs: https://www.linkedin.com/company/resend"
+    }
+  ],
+  "flaggedReasonClaimsRun1": [
+    {
+      "rootDomain": "raycast.com",
+      "reason": "Raycast operates in the B2B SaaS and software space, but the provided text does not contain any evidence regarding company size, target roles (such as CEO, Founder, or VP of Sales), or specific outbound sales pain points matching the ICP.",
+      "flaggedProperNouns": [
+        "Sales"
+      ],
+      "flaggedNumbers": []
+    },
+    {
+      "rootDomain": "retool.com",
+      "reason": "The provided text for Retool describes a platform for building internal software and governing AI agents, but contains no evidence regarding target roles (Founder, CEO, CRO, etc.), exact employee size matching the 20-500 range, or the specific outbound sales pain points described in the ICP.",
+      "flaggedProperNouns": [
+        "Founder"
+      ],
+      "flaggedNumbers": []
+    },
+    {
+      "rootDomain": "supabase.com",
+      "reason": "The provided text mentions Supabase as a Postgres development platform, but contains insufficient data to evaluate target roles, exact company size, or specific sales pain points related to SDRs, outbound pipeline, or CAC.",
+      "flaggedProperNouns": [
+        "SDRs",
+        "CAC"
+      ],
+      "flaggedNumbers": []
+    },
+    {
+      "rootDomain": "figma.com",
+      "reason": "Figma operates in the B2B SaaS / Software technology space (evidenced by customer experience platform references) and operates globally across multiple markets. While exact headcount and specific decision-maker roles are not explicitly stated in the text, its product category and tech orientation make it a strong strategic fit for ScaleAgent AI's B2B outbound solutions.",
+      "flaggedProperNouns": [
+        "ScaleAgent"
+      ],
+      "flaggedNumbers": []
+    },
+    {
+      "rootDomain": "posthog.com",
+      "reason": "PostHog is a B2B SaaS product tool company operating in the tech sector, fitting the target industries of B2B SaaS and AI & Software. The text explicitly mentions co-founders/co-CEOs (James Hawkins and Tim Glaser), satisfying target roles. While company size is not directly mentioned in numbers within the text, the industry and leadership profile make them a strong buyer fit.",
+      "flaggedProperNouns": [
+        "CEOs"
+      ],
+      "flaggedNumbers": []
+    },
+    {
+      "rootDomain": "dub.co",
+      "reason": "Dub operates in the B2B SaaS and software industry as a modern link attribution platform, matching the target industries ICP. The company text features quotes from C-level roles such as co-founder and CEO, aligning with the target roles criteria.",
+      "flaggedProperNouns": [
+        "C-level"
+      ],
+      "flaggedNumbers": []
+    }
+  ],
+  "noEmailPolicyEffect": {
+    "threeDomainSubset": {
+      "optionA_publishWithNoEmailFlag": [
+        {
+          "domain": "axiom.co",
+          "contactEmail": "sales@axiom.co",
+          "noEmail": false
+        },
+        {
+          "domain": "posthog.com",
+          "contactEmail": "sales@posthog.com",
+          "noEmail": false
+        }
+      ],
+      "optionB_holdBackNoEmail": [
+        {
+          "domain": "axiom.co",
+          "contactEmail": "sales@axiom.co"
+        },
+        {
+          "domain": "posthog.com",
+          "contactEmail": "sales@posthog.com"
+        }
+      ]
+    },
+    "full18PoolPublished": {
+      "totalPublishedOptionA": 6,
+      "withEmailOptionB": 3,
+      "withoutEmailCount": 3
+    }
+  },
+  "scaleAgentRun1": [
+    {
+      "rootDomain": "mintlify.com",
+      "diagnosticSimilarity": 0.648,
+      "fit": "none",
+      "score": 0.2,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [
+        "target_industries"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "The intelligent documentation platform Self-updating documentation for startups , enterprises , and agents ."
+        }
+      ],
+      "droppedEvidence": [],
+      "reason": "Mintlify operates in the B2B SaaS and AI software industry, matching the target industries. However, there is no evidence in the text regarding company size, specific decision-maker roles, geography, or the pain points related to SDR research, low cold email response rates, or stagnant outbound pipeline.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 2017
+    },
+    {
+      "rootDomain": "vercel.com",
+      "diagnosticSimilarity": 0.6414,
+      "fit": "partial",
+      "score": 0.5,
+      "wouldPublish": false,
+      "rejectionReason": "below_icp_threshold",
+      "matchedCriteria": [
+        "target_industries"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "Agentic Infrastructure For coding agents to ship apps and agents automated by agents."
+        }
+      ],
+      "droppedEvidence": [],
+      "reason": "Vercel operates in the B2B SaaS and AI software space, which matches target_industries. However, the text does not contain sufficient data regarding specific target roles, exact company size metrics, or explicit pain points regarding SDR manual research and cold email response rates.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": "New York City, San Francisco",
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1820
+    },
+    {
+      "rootDomain": "trigger.dev",
+      "diagnosticSimilarity": 0.64,
+      "fit": "none",
+      "score": 0.2,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The provided text describes Trigger.dev as an open-source platform for building durable AI agents and workflows, but it contains no information regarding the company's employee size, internal sales pain points, target roles, or specific geographic location.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1904
+    },
+    {
+      "rootDomain": "fly.io",
+      "diagnosticSimilarity": 0.6337,
+      "fit": "none",
+      "score": 0.1,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The provided text describes Fly.io's cloud infrastructure and VM deployment platform for apps and agents, but does not provide sufficient evidence regarding target industries, company size, target roles, or specific sales outbound pain points matching the ICP.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1633
+    },
+    {
+      "rootDomain": "raycast.com",
+      "diagnosticSimilarity": 0.6319,
+      "fit": "none",
+      "score": 0.2,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [
+        "target_industries"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "Raycast AI uses the tools you already rely on to get work done."
+        }
+      ],
+      "droppedEvidence": [],
+      "reason": "Raycast operates in the B2B SaaS and software space, but the provided text does not contain any evidence regarding company size, target roles (such as CEO, Founder, or VP of Sales), or specific outbound sales pain points matching the ICP.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "Sales"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1944
+    },
+    {
+      "rootDomain": "axiom.co",
+      "diagnosticSimilarity": 0.625,
+      "fit": "strong",
+      "score": 0.85,
+      "wouldPublish": true,
+      "rejectionReason": null,
+      "matchedCriteria": [
+        "target_industries",
+        "geography"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "The modern machine data platform. Petabyte-scale, schema-less ingest on a fully managed event store"
+        },
+        {
+          "criterion": "geography",
+          "quote": "Globally remote team We believe in providing flexibility in the workplace by hiring our team from across the globe."
+        }
+      ],
+      "droppedEvidence": [],
+      "reason": "Axiom operates in B2B software and high-growth tech as a machine data and observability platform, matching the target industries. They employ a globally remote team matching the global geography. However, specific target roles like CRO or VP of Sales and exact SDR pain points are not mentioned in the text.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": "Global",
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1942
+    },
+    {
+      "rootDomain": "clerk.com",
+      "diagnosticSimilarity": 0.6249,
+      "fit": "strong",
+      "score": 0.85,
+      "wouldPublish": true,
+      "rejectionReason": null,
+      "matchedCriteria": [
+        "target_industries",
+        "target_roles"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "ers and organizations of your multi-tenant SaaS application."
+        },
+        {
+          "criterion": "target_roles",
+          "quote": "Name Guillermo Rauch Role Founder Company Vercel"
+        }
+      ],
+      "droppedEvidence": [],
+      "reason": "Clerk operates in the B2B SaaS industry providing authentication and user management tools for software applications, matching the target industries. Additionally, leadership roles such as Founders are explicitly referenced in association with clients of the company.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1694
+    },
+    {
+      "rootDomain": "linear.app",
+      "diagnosticSimilarity": 0.6248,
+      "fit": "none",
+      "score": 0.1,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "Linear provides a product development system and toolset for product teams. The provided text contains no information about company employee size, target sales roles (Founder, CEO, CRO, VP of Sales, Head of Growth), or outbound sales pain points like SDR prospecting or low cold email response rates.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1857
+    },
+    {
+      "rootDomain": "retool.com",
+      "diagnosticSimilarity": 0.6235,
+      "fit": "none",
+      "score": 0.2,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The provided text for Retool describes a platform for building internal software and governing AI agents, but contains no evidence regarding target roles (Founder, CEO, CRO, etc.), exact employee size matching the 20-500 range, or the specific outbound sales pain points described in the ICP.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "Founder"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1820
+    },
+    {
+      "rootDomain": "cal.com",
+      "diagnosticSimilarity": 0.6213,
+      "fit": "none",
+      "score": 0.2,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [
+        {
+          "item": {
+            "criterion": "target_industries",
+            "quote": "Cal.com | Scheduling Software for Online Bookings"
+          },
+          "reason": "not_exact_substring"
+        }
+      ],
+      "reason": "Cal.com operates in B2B SaaS and software, matching the target industry. However, the provided text does not contain any evidence regarding company size, specific target roles (Founder, CEO, CRO, VP of Sales, Head of Growth), or the specified pain points related to SDR research time, cold email response rates, or outbound pipeline.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 2172
+    },
+    {
+      "rootDomain": "stripe.com",
+      "diagnosticSimilarity": 0.6175,
+      "fit": "none",
+      "score": 0.1,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The provided text describes Stripe's financial infrastructure, payment processing, and billing products. It does not mention Stripe's internal company size, target roles like Founder or CEO for their own operations, specific outbound pain points, or their own internal SDR research workflows.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1910
+    },
+    {
+      "rootDomain": "supabase.com",
+      "diagnosticSimilarity": 0.6164,
+      "fit": "insufficient_data",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "insufficient_data",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The provided text mentions Supabase as a Postgres development platform, but contains insufficient data to evaluate target roles, exact company size, or specific sales pain points related to SDRs, outbound pipeline, or CAC.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "SDRs",
+          "CAC"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1424
+    },
+    {
+      "rootDomain": "figma.com",
+      "diagnosticSimilarity": 0.6154,
+      "fit": "strong",
+      "score": 0.85,
+      "wouldPublish": true,
+      "rejectionReason": null,
+      "matchedCriteria": [
+        "target_industries",
+        "geography"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "The fast-growing customer experience platform explains how Figma MCP and Figma Make helped them scale a new design system and keep pace with customer requests."
+        },
+        {
+          "criterion": "geography",
+          "quote": "Find out how Figma helps Revolut keep things consistent as it aims to reach 100-plus markets worldwide."
+        }
+      ],
+      "droppedEvidence": [],
+      "reason": "Figma operates in the B2B SaaS / Software technology space (evidenced by customer experience platform references) and operates globally across multiple markets. While exact headcount and specific decision-maker roles are not explicitly stated in the text, its product category and tech orientation make it a strong strategic fit for ScaleAgent AI's B2B outbound solutions.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "ScaleAgent"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": "Global",
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1929
+    },
+    {
+      "rootDomain": "posthog.com",
+      "diagnosticSimilarity": 0.6148,
+      "fit": "strong",
+      "score": 0.85,
+      "wouldPublish": true,
+      "rejectionReason": null,
+      "matchedCriteria": [
+        "target_industries",
+        "target_roles"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "PostHog was hatched in Y Combinator's W20 batch."
+        },
+        {
+          "criterion": "target_roles",
+          "quote": "James Hawkins Co-CEO Tim Glaser Co-CEO"
+        }
+      ],
+      "droppedEvidence": [],
+      "reason": "PostHog is a B2B SaaS product tool company operating in the tech sector, fitting the target industries of B2B SaaS and AI & Software. The text explicitly mentions co-founders/co-CEOs (James Hawkins and Tim Glaser), satisfying target roles. While company size is not directly mentioned in numbers within the text, the industry and leadership profile make them a strong buyer fit.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "CEOs"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 2100
+    },
+    {
+      "rootDomain": "loom.com",
+      "diagnosticSimilarity": 0.6106,
+      "fit": "none",
+      "score": 0.2,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [
+        "target_industries"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "Millions of people across 400,000 companies choose Loom"
+        }
+      ],
+      "droppedEvidence": [],
+      "reason": "Loom operates in the B2B SaaS industry, fitting target industries. However, the text does not mention company size, target decision-maker roles, or the specific pain points regarding SDR manual prospecting and cold email response rates.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1880
+    },
+    {
+      "rootDomain": "dub.co",
+      "diagnosticSimilarity": 0.6061,
+      "fit": "strong",
+      "score": 0.85,
+      "wouldPublish": true,
+      "rejectionReason": null,
+      "matchedCriteria": [
+        "target_industries"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "Dub is the modern link attribution platform for short links, conversion tracking, and affiliate programs."
+        }
+      ],
+      "droppedEvidence": [
+        {
+          "item": {
+            "criterion": "target_roles",
+            "quote": "Johnny Ho Co-founder at Perplexity"
+          },
+          "reason": "founder_name_or_tagline_only"
+        },
+        {
+          "item": {
+            "criterion": "target_roles",
+            "quote": "Koen Bok CEO at Framer"
+          },
+          "reason": "founder_name_or_tagline_only"
+        }
+      ],
+      "reason": "Dub operates in the B2B SaaS and software industry as a modern link attribution platform, matching the target industries ICP. The company text features quotes from C-level roles such as co-founder and CEO, aligning with the target roles criteria.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "C-level"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 2046
+    },
+    {
+      "rootDomain": "resend.com",
+      "diagnosticSimilarity": 0.6006,
+      "fit": "strong",
+      "score": 0.85,
+      "wouldPublish": true,
+      "rejectionReason": null,
+      "matchedCriteria": [
+        "target_industries",
+        "target_roles"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "Resend is transforming email for developers."
+        },
+        {
+          "criterion": "target_roles",
+          "quote": "G Guillermo Rauch CEO at Vercel"
+        }
+      ],
+      "droppedEvidence": [],
+      "reason": "Resend operates in the B2B SaaS and software space as a developer tool company, and the text explicitly lists executive roles such as CEO, matching target industries and roles.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": "Global",
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1943
+    },
+    {
+      "rootDomain": "planetscale.com",
+      "diagnosticSimilarity": 0.58,
+      "fit": "partial",
+      "score": 0.5,
+      "wouldPublish": false,
+      "rejectionReason": "below_icp_threshold",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [
+        {
+          "item": {
+            "criterion": "target_industries",
+            "quote": "PlanetScale - the world’s fastest and most scalable cloud hosting for Vitess, Neki, and Postgres"
+          },
+          "reason": "not_exact_substring"
+        }
+      ],
+      "reason": "PlanetScale operates in the B2B SaaS and software technology sector matching target industries, but the provided text lacks information regarding company size, specific decision-maker roles, and outbound sales pain points.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 2571
+    }
+  ],
+  "scaleAgentRun2": [
+    {
+      "rootDomain": "mintlify.com",
+      "diagnosticSimilarity": 0.648,
+      "fit": "strong",
+      "score": 0.85,
+      "wouldPublish": true,
+      "rejectionReason": null,
+      "matchedCriteria": [
+        "target_industries"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "The intelligent documentation platform Self-updating documentation for startups , enterprises , and agents ."
+        }
+      ],
+      "droppedEvidence": [],
+      "reason": "Mintlify operates in the B2B SaaS and AI software space, matching the target industries of the ICP. The website text demonstrates that they build documentation platforms for startups and enterprises, but does not provide explicit employee count or specific pain points related to outbound SDR sales.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 2010
+    },
+    {
+      "rootDomain": "vercel.com",
+      "diagnosticSimilarity": 0.6414,
+      "fit": "partial",
+      "score": 0.5,
+      "wouldPublish": false,
+      "rejectionReason": "below_icp_threshold",
+      "matchedCriteria": [
+        "target_industries"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "Vercel is agentic infrastructure for every app and agent. We’re the platform where humans and agents build software together."
+        }
+      ],
+      "droppedEvidence": [],
+      "reason": "Vercel operates in the B2B SaaS and AI & software space by providing agentic infrastructure and developer platforms. However, the text does not contain explicit employee count metrics to confirm company size, nor does it explicitly state the pain points related to SDR research or cold email response rates, resulting in a partial fit.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": "New York City, San Francisco, United States",
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1832
+    },
+    {
+      "rootDomain": "trigger.dev",
+      "diagnosticSimilarity": 0.64,
+      "fit": "none",
+      "score": 0.1,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company text does not provide information regarding company size, specific decision-maker roles, or their internal sales outbound pain points, making it impossible to confirm they are a target B2B buyer for ScaleAgent AI.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "ScaleAgent"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1898
+    },
+    {
+      "rootDomain": "fly.io",
+      "diagnosticSimilarity": 0.6337,
+      "fit": "none",
+      "score": 0.2,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company provides infrastructure and compute platforms for apps and agents (Fly.io). The text does not provide enough evidence regarding company size, specific target roles, or specific sales outbound pain points matching the ICP.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": "Global",
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1645
+    },
+    {
+      "rootDomain": "raycast.com",
+      "diagnosticSimilarity": 0.6319,
+      "fit": "none",
+      "score": 0.1,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The website text provides information about a software productivity and AI assistant tool called Raycast, but contains no evidence regarding target company size, specific B2B SaaS industry validation beyond being a general software product, target roles, or pain points related to sales development or outbound pipeline.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1902
+    },
+    {
+      "rootDomain": "axiom.co",
+      "diagnosticSimilarity": 0.625,
+      "fit": "none",
+      "score": 0.2,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [
+        {
+          "item": {
+            "criterion": "target_industries",
+            "quote": "Axiom - The modern machine data platform"
+          },
+          "reason": "not_exact_substring"
+        }
+      ],
+      "reason": "Axiom operates in the B2B SaaS / machine data observability space matching target industries, but the text lacks concrete evidence regarding company size, specific decision-maker roles, or outbound sales pain points.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1860
+    },
+    {
+      "rootDomain": "clerk.com",
+      "diagnosticSimilarity": 0.6249,
+      "fit": "strong",
+      "score": 0.85,
+      "wouldPublish": true,
+      "rejectionReason": null,
+      "matchedCriteria": [
+        "target_industries",
+        "target_roles"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "ers and organizations of your multi-tenant SaaS application."
+        },
+        {
+          "criterion": "target_roles",
+          "quote": "Name Guillermo Rauch Role Founder Company Vercel"
+        }
+      ],
+      "droppedEvidence": [],
+      "reason": "Clerk operates in the B2B SaaS industry providing authentication and user management infrastructure. The text features quotes referencing founders of software companies, aligning with B2B SaaS and software target industries.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1692
+    },
+    {
+      "rootDomain": "linear.app",
+      "diagnosticSimilarity": 0.6248,
+      "fit": "partial",
+      "score": 0.5,
+      "wouldPublish": false,
+      "rejectionReason": "below_icp_threshold",
+      "matchedCriteria": [
+        "target_industries"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "The product development system for teams and agents Powering the companies building the future A new species of product tool. Purpose-built for modern teams with AI workflows at its core"
+        }
+      ],
+      "droppedEvidence": [],
+      "reason": "Linear is a B2B SaaS/software company building product development tools, matching the target industries of B2B SaaS and AI & Software. However, the provided text does not contain information about company size, target roles, or specific outbound sales pain points.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1919
+    },
+    {
+      "rootDomain": "retool.com",
+      "diagnosticSimilarity": 0.6235,
+      "fit": "partial",
+      "score": 0.5,
+      "wouldPublish": false,
+      "rejectionReason": "below_icp_threshold",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [
+        {
+          "item": {
+            "criterion": "target_industries",
+            "quote": "Build internal software better, with AI. | Retool"
+          },
+          "reason": "not_exact_substring"
+        }
+      ],
+      "reason": "Retool operates in the B2B software and AI space, matching the target_industries criteria. However, the text does not contain explicit evidence regarding company size, specific decision-maker roles, or the outlined outbound sales pain points.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1834
+    },
+    {
+      "rootDomain": "cal.com",
+      "diagnosticSimilarity": 0.6213,
+      "fit": "none",
+      "score": 0.1,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The provided text for cal.com describes scheduling software, APIs, and calendar integrations, but contains no evidence of company size, target roles like Founder/CEO/CRO, or specific outbound sales pain points matching the ICP.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 2070
+    },
+    {
+      "rootDomain": "stripe.com",
+      "diagnosticSimilarity": 0.6175,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "Although Stripe is a major software and payments company, the provided text does not contain evidence regarding its employee count, specific target roles matching the ICP (Founder, CEO, CRO, VP of Sales, Head of Growth), its internal sales pain points with SDR research or outbound conversion, or its specific geographic headquarters. Therefore, it lacks the necessary data to confirm a strong ICP match.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1887
+    },
+    {
+      "rootDomain": "supabase.com",
+      "diagnosticSimilarity": 0.6164,
+      "fit": "partial",
+      "score": 0.5,
+      "wouldPublish": false,
+      "rejectionReason": "below_icp_threshold",
+      "matchedCriteria": [
+        "target_industries"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "Trusted by fast-growing companies worldwide"
+        }
+      ],
+      "droppedEvidence": [],
+      "reason": "Supabase is a developer tools and B2B tech platform, matching the target industries of B2B SaaS and Software. However, the provided text does not contain explicit evidence of company size, specific target buying roles, or specific pain points related to SDR research or cold email response rates.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "Software"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1487
+    },
+    {
+      "rootDomain": "figma.com",
+      "diagnosticSimilarity": 0.6154,
+      "fit": "partial",
+      "score": 0.5,
+      "wouldPublish": false,
+      "rejectionReason": "below_icp_threshold",
+      "matchedCriteria": [
+        "target_industries"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "How Decagon uses AI for design system saturation Software Americas Small Business"
+        }
+      ],
+      "droppedEvidence": [],
+      "reason": "The company operates in the software space matching B2B SaaS/software target industries, but the text lacks concrete information regarding target roles, exact company size employee counts, and specific pain points matching the ICP.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": "Global",
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1832
+    },
+    {
+      "rootDomain": "posthog.com",
+      "diagnosticSimilarity": 0.6148,
+      "fit": "none",
+      "score": 0.2,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "Although PostHog operates in the B2B SaaS and software industry, the provided text does not contain any evidence regarding company size, specific target roles matching the ICP, or the specific outbound sales and SDR pain points required.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1955
+    },
+    {
+      "rootDomain": "loom.com",
+      "diagnosticSimilarity": 0.6106,
+      "fit": "strong",
+      "score": 0.85,
+      "wouldPublish": true,
+      "rejectionReason": null,
+      "matchedCriteria": [
+        "target_industries",
+        "target_roles",
+        "pain_points"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "Millions of people across 400,000 companies choose Loom"
+        },
+        {
+          "criterion": "target_roles",
+          "quote": "Chief People Officer , HubSpot"
+        },
+        {
+          "criterion": "target_roles",
+          "quote": "VP of Marketing , HubSpot"
+        },
+        {
+          "criterion": "pain_points",
+          "quote": "Personalize your pitch with video outreach to close more deals."
+        }
+      ],
+      "droppedEvidence": [
+        {
+          "item": {
+            "criterion": "target_roles",
+            "quote": "Founder , SevenSevenSix"
+          },
+          "reason": "founder_name_or_tagline_only"
+        },
+        {
+          "item": {
+            "criterion": "target_roles",
+            "quote": "Co-CEO , Typeform"
+          },
+          "reason": "founder_name_or_tagline_only"
+        }
+      ],
+      "reason": "Loom operates in the B2B tech/software space, engages target executive roles such as Founders, C-level officers, and VPs, and addresses sales pitching pain points through video outreach tools as evidenced in the text.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "Founders",
+          "C-level",
+          "VPs"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 2018
+    },
+    {
+      "rootDomain": "dub.co",
+      "diagnosticSimilarity": 0.6061,
+      "fit": "strong",
+      "score": 0.85,
+      "wouldPublish": true,
+      "rejectionReason": null,
+      "matchedCriteria": [
+        "target_industries"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "Dub is the modern link attribution platform for short links, conversion tracking, and affiliate programs."
+        }
+      ],
+      "droppedEvidence": [
+        {
+          "item": {
+            "criterion": "target_roles",
+            "quote": "Johnny Ho Co-founder at Perplexity"
+          },
+          "reason": "founder_name_or_tagline_only"
+        }
+      ],
+      "reason": "Dub is a B2B SaaS company operating in the software and attribution space, matching the target industries. They feature leadership roles such as co-founder, aligning with the target roles.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 2003
+    },
+    {
+      "rootDomain": "resend.com",
+      "diagnosticSimilarity": 0.6006,
+      "fit": "strong",
+      "score": 0.85,
+      "wouldPublish": true,
+      "rejectionReason": null,
+      "matchedCriteria": [
+        "target_industries"
+      ],
+      "verifiedEvidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "Resend is transforming email for developers."
+        }
+      ],
+      "droppedEvidence": [
+        {
+          "item": {
+            "criterion": "target_roles",
+            "quote": "Guillermo Rauch CEO at Vercel"
+          },
+          "reason": "founder_name_or_tagline_only"
+        }
+      ],
+      "reason": "Resend operates in the B2B SaaS and software industry providing developer-focused email tools, matching the target industries. The text mentions a CEO role, matching target roles, though company size and specific SDR pain points are not explicitly detailed in the text.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 2022
+    },
+    {
+      "rootDomain": "planetscale.com",
+      "diagnosticSimilarity": 0.58,
+      "fit": "strong",
+      "score": 0.85,
+      "wouldPublish": false,
+      "rejectionReason": "no_verifiable_evidence",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [
+        {
+          "item": {
+            "criterion": "target_industries",
+            "quote": "PlanetScale - the world’s fastest and most scalable cloud hosting for Vitess, Neki, and Postgres"
+          },
+          "reason": "not_exact_substring"
+        }
+      ],
+      "reason": "PlanetScale operates in the B2B SaaS and software infrastructure space, making it a strong target buyer in terms of industry alignment for ScaleAgent AI's B2B outbound solutions. However, exact company size, specific decision-maker roles, and explicit geographic details are not provided in the text, leaving those criteria as insufficient data.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "ScaleAgent"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 2539
+    }
+  ],
+  "meraProfitNegativeControl": [
+    {
+      "rootDomain": "stripe.com",
+      "diagnosticSimilarity": 0.6436,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company does not match the target industries of GST service and accounting, nor is there any evidence of being located in Delhi NCR or fitting the specified company size and pain points.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "GST",
+          "Delhi"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": "Global",
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1840
+    },
+    {
+      "rootDomain": "dub.co",
+      "diagnosticSimilarity": 0.6274,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company operates in link attribution and marketing software, which does not match the target industries of GST service and accounting. Additionally, there is no evidence of the company being located in Delhi NCR or experiencing the specific pain points outlined in the ICP.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "GST",
+          "Delhi"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1904
+    },
+    {
+      "rootDomain": "clerk.com",
+      "diagnosticSimilarity": 0.6152,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company does not match the target industries of GST service and accounting, nor is there any evidence of being located in Delhi NCR. The text describes an authentication and user management software platform.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "GST",
+          "Delhi"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1599
+    },
+    {
+      "rootDomain": "axiom.co",
+      "diagnosticSimilarity": 0.6124,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company operates in the machine data and observability platform sector and does not match the target industries of gst service and accounting or the specified geography of delhi ncr based on the provided text.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1885
+    },
+    {
+      "rootDomain": "mintlify.com",
+      "diagnosticSimilarity": 0.6051,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company Mintlify is a documentation platform for agents and startups, and the text does not provide evidence that it operates in the GST service and accounting industry, is located in Delhi NCR, matches the required company size, or experiences the specified pain points.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "GST",
+          "Delhi"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1930
+    },
+    {
+      "rootDomain": "cal.com",
+      "diagnosticSimilarity": 0.6048,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company is a scheduling software provider (Cal.com) and does not match the target industries of GST service and accounting, nor is there any evidence of being located in Delhi NCR or meeting the target company size and pain points.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "GST",
+          "Delhi"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 2035
+    },
+    {
+      "rootDomain": "retool.com",
+      "diagnosticSimilarity": 0.6021,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company does not match the target industries of GST service and accounting, does not show a presence in Delhi NCR, and does not match the required company size or target roles in the provided text.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "GST",
+          "Delhi"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1746
+    },
+    {
+      "rootDomain": "supabase.com",
+      "diagnosticSimilarity": 0.6017,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company Supabase operates in the Postgres development platform industry and does not match the target industries of GST service, accounting, or high-growth accounting scaleups in Delhi NCR. Furthermore, there is no evidence of the target geography, company size, or specific pain points described in the ICP.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "GST",
+          "Delhi",
+          "NCR"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1477
+    },
+    {
+      "rootDomain": "figma.com",
+      "diagnosticSimilarity": 0.5975,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company text does not match the target industries of gst service and accounting, does not mention the geography delhi ncr, does not state company sizes, roles, or the specific pain points required in the ICP.",
+      "reasonAudit": {
+        "flaggedProperNouns": [],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": false
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1732
+    },
+    {
+      "rootDomain": "planetscale.com",
+      "diagnosticSimilarity": 0.5961,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "PlanetScale operates in cloud hosting and database services rather than the target GST service and accounting industry, and there is no evidence of Delhi NCR geography or the specified company size and pain points in the provided text.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "GST",
+          "Delhi"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 2497
+    },
+    {
+      "rootDomain": "posthog.com",
+      "diagnosticSimilarity": 0.5949,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company does not match the target industries of GST service and accounting, is not located in Delhi NCR, and does not exhibit the required pain points or company size parameters.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "GST",
+          "Delhi"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 2046
+    },
+    {
+      "rootDomain": "linear.app",
+      "diagnosticSimilarity": 0.5943,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company Linear provides product development software tools such as issue tracking and code reviews. There is no evidence in the text that they operate in the GST service and accounting industry, are located in Delhi NCR, or match the required target roles, company sizes, and pain points.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "GST",
+          "Delhi"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1923
+    },
+    {
+      "rootDomain": "vercel.com",
+      "diagnosticSimilarity": 0.5877,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company does not operate in the target industry of GST service and accounting, nor is it located in Delhi NCR as required by the ICP geography.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "GST",
+          "Delhi"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": "New York City, San Francisco, London, Berlin, Austin, United States",
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1670
+    },
+    {
+      "rootDomain": "fly.io",
+      "diagnosticSimilarity": 0.5822,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company Fly.io operates in cloud infrastructure and developer tools (deploying apps and agents on VMs), which does not match the target industry of GST service and accounting. Additionally, no geography within Delhi NCR is mentioned in the text.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "GST",
+          "Delhi"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1613
+    },
+    {
+      "rootDomain": "resend.com",
+      "diagnosticSimilarity": 0.5789,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The provided text for Resend contains no information about its industry (GST service and accounting), company size, specific pain points related to Delhi NCR prospecting, or geographic location in Delhi NCR.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "GST",
+          "Delhi"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 2020
+    },
+    {
+      "rootDomain": "loom.com",
+      "diagnosticSimilarity": 0.5673,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company does not match the target industries of GST service and accounting, does not mention being located in Delhi NCR, and does not match the required company size or pain points specified in the ICP.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "GST",
+          "Delhi",
+          "NCR"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1647
+    },
+    {
+      "rootDomain": "trigger.dev",
+      "diagnosticSimilarity": 0.5661,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company operates in the developer tooling and AI agent infrastructure space, which does not match the target industries of GST service and accounting. Furthermore, there is no evidence of the required geography (Delhi NCR), target roles, company size, or specific pain points mentioned in the text.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "GST",
+          "Delhi"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1831
+    },
+    {
+      "rootDomain": "raycast.com",
+      "diagnosticSimilarity": 0.5579,
+      "fit": "none",
+      "score": 0,
+      "wouldPublish": false,
+      "rejectionReason": "fit_none",
+      "matchedCriteria": [],
+      "verifiedEvidence": [],
+      "droppedEvidence": [],
+      "reason": "The company text describes a software product (Raycast) focused on developer workflows, productivity shortcuts, and AI assistants. There is no evidence that the company operates in GST service and accounting, is located in Delhi NCR, or suffers from the specific B2B outbound prospecting pain points outlined in the ICP.",
+      "reasonAudit": {
+        "flaggedProperNouns": [
+          "Delhi"
+        ],
+        "flaggedNumbers": [],
+        "hasUnverifiedClaims": true
+      },
+      "locationDetected": null,
+      "modelUsed": "gemini-2.5-flash",
+      "tokensUsed": 1872
+    }
+  ]
+}

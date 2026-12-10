@@ -4,12 +4,12 @@ import * as React from "react";
 import { Button } from "../ui/Button";
 import {
   Globe,
-  Sparkle,
   Check,
   MagnifyingGlass,
   ArrowCounterClockwise,
   Trash,
 } from "@phosphor-icons/react";
+import { GlobeAltIcon } from "@heroicons/react/24/outline";
 import { KnowledgeDocument, BusinessProfile } from "../../types";
 
 interface RagKnowledgeTabProps {
@@ -100,7 +100,7 @@ export function RagKnowledgeTab({
             variant="primary"
             size="sm"
             isLoading={isRagIngesting}
-            leftIcon={<Sparkle className="w-3.5 h-3.5" />}
+            leftIcon={<GlobeAltIcon className="w-3.5 h-3.5" />}
           >
             Scrape & Ingest to RAG
           </Button>

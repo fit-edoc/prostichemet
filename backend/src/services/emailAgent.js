@@ -58,8 +58,8 @@ Rules:
 
       [Prospect Information]
       Company: ${prospect.companyName}
-      Contact Name: ${prospect.contactName}
-      Contact Title: ${prospect.contactTitle || 'Leader'}
+      Contact Name: ${prospect.contactName || 'Sales team'}
+      Contact Title: ${prospect.contactTitle || 'Team'}
       Industry: ${prospect.industry || 'B2B'}
       Detected Signals: ${JSON.stringify(prospect.signals || [])}
       Evidence & Reason: ${JSON.stringify(prospect.evidence || {})}

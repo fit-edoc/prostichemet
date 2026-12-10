@@ -33,7 +33,7 @@ export function HeroSection() {
         className="relative w-full max-w-6xl mx-auto max-h-[500px] md:max-h-[580px] overflow-hidden rounded-t-[24px] bg-[#FFFFFF] text-[#0A0B0D] select-none"
       >
         {/* Bottom gradient fade to near-black #0A0B0D */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#0A0B0D] via-[#0A0B0D]/80 to-transparent z-20" />
+      
 
         {/* Dashboard Top App Bar */}
         <div className="flex items-center justify-between bg-[#F4F6F7] px-6 py-3.5 text-xs">

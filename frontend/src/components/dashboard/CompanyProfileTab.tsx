@@ -5,11 +5,11 @@ import { Button } from "../ui/Button";
 import {
   Database,
   Globe,
-  Sparkle,
   Check,
   MapPin,
   User,
 } from "@phosphor-icons/react";
+import { ArrowRightIcon, GlobeAltIcon } from "@heroicons/react/24/outline";
 import { SMB_INDUSTRY_CATEGORIES, SMB_COMPANY_SCALE_OPTIONS } from "./dashboardUtils";
 
 interface CompanyProfileTabProps {
@@ -111,7 +111,7 @@ export function CompanyProfileTab({
             size="sm"
             onClick={onScrapeAndUpdateProfile}
             isLoading={isScrapingProfile || isRagIngesting}
-            leftIcon={<Sparkle className="w-3.5 h-3.5 text-blue-600" />}
+            leftIcon={<GlobeAltIcon className="w-3.5 h-3.5 text-zinc-700" />}
           >
             Scrape & Sync RAG
           </Button>
@@ -301,7 +301,7 @@ export function CompanyProfileTab({
                 size="sm"
                 onClick={onSaveAndDiscoverLeads}
                 isLoading={isProfileLoading || isIcpGenerating}
-                rightIcon={<Sparkle className="w-3.5 h-3.5" />}
+                rightIcon={<ArrowRightIcon className="w-3.5 h-3.5" />}
               >
                 Save & Discover Territory Leads
               </Button>

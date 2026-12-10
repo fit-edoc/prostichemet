@@ -4,21 +4,21 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "../ui/Button";
 import {
-  Buildings,
-  CaretRight,
-  Globe,
-  ArrowSquareOut,
-  PaperPlaneTilt,
-} from "@phosphor-icons/react";
+  BuildingOffice2Icon,
+  ChevronRightIcon,
+  EnvelopeIcon,
+  ArrowUpRightIcon,
+  TrashIcon,
+} from "@heroicons/react/24/outline";
 import { ProspectLead, BusinessProfile, IcpProfile } from "../../types";
-import { getLeadAvatar } from "./dashboardUtils";
-import { LinkedInIcon, GmailIcon, GoogleMapsIcon } from "./CrmPipelineTab";
+import { getAvatarColor, getCompanyInitials } from "./dashboardUtils";
 
 interface DashboardOverviewTabProps {
   leads: ProspectLead[];
   profiles: BusinessProfile[];
   icps: IcpProfile[];
   onOpenEmailDrawer: (lead: ProspectLead) => void;
+  onDeleteLead: (leadId: number) => void;
   onNavigateToPipeline: () => void;
 }
 
@@ -27,209 +27,159 @@ export function DashboardOverviewTab({
   profiles,
   icps,
   onOpenEmailDrawer,
+  onDeleteLead,
   onNavigateToPipeline,
 }: DashboardOverviewTabProps) {
   const router = useRouter();
 
+  const highFitCount = leads.filter((l) => (l.score || 0) >= 80).length;
+  const contactableCount = leads.filter((l) => Boolean(l.contactEmail)).length;
+
   return (
     <div className="space-y-6">
-      {/* Quick Metrics Bar with High-Contrast Hero Preview Badges */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 rounded-xl bg-[#F4F6F7] border border-[#E6EAEC] space-y-1">
-          <span className="text-xs text-[#0A0B0D]/60 font-medium tracking-tight block">
-            Discovered Leads
-          </span>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="p-4 rounded-md bg-white shadow-xs space-y-1">
+          <span className="text-xs text-zinc-500 font-medium block">Leads</span>
           <div className="flex items-baseline justify-between pt-1">
-            <span className="text-2xl sm:text-3xl font-medium text-[#0A0B0D] tracking-tight">
+            <span className="text-2xl font-medium text-zinc-950 tracking-tight">
               {leads.length}
             </span>
-            <span className="bg-[#B9E4E8]/40 text-[#0A0B0D] rounded px-2 py-0.5 text-[10px] font-medium tracking-tight">
-              Live Evidence
+          </div>
+        </div>
+
+        <div className="p-4 rounded-md bg-white shadow-xs space-y-1">
+          <span className="text-xs text-zinc-500 font-medium block">High Fit (80%+)</span>
+          <div className="flex items-baseline justify-between pt-1">
+            <span className="text-2xl font-medium text-zinc-950 tracking-tight">
+              {highFitCount}
             </span>
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#F4F6F7] border border-[#E6EAEC] space-y-1">
-          <span className="text-xs text-[#0A0B0D]/60 font-medium tracking-tight block">
-            High Fit ICP Matches
-          </span>
+        <div className="p-4 rounded-md bg-white shadow-xs space-y-1">
+          <span className="text-xs text-zinc-500 font-medium block">Contactable Emails</span>
           <div className="flex items-baseline justify-between pt-1">
-            <span className="text-2xl sm:text-3xl font-medium text-[#0A0B0D] tracking-tight">
-              {leads.filter((l) => (l.score || 0) >= 80).length}
-            </span>
-            <span className="bg-[#E6EAEC] text-[#0A0B0D] rounded px-2 py-0.5 text-[10px] font-medium tracking-tight">
-              Score ≥ 80%
+            <span className="text-2xl font-medium text-zinc-950 tracking-tight">
+              {contactableCount}
             </span>
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#F4F6F7] border border-[#E6EAEC] space-y-1">
-          <span className="text-xs text-[#0A0B0D]/60 font-medium tracking-tight block">
-            Synthesized ICPs
-          </span>
+        <div className="p-4 rounded-md bg-white shadow-xs space-y-1">
+          <span className="text-xs text-zinc-500 font-medium block">ICPs</span>
           <div className="flex items-baseline justify-between pt-1">
-            <span className="text-2xl sm:text-3xl font-medium text-[#0A0B0D] tracking-tight">
+            <span className="text-2xl font-medium text-zinc-950 tracking-tight">
               {icps.length}
-            </span>
-            <span className="bg-[#E6EAEC] text-[#0A0B0D] rounded px-2 py-0.5 text-[10px] font-medium tracking-tight">
-              RAG Grounded
-            </span>
-          </div>
-        </div>
-
-        <div className="p-4 rounded-xl bg-[#F4F6F7] border border-[#E6EAEC] space-y-1">
-          <span className="text-xs text-[#0A0B0D]/60 font-medium tracking-tight block">
-            Avg Response Lift
-          </span>
-          <div className="flex items-baseline justify-between pt-1">
-            <span className="text-2xl sm:text-3xl font-medium text-[#0A0B0D] tracking-tight">
-              +3.2x
-            </span>
-            <span className="bg-[#E6EAEC] text-[#0A0B0D] rounded px-2 py-0.5 text-[10px] font-medium tracking-tight">
-              PAS Framework
             </span>
           </div>
         </div>
       </div>
 
-      {/* Quick Action Prompt if no profiles */}
       {profiles.length === 0 ? (
-        <div className="p-8 rounded-md bg-white border border-zinc-200/80 text-center space-y-4 shadow-xs">
-          <Buildings className="w-8 h-8 text-zinc-700 mx-auto" />
+        <div className="p-8 rounded-md bg-white text-center space-y-4 shadow-xs">
+          <BuildingOffice2Icon className="w-8 h-8 text-zinc-700 mx-auto" />
           <div>
-            <h3 className="text-base text-zinc-950 font-normal tracking-tight">
-              No Company Profile Configured Yet
-            </h3>
-            <p className="text-xs text-zinc-500 max-w-md mx-auto mt-1 leading-relaxed font-normal tracking-tight">
-              Set up your company value proposition and target customer details to activate the autonomous lead discovery engine.
+            <h2 className="text-base text-zinc-950 font-medium">No Company Profile</h2>
+            <p className="text-xs text-zinc-500 mt-1">
+              Set up your company profile and target territory to start.
             </p>
           </div>
           <Button
             variant="primary"
-            size="sm"
+            size="md"
             onClick={() => router.push("/onboarding")}
-            rightIcon={<CaretRight className="w-3.5 h-3.5" />}
+            rightIcon={<ChevronRightIcon className="w-3.5 h-3.5" />}
           >
-            Open Company Intake Form
+            Start Setup
           </Button>
         </div>
       ) : (
-        /* Recent Discovered Leads Preview with Real Avatars */
-        <div className="p-5 rounded-md bg-white border border-zinc-200/80 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-zinc-100">
-            <div>
-              <h3 className="text-sm font-normal tracking-tight text-zinc-950">
-                Latest High-Intent Prospects
-              </h3>
-              <p className="text-xs text-zinc-500 mt-0.5 font-normal tracking-tight">
-                Real-time signals matched against your {profiles[0]?.companyName} ICP
-              </p>
-            </div>
-            <Button
-              variant="secondary"
-              size="sm"
+        <div className="rounded-md bg-white shadow-xs overflow-hidden">
+          <div className="px-4 py-3 border-b border-zinc-100 flex items-center justify-between">
+            <h2 className="text-sm font-medium text-zinc-950">Recent Leads</h2>
+            <button
+              type="button"
               onClick={onNavigateToPipeline}
+              className="text-xs text-zinc-600 hover:text-zinc-950 font-medium transition-colors flex items-center gap-1 cursor-pointer"
             >
-              View All in CRM
-            </Button>
+              <span>View all</span>
+              <ChevronRightIcon className="w-3.5 h-3.5" />
+            </button>
           </div>
 
           <div className="divide-y divide-zinc-100">
-            {leads.slice(0, 4).map((lead, idx) => {
-              const hasDirectProfile =
-                lead.contactLinkedin &&
-                lead.contactLinkedin.includes("linkedin.com/in/") &&
-                !lead.contactLinkedin.includes("first-last") &&
-                !lead.contactLinkedin.includes("contact-profile");
+            {leads.length === 0 ? (
+              <div className="py-10 text-center text-xs text-zinc-500">
+                No leads yet.
+              </div>
+            ) : (
+              leads.slice(0, 6).map((lead) => {
+                const websiteUrl =
+                  lead.websiteLink ||
+                  `https://${lead.companyName.toLowerCase().replace(/[^a-z0-9]/g, "")}.com`;
+                const displayDomain = websiteUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+                const avatarStyle = getAvatarColor(lead.id || lead.companyName);
+                const initials = getCompanyInitials(lead.companyName);
 
-              const contactLinkedinUrl =
-                lead.contactLinkedin && lead.contactLinkedin.startsWith("http")
-                  ? lead.contactLinkedin
-                  : lead.contactLinkedin
-                    ? `https://${lead.contactLinkedin}`
-                    : `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(
-                      (lead.contactName || lead.ownerName || "") + " " + lead.companyName
-                    )}`;
-
-              const websiteDisplay = lead.websiteLink
-                ? lead.websiteLink.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")
-                : "";
-
-              return (
-                <div key={lead.id} className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-start gap-3">
-                    <img
-                      src={getLeadAvatar(lead.id || idx)}
-                      alt={lead.contactName || lead.companyName}
-                      className="w-10 h-10 rounded-full object-cover border border-zinc-200/90 shadow-2xs shrink-0 mt-0.5"
-                    />
-                    <div className="space-y-1.5">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-semibold text-zinc-950 tracking-tight">
-                          {lead.companyName}
-                        </span>
-                        <span className="bg-[#B9E4E8]/35 text-[#0A0B0D] px-2 py-0.5 rounded font-medium text-[10px] flex items-center gap-1 tracking-tight">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#B9E4E8]" />
-                          {lead.score || 85}% Fit
-                        </span>
-                        {lead.websiteLink && (
-                          <a
-                            href={lead.websiteLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[11px] text-blue-600 hover:text-blue-800 transition-colors"
-                          >
-                            <Globe className="w-3 h-3 text-emerald-600" />
-                            <span>{websiteDisplay}</span>
-                            <ArrowSquareOut className="w-2.5 h-2.5 opacity-70" />
-                          </a>
-                        )}
-                        <a
-                          href={contactLinkedinUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[3px] bg-[#0A66C2] hover:bg-[#004182] text-white text-[10px] font-medium shadow-2xs transition-colors"
-                          title={hasDirectProfile ? "Open verified LinkedIn profile" : "Search LinkedIn for this contact"}
-                        >
-                          <LinkedInIcon className="w-3 h-3 fill-white" />
-                          <span>{hasDirectProfile ? "LinkedIn" : "Find on LinkedIn"}</span>
-                          <ArrowSquareOut className="w-2 h-2 opacity-80" />
-                        </a>
+                return (
+                  <div
+                    key={lead.id}
+                    className="px-4 py-3 flex items-center justify-between gap-4 hover:bg-[#FAFAFA] transition-colors"
+                  >
+                    <div className="flex items-center gap-3 min-w-0 flex-1">
+                      <div
+                        className={`w-8 h-8 rounded-md flex items-center justify-center text-xs font-medium shrink-0 ${avatarStyle}`}
+                      >
+                        {initials}
                       </div>
-                      <div className="flex items-center gap-3 text-xs text-zinc-500 flex-wrap font-normal tracking-tight">
-                        <span className="text-zinc-800 font-medium">
-                          {lead.contactName ? `${lead.contactName} (${lead.contactTitle || "Decision-Maker"})` : lead.industry || "Target Company"}
-                        </span>
-                        {lead.contactEmail && (
-                          <span className="inline-flex items-center gap-1 text-zinc-600">
-                            <GmailIcon className="w-3.5 h-3.5 shrink-0" />
-                            <a href={`mailto:${lead.contactEmail}`} className="hover:underline hover:text-zinc-950">
-                              {lead.contactEmail}
-                            </a>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="text-xs font-medium text-zinc-950 truncate">
+                            {lead.companyName}
                           </span>
-                        )}
-                        {lead.location && (
-                          <span className="inline-flex items-center gap-1 text-zinc-500">
-                            <GoogleMapsIcon className="w-3 h-3 shrink-0" />
-                            <span>{lead.location}</span>
-                          </span>
-                        )}
+                          <a
+                            href={websiteUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[11px] text-zinc-400 hover:text-zinc-800 truncate inline-flex items-center gap-0.5"
+                          >
+                            <span>{displayDomain}</span>
+                            <ArrowUpRightIcon className="w-3 h-3 shrink-0" />
+                          </a>
+                        </div>
+                        <div className="text-[11px] text-zinc-500 truncate">
+                          {lead.location || "Location unlisted"}
+                          {lead.contactEmail ? ` · ${lead.contactEmail}` : ""}
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => onOpenEmailDrawer(lead)}
-                    leftIcon={<PaperPlaneTilt className="w-3.5 h-3.5 text-blue-600" />}
-                    className="shrink-0"
-                  >
-                    Draft PAS Email
-                  </Button>
-                </div>
-              );
-            })}
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-800 text-[11px] font-medium">
+                        {lead.score || 85}%
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onOpenEmailDrawer(lead)}
+                        title="Draft email"
+                        className="p-1.5 rounded-md text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 transition-colors cursor-pointer"
+                      >
+                        <EnvelopeIcon className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onDeleteLead(lead.id)}
+                        title="Delete lead"
+                        className="p-1.5 rounded-md text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 transition-colors cursor-pointer"
+                      >
+                        <TrashIcon className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })
+            )}
           </div>
         </div>
       )}

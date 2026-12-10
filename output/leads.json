@@ -1,0 +1,349 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1001,
+      "workspaceId": 1,
+      "icpProfileId": 5,
+      "companyName": "Axiom",
+      "ownerName": null,
+      "companySize": null,
+      "websiteLink": "https://axiom.co/",
+      "industry": null,
+      "location": "Global",
+      "contactName": null,
+      "contactTitle": null,
+      "contactEmail": "sales@axiom.co",
+      "contactLinkedin": "https://www.linkedin.com/company/axiomhq",
+      "evidence": {
+        "trigger": "The modern machine data platform. Petabyte-scale, schema-less ingest on a fully managed event store",
+        "matched_criteria": [
+          "target_industries",
+          "geography"
+        ],
+        "reason": "Axiom operates in B2B software and high-growth tech as a machine data and observability platform, matching the target industries. They employ a globally remote team matching the global geography. However, specific target roles like CRO or VP of Sales and exact SDR pain points are not mentioned in the text.",
+        "companyLinkedin": "https://www.linkedin.com/company/axiomhq",
+        "quotes": [
+          {
+            "criterion": "target_industries",
+            "quote": "The modern machine data platform. Petabyte-scale, schema-less ingest on a fully managed event store",
+            "source_url": "https://axiom.co/"
+          },
+          {
+            "criterion": "geography",
+            "quote": "Globally remote team We believe in providing flexibility in the workplace by hiring our team from across the globe.",
+            "source_url": "https://axiom.co/"
+          }
+        ]
+      },
+      "signals": [],
+      "status": "New",
+      "score": 85,
+      "source": "scraper",
+      "domain": "axiom.co",
+      "emailVerified": true,
+      "noEmail": false,
+      "icpScore": 0.85,
+      "crawledAt": "2026-12-04T09:00:07.626Z",
+      "lastVerifiedAt": "2026-12-04T09:00:07.626Z",
+      "freshnessStatus": "fresh",
+      "contentHash": "b8c75f47f7b0f217fef6cf4324a37d6871a5054661a9836c2a925b00be83ccd6",
+      "signalDetails": [],
+      "createdAt": "2026-12-04T13:31:11.573Z",
+      "updatedAt": "2026-12-04T13:31:11.573Z"
+    },
+    {
+      "id": 1002,
+      "workspaceId": 1,
+      "icpProfileId": 5,
+      "companyName": "Clerk",
+      "ownerName": null,
+      "companySize": null,
+      "websiteLink": "https://clerk.com/",
+      "industry": null,
+      "location": null,
+      "contactName": null,
+      "contactTitle": null,
+      "contactEmail": "support@clerk.com",
+      "contactLinkedin": "https://www.linkedin.com/company/clerkinc",
+      "evidence": {
+        "trigger": "ers and organizations of your multi-tenant SaaS application.",
+        "matched_criteria": [
+          "target_industries",
+          "target_roles"
+        ],
+        "reason": "Clerk operates in the B2B SaaS industry providing authentication and user management tools for software applications, matching the target industries. Additionally, leadership roles such as Founders are explicitly referenced in association with clients of the company.",
+        "companyLinkedin": "https://www.linkedin.com/company/clerkinc",
+        "quotes": [
+          {
+            "criterion": "target_industries",
+            "quote": "ers and organizations of your multi-tenant SaaS application.",
+            "source_url": "https://clerk.com/"
+          },
+          {
+            "criterion": "target_roles",
+            "quote": "Name Guillermo Rauch Role Founder Company Vercel",
+            "source_url": "https://clerk.com/"
+          }
+        ]
+      },
+      "signals": [],
+      "status": "New",
+      "score": 85,
+      "source": "scraper",
+      "domain": "clerk.com",
+      "emailVerified": true,
+      "noEmail": false,
+      "icpScore": 0.85,
+      "crawledAt": "2026-12-04T09:00:06.665Z",
+      "lastVerifiedAt": "2026-12-04T09:00:06.665Z",
+      "freshnessStatus": "fresh",
+      "contentHash": "d8e2810e8868e992d6f61a43197353e7c52f05c4750aedaf1380f5fd9b27ba14",
+      "signalDetails": [],
+      "createdAt": "2026-12-04T13:31:12.057Z",
+      "updatedAt": "2026-12-04T13:31:12.057Z"
+    },
+    {
+      "id": 1003,
+      "workspaceId": 1,
+      "icpProfileId": 5,
+      "companyName": "Figma",
+      "ownerName": null,
+      "companySize": null,
+      "websiteLink": "https://www.figma.com/",
+      "industry": null,
+      "location": "Global",
+      "contactName": null,
+      "contactTitle": null,
+      "contactEmail": null,
+      "contactLinkedin": "https://www.linkedin.com/company/figma",
+      "evidence": {
+        "trigger": "Actively hiring 6 roles including AI Engineer, Product Designer, Data Engineer",
+        "matched_criteria": [
+          "target_industries",
+          "geography"
+        ],
+        "reason": "Figma operates in the B2B SaaS / Software technology space (evidenced by customer experience platform references) and operates globally across multiple markets. While exact headcount and specific decision-maker roles are not explicitly stated in the text, its product category and tech orientation make it a strong strategic fit for ScaleAgent AI's B2B outbound solutions.",
+        "companyLinkedin": "https://www.linkedin.com/company/figma",
+        "quotes": [
+          {
+            "criterion": "target_industries",
+            "quote": "The fast-growing customer experience platform explains how Figma MCP and Figma Make helped them scale a new design system and keep pace with customer requests.",
+            "source_url": "https://www.figma.com/"
+          },
+          {
+            "criterion": "geography",
+            "quote": "Find out how Figma helps Revolut keep things consistent as it aims to reach 100-plus markets worldwide.",
+            "source_url": "https://www.figma.com/"
+          }
+        ]
+      },
+      "signals": [
+        "Actively hiring 6 roles including AI Engineer, Product Designer, Data Engineer"
+      ],
+      "status": "New",
+      "score": 85,
+      "source": "scraper",
+      "domain": "figma.com",
+      "emailVerified": true,
+      "noEmail": true,
+      "icpScore": 0.85,
+      "crawledAt": "2026-12-04T09:00:06.330Z",
+      "lastVerifiedAt": "2026-12-04T09:00:06.330Z",
+      "freshnessStatus": "fresh",
+      "contentHash": "4c38388203d11330ebe41a3683e9b1704c361acb5033f617b67cdc172c553ba7",
+      "signalDetails": [
+        {
+          "text": "Actively hiring 6 roles including AI Engineer, Product Designer, Data Engineer",
+          "type": "hiring",
+          "event_date": null,
+          "expires_at": "2027-01-18T08:59:56.234Z",
+          "source_url": "https://www.figma.com/careers/",
+          "detected_at": "2026-12-04T08:59:56.234Z"
+        }
+      ],
+      "createdAt": "2026-12-04T13:31:13.669Z",
+      "updatedAt": "2026-12-04T13:31:13.669Z"
+    },
+    {
+      "id": 1004,
+      "workspaceId": 1,
+      "icpProfileId": 5,
+      "companyName": "PostHog",
+      "ownerName": null,
+      "companySize": null,
+      "websiteLink": "https://posthog.com/",
+      "industry": null,
+      "location": null,
+      "contactName": null,
+      "contactTitle": null,
+      "contactEmail": "sales@posthog.com",
+      "contactLinkedin": "https://www.linkedin.com/company/posthog",
+      "evidence": {
+        "trigger": "Actively hiring 3 roles including Product Manager, product engineer, Customer Success Manager",
+        "matched_criteria": [
+          "target_industries",
+          "target_roles"
+        ],
+        "reason": "PostHog is a B2B SaaS product tool company operating in the tech sector, fitting the target industries of B2B SaaS and AI & Software. The text explicitly mentions co-founders/co-CEOs (James Hawkins and Tim Glaser), satisfying target roles. While company size is not directly mentioned in numbers within the text, the industry and leadership profile make them a strong buyer fit.",
+        "companyLinkedin": "https://www.linkedin.com/company/posthog",
+        "quotes": [
+          {
+            "criterion": "target_industries",
+            "quote": "PostHog was hatched in Y Combinator's W20 batch.",
+            "source_url": "https://posthog.com/"
+          },
+          {
+            "criterion": "target_roles",
+            "quote": "James Hawkins Co-CEO Tim Glaser Co-CEO",
+            "source_url": "https://posthog.com/"
+          }
+        ]
+      },
+      "signals": [
+        "Actively hiring 3 roles including Product Manager, product engineer, Customer Success Manager"
+      ],
+      "status": "New",
+      "score": 85,
+      "source": "scraper",
+      "domain": "posthog.com",
+      "emailVerified": true,
+      "noEmail": false,
+      "icpScore": 0.85,
+      "crawledAt": "2026-12-04T13:00:40.194Z",
+      "lastVerifiedAt": "2026-12-04T13:00:40.194Z",
+      "freshnessStatus": "fresh",
+      "contentHash": "448434180d58d7517d38dd568ee32dd7dfef025fc970da5701167a021636c356",
+      "signalDetails": [
+        {
+          "text": "Actively hiring 3 roles including Product Manager, product engineer, Customer Success Manager",
+          "type": "hiring",
+          "event_date": null,
+          "expires_at": "2027-01-18T13:00:36.966Z",
+          "source_url": "https://posthog.com/careers",
+          "detected_at": "2026-12-04T13:00:36.966Z"
+        }
+      ],
+      "createdAt": "2026-12-04T13:31:14.304Z",
+      "updatedAt": "2026-12-04T13:31:14.304Z"
+    },
+    {
+      "id": 1005,
+      "workspaceId": 1,
+      "icpProfileId": 5,
+      "companyName": "Dub",
+      "ownerName": null,
+      "companySize": null,
+      "websiteLink": "https://dub.co/",
+      "industry": null,
+      "location": null,
+      "contactName": null,
+      "contactTitle": null,
+      "contactEmail": null,
+      "contactLinkedin": "https://www.linkedin.com/company/dubinc",
+      "evidence": {
+        "trigger": "Actively hiring 2 roles including Growth Lead, Staff Software Engineer",
+        "matched_criteria": [
+          "target_industries"
+        ],
+        "reason": "Dub operates in the B2B SaaS and software industry as a modern link attribution platform, matching the target industries ICP. The company text features quotes from C-level roles such as co-founder and CEO, aligning with the target roles criteria.",
+        "companyLinkedin": "https://www.linkedin.com/company/dubinc",
+        "quotes": [
+          {
+            "criterion": "target_industries",
+            "quote": "Dub is the modern link attribution platform for short links, conversion tracking, and affiliate programs.",
+            "source_url": "https://dub.co/"
+          }
+        ]
+      },
+      "signals": [
+        "Actively hiring 2 roles including Growth Lead, Staff Software Engineer"
+      ],
+      "status": "New",
+      "score": 85,
+      "source": "scraper",
+      "domain": "dub.co",
+      "emailVerified": true,
+      "noEmail": true,
+      "icpScore": 0.85,
+      "crawledAt": "2026-12-04T09:00:16.954Z",
+      "lastVerifiedAt": "2026-12-04T09:00:16.954Z",
+      "freshnessStatus": "fresh",
+      "contentHash": "42d81ec77f2c6cb8b62e7f8a1de4fb07d4fb53d9fb92260ad0ae3b4236a6faf5",
+      "signalDetails": [
+        {
+          "text": "Actively hiring 2 roles including Growth Lead, Staff Software Engineer",
+          "type": "hiring",
+          "event_date": null,
+          "expires_at": "2027-01-18T09:00:13.920Z",
+          "source_url": "https://dub.co/careers",
+          "detected_at": "2026-12-04T09:00:13.920Z"
+        }
+      ],
+      "createdAt": "2026-12-04T13:31:14.799Z",
+      "updatedAt": "2026-12-04T13:31:14.799Z"
+    },
+    {
+      "id": 1006,
+      "workspaceId": 1,
+      "icpProfileId": 5,
+      "companyName": "Resend · Email for developers",
+      "ownerName": null,
+      "companySize": null,
+      "websiteLink": "https://resend.com/",
+      "industry": null,
+      "location": "Global",
+      "contactName": null,
+      "contactTitle": null,
+      "contactEmail": null,
+      "contactLinkedin": "https://www.linkedin.com/company/resend",
+      "evidence": {
+        "trigger": "Actively hiring 2 roles including Security Engineer, Software Engineer",
+        "matched_criteria": [
+          "target_industries",
+          "target_roles"
+        ],
+        "reason": "Resend operates in the B2B SaaS and software space as a developer tool company, and the text explicitly lists executive roles such as CEO, matching target industries and roles.",
+        "companyLinkedin": "https://www.linkedin.com/company/resend",
+        "quotes": [
+          {
+            "criterion": "target_industries",
+            "quote": "Resend is transforming email for developers.",
+            "source_url": "https://resend.com/"
+          },
+          {
+            "criterion": "target_roles",
+            "quote": "G Guillermo Rauch CEO at Vercel",
+            "source_url": "https://resend.com/"
+          }
+        ]
+      },
+      "signals": [
+        "Actively hiring 2 roles including Security Engineer, Software Engineer"
+      ],
+      "status": "New",
+      "score": 85,
+      "source": "scraper",
+      "domain": "resend.com",
+      "emailVerified": true,
+      "noEmail": true,
+      "icpScore": 0.85,
+      "crawledAt": "2026-12-04T08:59:26.365Z",
+      "lastVerifiedAt": "2026-12-04T08:59:26.365Z",
+      "freshnessStatus": "fresh",
+      "contentHash": "ad1f669fa533ca92cc29522138f3a16e210a123a971bf14ade57a51222b6d322",
+      "signalDetails": [
+        {
+          "text": "Actively hiring 2 roles including Security Engineer, Software Engineer",
+          "type": "hiring",
+          "event_date": null,
+          "expires_at": "2027-01-18T08:59:20.754Z",
+          "source_url": "https://resend.com/careers",
+          "detected_at": "2026-12-04T08:59:20.754Z"
+        }
+      ],
+      "createdAt": "2026-12-04T13:31:15.302Z",
+      "updatedAt": "2026-12-04T13:31:15.302Z"
+    }
+  ]
+}

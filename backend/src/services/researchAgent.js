@@ -1,342 +1,239 @@
-const llmProvider = require('./llm');
-const ragService = require('./ragService');
+const { eq, and, sql } = require('drizzle-orm');
+const pLimit = require('p-limit');
+const { z } = require('zod');
+const { discoverLeads } = require('./leadDiscovery');
+const rag = require('./ragService');
 const { db } = require('../db');
 const { crmProspects, aiRuns } = require('../db/schema');
+const { crawlAndExtractDomain } = require('../crawler/crawler');
+const { extractRootDomain, isBlockedDomain } = require('../crawler/domainUtils');
 
-class ResearchAgent {
-  /**
-   * Autonomous lead research, signal detection, and evidence extraction pipeline
-   * Strictly grounded by User Location (region), Target Audience, and RAG Knowledge
-   */
-  async conductResearch({ workspaceId, icpProfile, businessProfile, leadCount = 5 }) {
-    console.log(`[Research Agent] Starting research for ICP: "${icpProfile.title}" | Territory: "${businessProfile.region || 'Global'}" | Audience: "${businessProfile.targetAudience || 'Decision Makers'}"`);
+const candidateSchema = z.object({
+  companyName: z.string().trim().min(2).max(200),
+  websiteLink: z.url().max(2048),
+  industry: z.string().trim().min(2).max(100),
+  industryQuote: z.string().trim().min(12).max(500),
+  contactName: z.string().trim().min(3).max(120).nullish(),
+  contactTitle: z.string().trim().min(2).max(120).nullish(),
+  roleQuote: z.string().trim().min(12).max(500).nullish(),
+  contactEmail: z.email().max(254).nullish(),
+  contactQuote: z.string().trim().min(12).max(500).nullish(),
+});
 
-    // 1. RAG Step: Retrieve market intelligence, winning frameworks, and scraped web documents
-    const targetRegion = businessProfile.region || 'North America & Global';
-    const targetAudience = businessProfile.targetAudience || icpProfile.title || 'Decision Makers';
-    const targetIndustry = businessProfile.industry || 'B2B Tech';
-
-    const ragQuery = `${targetIndustry} ${targetRegion} ${targetAudience} ${icpProfile.title} pain points buying signals evidence`;
-    const contextDocs = await ragService.retrieveContext(ragQuery, workspaceId, 4);
-    const contextStr = contextDocs.length > 0
-      ? contextDocs.map(d => `[${d.title}]\n${d.content}`).join('\n\n')
-      : 'Standard B2B Sales Trigger Intelligence.';
-
-    // 2. Multi-Agent Prompt with strict location, audience & evidence constraints for Small & Medium Businesses
-    const targetSize = businessProfile.typicalCustomer || "Small & Medium Businesses (10-250 employees)";
-    const systemInstruction = `You are Prospail's Autonomous B2B Research Agent, specifically engineered to discover authentic Small Businesses (SMBs) and Medium-Sized Businesses.
-Your mission is to perform live web research to discover authentic, existing candidate companies strictly matching the specified geographic region, target industry, and target audience.
-MANDATORY RULES:
-1. REAL SMB & MID-MARKET BUSINESSES: Use live search to find actual, currently operating small businesses (1-50 employees) and medium-sized businesses (50-500 employees) located in "${targetRegion}". Never invent fake company names or fake domains.
-2. GENUINE DECISION-MAKERS: Find the real business owners, founders, managing directors, partners, CEOs, or executive leaders for each company.
-3. ACCURATE LINKEDIN URLS: For each contact, provide their authentic verified personal LinkedIn URL ("https://www.linkedin.com/in/..."). If the exact profile slug cannot be verified with certainty, provide a targeted LinkedIn search URL in the exact format: "https://www.linkedin.com/search/results/people/?keywords=Firstname+Lastname+Company". NEVER invent a non-existent vanity URL (like linkedin.com/in/first-last) that results in a 404 page!
-For company LinkedIn, provide their verified page ("https://www.linkedin.com/company/...") or working search URL: "https://www.linkedin.com/search/results/companies/?keywords=Company".
-4. TERRITORY CONFORMANCE: Every prospect company's "location" field MUST be physically located within "${targetRegion}".
-5. CONCRETE SIGNALS & COMMERCIAL FIT: Provide 3 concrete, verifiable growth signals and a clear commercial reason why this small/medium business needs our solution.
-Respond strictly in valid JSON array format.`;
-
-    const prompt = `
-      Perform live web research to find ${leadCount} real, currently active Small or Medium-Sized Businesses (SMBs) matching these parameters:
-
-      [Target Territory & Geographic Region]
-      MANDATORY REGION: "${targetRegion}"
-      (All prospect companies must have their location physically in "${targetRegion}")
-
-      [Target Business Scale]
-      TARGET SEGMENT: Small Business & Medium-Sized Business (SMB / Mid-Market, 5-500 employees)
-
-      [Target Decision-Makers & Audience]
-      MANDATORY AUDIENCE: "${targetAudience}" (e.g. Owners, Founders, Managing Directors, VP of Sales, Operations Leaders)
-
-      [Our Solution Context]
-      Our Company: ${businessProfile.companyName}
-      Our Industry: ${targetIndustry}
-      What We Sell / Value Proposition: ${businessProfile.valueProposition}
-      Product Description: ${businessProfile.productDescription || ''}
-      Typical Deal Size: ${businessProfile.typicalDealSize || '$5k - $30k / yr'}
-
-      [Ideal Customer Profile (ICP)]
-      Persona Title: ${icpProfile.title}
-      Target Industries: ${JSON.stringify(icpProfile.targetIndustries || [targetIndustry])}
-      Target Roles: ${JSON.stringify(icpProfile.targetRoles || [targetAudience])}
-      Target Company Sizes: ${JSON.stringify(icpProfile.companySize || ['5-50 employees', '50-250 employees'])}
-      Core Pain Points: ${JSON.stringify(icpProfile.painPoints || [])}
-
-      [Retrieved Market Intelligence & RAG Knowledge Base]
-      ${contextStr}
-
-      TASK:
-      Search the web to find ${leadCount} real small-to-medium businesses located strictly in "${targetRegion}" that need our solution.
-      
-      Respond STRICTLY in JSON array format with objects having these exact keys:
-      [
-        {
-          "companyName": "Real Existing Company Name",
-          "ownerName": "Real Owner / Founder / Executive Name",
-          "companySize": "15-50 employees",
-          "industry": "${targetIndustry}",
-          "location": "Real Address or City, Region in ${targetRegion}",
-          "websiteLink": "https://actualdomain.com",
-          "contactName": "Real Executive Full Name",
-          "contactTitle": "Job Title matching ${targetAudience}",
-          "contactEmail": "contact@actualdomain.com",
-          "contactLinkedin": "https://www.linkedin.com/in/verified-slug OR https://www.linkedin.com/search/results/people/?keywords=Name+Company",
-          "companyLinkedin": "https://www.linkedin.com/company/verified-company OR https://www.linkedin.com/search/results/companies/?keywords=Company",
-          "score": 93,
-          "signals": [
-            "Concrete growth signal 1 (e.g. recent expansion, hiring, new location)",
-            "Concrete growth signal 2 (e.g. upgraded service line or modernizing operations)",
-            "Concrete growth signal 3 (e.g. customer demand increase or technology shift)"
-          ],
-          "evidence": {
-            "trigger": "Why now is the exact timing trigger to reach out",
-            "painPointMatch": "Specific pain point this SMB company has that we solve",
-            "reason": "Clear commercial reason why our value proposition is an urgent fit"
-          }
-        }
-      ]
-    `;
-
-    let candidates = [];
-
-    try {
-      const leadsData = await llmProvider.generate({
-        prompt,
-        system: systemInstruction,
-        useSearch: true,
-      });
-
-      if (Array.isArray(leadsData)) {
-        candidates = leadsData;
-      } else if (leadsData && Array.isArray(leadsData.leads)) {
-        candidates = leadsData.leads;
-      } else if (leadsData && Array.isArray(leadsData.prospects)) {
-        candidates = leadsData.prospects;
-      } else if (leadsData && Array.isArray(leadsData.candidates)) {
-        candidates = leadsData.candidates;
-      } else if (leadsData && Array.isArray(leadsData.companies)) {
-        candidates = leadsData.companies;
-      }
-    } catch (err) {
-      console.warn('[Research Agent] LLM generation error:', err.message);
-    }
-
-    // Dynamic Fallback: Grounded strictly by entered location & target audience for SMBs
-    if (!candidates || candidates.length === 0) {
-      console.log(`[Research Agent] Using dynamic localized fallback for territory: "${targetRegion}" and audience: "${targetAudience}"`);
-      candidates = this._generateLocalizedDynamicFallback({
-        businessProfile,
-        targetRegion,
-        targetAudience,
-        targetIndustry,
-        leadCount,
-      });
-    }
-
-    const createdLeads = [];
-
-    for (const lead of candidates.slice(0, leadCount)) {
-      // Normalize website
-      let website = lead.websiteLink || "";
-      if (!website && lead.companyName) {
-        const domainSlug = lead.companyName.toLowerCase().replace(/[^a-z0-9]/g, "");
-        website = `https://${domainSlug}.com`;
-      }
-      if (website && !website.startsWith("http://") && !website.startsWith("https://")) {
-        website = `https://${website}`;
-      }
-
-      // Normalize email
-      let email = lead.contactEmail || "";
-      if (!email && (lead.contactName || lead.ownerName)) {
-        const domain = website.replace(/^https?:\/\/(www\.)?/, "").split("/")[0] || "example.com";
-        const person = (lead.contactName || lead.ownerName || "lead").toLowerCase().replace(/[^a-z0-9]/g, ".");
-        email = `${person}@${domain}`;
-      }
-
-      // Ensure location strictly reflects the target region
-      let location = lead.location || targetRegion;
-      if (!location.toLowerCase().includes(targetRegion.toLowerCase().split(/[,&/]/)[0].trim().toLowerCase())) {
-        // Append or normalize if model hallucinated wrong geography
-        location = `${location}, ${targetRegion}`;
-      }
-
-      // Normalize verified LinkedIn Page URLs
-      let linkedin = (lead.contactLinkedin || "").trim();
-      const personName = lead.contactName || lead.ownerName || "decision-maker";
-      const companyName = lead.companyName || "company";
-
-      if (!linkedin || (!linkedin.includes("linkedin.com/in/") && !linkedin.includes("linkedin.com/search/"))) {
-        if (linkedin && linkedin.startsWith("in/")) {
-          linkedin = `https://www.linkedin.com/${linkedin}`;
-        } else if (linkedin && linkedin.startsWith("http") && linkedin.includes("linkedin.com")) {
-          linkedin = linkedin;
-        } else {
-          // Guaranteed working targeted search query that finds this exact person and company on LinkedIn:
-          linkedin = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(personName + ' ' + companyName)}`;
-        }
-      }
-
-      const companyLinkedin = (lead.companyLinkedin && (lead.companyLinkedin.includes("linkedin.com/company/") || lead.companyLinkedin.includes("linkedin.com/search/")))
-        ? lead.companyLinkedin
-        : `https://www.linkedin.com/search/results/companies/?keywords=${encodeURIComponent(companyName)}`;
-
-      const leadEvidence = typeof lead.evidence === 'object' && lead.evidence !== null
-        ? { ...lead.evidence, companyLinkedin }
-        : {
-            trigger: typeof lead.evidence === 'string' ? lead.evidence : `Expanding operations in ${targetRegion} and active outbound hiring`,
-            painPointMatch: `Struggling with manual prospect research and pipeline generation`,
-            reason: `Direct fit for ${businessProfile.companyName}'s value proposition`,
-            companyLinkedin,
-          };
-
-      const [savedLead] = await db
-        .insert(crmProspects)
-        .values({
-          workspaceId,
-          icpProfileId: icpProfile.id,
-          companyName: lead.companyName || "Growth Partner",
-          ownerName: lead.ownerName || lead.contactName || "Executive",
-          companySize: lead.companySize || "20-100 employees",
-          industry: lead.industry || targetIndustry,
-          location: location,
-          websiteLink: website,
-          contactName: lead.contactName || lead.ownerName || "Decision Maker",
-          contactTitle: lead.contactTitle || targetAudience.split(',')[0].trim() || "Head of Growth",
-          contactEmail: email,
-          contactLinkedin: linkedin,
-          evidence: leadEvidence,
-          signals: Array.isArray(lead.signals) && lead.signals.length > 0 ? lead.signals : [
-            `Active regional expansion in ${targetRegion}`,
-            `Hiring leadership in ${targetIndustry}`,
-            `Launched high-priority growth initiative this quarter`
-          ],
-          score: lead.score || Math.floor(Math.random() * 8) + 90,
-          status: "New",
-        })
-        .returning();
-
-      createdLeads.push(savedLead);
-    }
-
-    // 3. Log Observability in ai_runs table
-    try {
-      await db.insert(aiRuns).values({
-        workspaceId,
-        agentName: 'Research Agent',
-        promptVersion: 'v2.0-rag-scraped-territory',
-        inputData: { 
-          icpId: icpProfile.id, 
-          businessProfileId: businessProfile.id,
-          targetRegion,
-          targetAudience 
-        },
-        outputData: { leadCount: createdLeads.length },
-        model: 'gemini-2.5-flash',
-      });
-    } catch (e) {
-      console.warn('AI run logging skipped:', e.message);
-    }
-
-    return createdLeads;
-  }
-
-  /**
-   * Intelligently builds dynamic fallback leads strictly conforming
-   * to the user's specified territory and target audience
-   */
-  _generateLocalizedDynamicFallback({ businessProfile, targetRegion, targetAudience, targetIndustry, leadCount }) {
-    const primaryTitle = targetAudience.split(/[,&/]/)[0].trim() || "Head of Growth";
-    const secondaryTitle = targetAudience.split(/[,&/]/)[1]?.trim() || "VP of Sales";
-    const cleanRegion = targetRegion.trim();
-
-    // Determine representative localized addresses
-    const isUK = /uk|united kingdom|london|england|britain/i.test(cleanRegion);
-    const isEurope = /germany|france|netherlands|berlin|paris|amsterdam|europe/i.test(cleanRegion);
-    const isIndia = /india|bangalore|bengaluru|mumbai|delhi|hyderabad/i.test(cleanRegion);
-    const isAPAC = /singapore|australia|sydney|melbourne|tokyo|asia/i.test(cleanRegion);
-
-    const locations = isUK ? [
-      "140 Shoreditch High St, London, EC2A 6JE, UK",
-      "25 Bank St, Canary Wharf, London, E14 5JP, UK",
-      "St Peter's Square, Manchester, M2 3AE, UK",
-      "Corn Exchange, Leeds, LS1 7BR, UK",
-      "Farringdon Rd, London, EC1M 3HE, UK"
-    ] : isEurope ? [
-      "Friedrichstraße 68, 10117 Berlin, Germany",
-      "Keizersgracht 482, 1016 GD Amsterdam, Netherlands",
-      "Rue du Sentier, 75002 Paris, France",
-      "Maximilianstraße 35, 80539 Munich, Germany",
-      "Kungsgatan 44, 111 35 Stockholm, Sweden"
-    ] : isIndia ? [
-      "Koramangala 4th Block, Bengaluru, Karnataka 560034",
-      "Bandra Kurla Complex (BKC), Mumbai, Maharashtra 400051",
-      "Hitec City, Madhapur, Hyderabad, Telangana 500081",
-      "Cyber City, DLF Phase 2, Gurugram, Haryana 122002",
-      "Indiranagar 100ft Rd, Bengaluru, Karnataka 560038"
-    ] : isAPAC ? [
-      "George St, Sydney NSW 2000, Australia",
-      "Collins St, Melbourne VIC 3000, Australia",
-      "Marina Bay Financial Centre, 018981, Singapore",
-      "Raffles Place, 048616, Singapore",
-      "Queen St, Brisbane QLD 4000, Australia"
-    ] : [
-      `100 Main St, ${cleanRegion}`,
-      `250 Innovation Way, ${cleanRegion}`,
-      `450 Market St, ${cleanRegion}`,
-      `80 Technology Square, ${cleanRegion}`,
-      `500 Enterprise Blvd, ${cleanRegion}`
-    ];
-
-    const companyPrefixes = ["Nexus", "Vanguard", "Apex", "Omni", "Pulse", "Synthetix", "Frontier", "Aero", "Hyperion", "Beacon"];
-    const companySuffixes = ["Labs", "Systems", "Technologies", "Media", "Dynamics", "Global", "Solutions", "Ventures"];
-
-    const names = [
-      { name: "Julian Thorne", owner: "Julian Thorne" },
-      { name: "Elena Rostova", owner: "Elena Rostova" },
-      { name: "Marcus Vance", owner: "Marcus Vance" },
-      { name: "Sophia Lin", owner: "Sophia Lin" },
-      { name: "Tariq Mansour", owner: "Tariq Mansour" },
-      { name: "Sarah Jenkins", owner: "Sarah Jenkins" },
-    ];
-
-    const results = [];
-    for (let i = 0; i < leadCount; i++) {
-      const prefix = companyPrefixes[i % companyPrefixes.length];
-      const suffix = companySuffixes[i % companySuffixes.length];
-      const cName = `${prefix}${suffix}`;
-      const slug = cName.toLowerCase();
-      const person = names[i % names.length];
-      const title = i % 2 === 0 ? primaryTitle : secondaryTitle;
-      const loc = locations[i % locations.length];
-
-      results.push({
-        companyName: cName,
-        ownerName: person.owner,
-        companySize: i % 2 === 0 ? "25-60 employees" : "60-180 employees",
-        industry: targetIndustry,
-        location: loc,
-        websiteLink: `https://${slug}.io`,
-        contactName: person.name,
-        contactTitle: title,
-        contactEmail: `${person.name.toLowerCase().replace(/\s+/g, '.')}@${slug}.io`,
-        contactLinkedin: `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(person.name + ' ' + cName)}`,
-        score: 91 + (i % 8),
-        signals: [
-          `Active operations and expansion in ${cleanRegion}`,
-          `Actively hiring for ${title} and go-to-market leadership`,
-          `Recent product upgrade addressing enterprise scale in ${targetIndustry}`
-        ],
-        evidence: {
-          trigger: `Rapid market growth in ${cleanRegion} demanding modern tooling`,
-          painPointMatch: `Manual outbound research stalling pipeline velocity`,
-          reason: `${cName} is actively seeking solutions matching ${businessProfile.valueProposition}`
-        }
-      });
-    }
-
-    return results;
-  }
+function words(value = '') {
+  return value.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
-module.exports = new ResearchAgent();
+function containsWords(text, phrase) {
+  return Boolean(phrase && (' ' + words(text) + ' ').includes(' ' + words(phrase) + ' '));
+}
+
+function sameCompany(left, right) {
+  return words(left).replace(/ (inc|llc|ltd|limited|corp|pvt ltd)$/, '') ===
+    words(right).replace(/ (inc|llc|ltd|limited|corp|pvt ltd)$/, '');
+}
+
+function qualify(candidate, page, region, icp) {
+  if (!page || !page.companyName || page.companyName === page.rootDomain ||
+      !sameCompany(page.companyName, candidate.companyName)) return 'company_unconfirmed';
+
+  const territories = region.split(/[;/]|\s+&\s+/).map((part) => part.trim()).filter(Boolean);
+  if (!territories.some((territory) => /^(global|worldwide)$/i.test(territory)) &&
+      (!page.hqLocation || !territories.some((territory) => containsWords(page.hqLocation, territory)))) {
+    return 'territory_unconfirmed';
+  }
+
+  const findQuote = (quote) => quote && page.sections.find((section) =>
+    section.cleanText.replace(/\s+/g, ' ').includes(quote.replace(/\s+/g, ' ')));
+  const industrySource = findQuote(candidate.industryQuote);
+  const industries = icp.targetIndustries || [];
+  if (!industrySource || !containsWords(candidate.industryQuote, candidate.industry) ||
+      (industries.length && !industries.some((item) => words(item) === words(candidate.industry)))) {
+    return 'industry_unconfirmed';
+  }
+
+  const roleSource = findQuote(candidate.roleQuote);
+  const roles = icp.targetRoles || [];
+  const roleConfirmed = Boolean(roleSource && containsWords(candidate.roleQuote, candidate.contactName) &&
+    containsWords(candidate.roleQuote, candidate.contactTitle) &&
+    (!roles.length || roles.some((role) => words(role) === words(candidate.contactTitle))));
+  const contactSource = findQuote(candidate.contactQuote);
+  const address = roleConfirmed && contactSource &&
+    containsWords(candidate.contactQuote, candidate.contactName) &&
+    candidate.contactQuote.toLowerCase().includes(candidate.contactEmail?.toLowerCase() || '\0') &&
+    page.emails.find(({ email, page_url, classification }) =>
+      email.toLowerCase() === candidate.contactEmail.toLowerCase() && page_url === contactSource.url &&
+      classification === 'personal');
+  const signals = page.signals.filter((signal) => signal.source_url && signal.text);
+
+  return {
+    companyName: page.companyName,
+    websiteLink: page.url,
+    domain: page.rootDomain,
+    location: page.hqLocation,
+    industry: candidate.industry,
+    contactName: roleConfirmed ? candidate.contactName : null,
+    contactTitle: roleConfirmed ? candidate.contactTitle : null,
+    contactEmail: address ? address.email : null,
+    emailVerified: null,
+    crawledAt: page.crawledAt,
+    contentHash: page.contentHash,
+    signals: signals.map(({ text }) => text),
+    signalDetails: signals,
+    evidence: {
+      company: { url: page.url, name: page.companyName },
+      territory: page.hqLocation ? { url: page.locationSourceUrl, location: page.hqLocation } : null,
+      industry: { url: industrySource.url, quote: candidate.industryQuote },
+      role: roleConfirmed ? { url: roleSource.url, quote: candidate.roleQuote } : null,
+      contact: address ? {
+        url: contactSource.url, quote: candidate.contactQuote, domainHasMx: address.domain_has_mx,
+      } : null,
+      verification: { mailbox: address ? 'pending' : 'unavailable' },
+    },
+  };
+}
+
+async function publish(workspaceId, icpProfileId, candidates) {
+  if (!candidates.length) return [];
+  return db.transaction(async (tx) => {
+    // Serialize publishing within a workspace, including installs without the optional crawler index.
+    await tx.execute(sql`select pg_advisory_xact_lock(738241, ${workspaceId}::int)`);
+    const leads = [];
+    for (const values of candidates) {
+      const [existing] = await tx.select().from(crmProspects)
+        .where(and(eq(crmProspects.workspaceId, workspaceId), eq(crmProspects.domain, values.domain)))
+        .limit(1);
+      if (existing && existing.icpProfileId !== icpProfileId) continue;
+      const [lead] = existing
+        ? await tx.update(crmProspects).set({ ...values, updatedAt: new Date() })
+          .where(eq(crmProspects.id, existing.id)).returning()
+        : await tx.insert(crmProspects).values({ ...values, workspaceId, icpProfileId }).returning();
+      leads.push(lead);
+    }
+    return leads;
+  });
+}
+
+function createResearchAgent({
+  discover = discoverLeads,
+  retrieve = (...args) => rag.retrieveContext(...args),
+  crawl = crawlAndExtractDomain,
+  save = publish,
+  log = (values) => db.insert(aiRuns).values(values),
+} = {}) {
+  return {
+    async conductResearch({ workspaceId, icpProfile, businessProfile, leadCount = 5 }) {
+      const region = businessProfile.region?.trim() || 'Global';
+      const counts = { proposed: 0, crawlAttempted: 0, crawled: 0, passed: 0, selectedForSave: 0, saved: 0 };
+      const research = {
+        status: 'failed', provider: null, candidates: 0, qualifiedCompanies: 0,
+        mailboxVerified: 0, counts, rejected: {},
+      };
+      let stage = 'rag_context';
+      let result;
+      try {
+        const context = await retrieve(
+          [icpProfile.title, region, businessProfile.industry].join(' '), workspaceId, 4);
+        const budget = Math.min(40, leadCount * 2);
+        stage = 'discovery';
+        result = await discover({
+          system: 'Discover companies using live web search. Return a JSON array. Never invent a company, URL, quote, person, or email. Skip unsupported companies. Use null for unknown contact fields.',
+          prompt: `Find up to ${budget} companies in ${region} matching this ICP:
+${JSON.stringify({ industries: icpProfile.targetIndustries, roles: icpProfile.targetRoles, sizes: icpProfile.companySize, offer: businessProfile.valueProposition })}
+Context: ${context.map(({ content }) => content.slice(0, 1200)).join('\n')}
+Return companyName, websiteLink (official homepage), industry (use an exact ICP industry label),
+industryQuote (verbatim text from the official website containing that industry), contactName,
+contactTitle, roleQuote (verbatim first-party text containing both name and title), contactEmail,
+and contactQuote (verbatim first-party text that ties the exact email to the named person).
+Use [] if there are no supported candidates.`,
+        });
+        research.provider = result?.provider || (result ? 'gemini' : null);
+        if (!Array.isArray(result?.data)) {
+          throw Object.assign(new Error('The provider returned an invalid lead discovery response'), {
+            code: 'RESEARCH_RESPONSE_INVALID', statusCode: 502,
+          });
+        }
+
+        counts.proposed = result.data.length;
+        research.candidates = counts.proposed;
+        const rejected = research.rejected;
+        if (counts.proposed > budget) rejected.discovery_budget_exceeded = counts.proposed - budget;
+        stage = 'candidate_screening';
+        const unique = new Map();
+        const reject = (reason) => { rejected[reason] = (rejected[reason] || 0) + 1; };
+        for (const entry of result.data.slice(0, budget)) {
+          const parsed = candidateSchema.safeParse(entry);
+          if (!parsed.success) {
+            reject('invalid_candidate');
+            continue;
+          }
+          const url = new URL(parsed.data.websiteLink);
+          const domain = extractRootDomain(url.href);
+          if (isBlockedDomain(domain) || !['http:', 'https:'].includes(url.protocol) ||
+              url.username || url.password || url.port) {
+            reject('invalid_domain');
+            continue;
+          }
+          if (unique.has(domain)) {
+            reject('duplicate_domain');
+            continue;
+          }
+          unique.set(domain, parsed.data);
+        }
+
+        stage = 'crawl_and_qualify';
+        const limit = pLimit(4);
+        const deadline = AbortSignal.timeout(25_000);
+        const vetted = await Promise.allSettled([...unique.entries()].map(([domain, candidate]) => limit(async () => {
+          if (deadline.aborted) return 'crawl_budget_exceeded';
+          counts.crawlAttempted++;
+          const crawled = await crawl(candidate.websiteLink, { signal: deadline });
+          if (!crawled.page || crawled.page.rootDomain !== domain) return 'crawl_unavailable';
+          counts.crawled++;
+          const qualification = qualify(candidate, crawled.page, region, icpProfile);
+          if (typeof qualification !== 'string') {
+            counts.passed++;
+            research.qualifiedCompanies = counts.passed;
+          }
+          return qualification;
+        })));
+        const qualified = [];
+        for (const outcome of vetted) {
+          if (outcome.status === 'rejected') throw outcome.reason;
+          const item = outcome.value;
+          if (typeof item === 'string') reject(item);
+          else qualified.push({ ...item, source: result.provider || 'gemini' });
+        }
+
+        counts.selectedForSave = Math.min(counts.passed, leadCount);
+        stage = 'crm_save';
+        const leads = await save(workspaceId, icpProfile.id, qualified.slice(0, leadCount));
+        counts.saved = leads.length;
+        if (counts.saved < counts.selectedForSave) {
+          rejected.already_assigned = counts.selectedForSave - counts.saved;
+        }
+        research.status = counts.saved === leadCount ? 'complete' : counts.saved ? 'partial' : 'empty';
+        return { leads, research };
+      } catch (error) {
+        research.failedStage = stage;
+        research.code = error.code || 'RESEARCH_FAILED';
+        error.research = research;
+        throw error;
+      } finally {
+        try {
+          await log({
+            workspaceId, agentName: 'Research Agent', promptVersion: 'v3-crawl-evidence',
+            inputData: { icpId: icpProfile.id, region, leadCount },
+            outputData: { ...research, groundingSources: result?.sources, saved: counts.saved },
+            model: result?.model ?? null,
+          });
+        } catch (error) {
+          console.warn('Research run logging failed:', error.message);
+        }
+      }
+    },
+  };
+}
+
+module.exports = createResearchAgent();
+module.exports.createResearchAgent = createResearchAgent;

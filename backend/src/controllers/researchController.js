@@ -30,7 +30,7 @@ const runResearch = async (req, res, next) => {
 
     const { icp, business } = icpResults[0];
 
-    const leads = await researchAgent.conductResearch({
+    const { leads, research } = await researchAgent.conductResearch({
       workspaceId: req.workspaceId,
       icpProfile: icp,
       businessProfile: business,
@@ -40,8 +40,12 @@ const runResearch = async (req, res, next) => {
     return successResponse(res, {
       leadsDiscovered: leads.length,
       leads,
+      research,
     }, 201);
   } catch (error) {
+    if (['RESEARCH_UNAVAILABLE', 'RESEARCH_RESPONSE_INVALID', 'RESEARCH_QUOTA_EXCEEDED'].includes(error.code)) {
+      return errorResponse(res, error.code, error.message, error.statusCode, error.research ? [error.research] : []);
+    }
     next(error);
   }
 };

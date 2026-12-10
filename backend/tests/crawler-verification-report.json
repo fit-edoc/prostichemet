@@ -1,0 +1,818 @@
+{
+  "generatedAt": "2026-12-04T09:00:36.143Z",
+  "database": {
+    "host": "localhost",
+    "name": "postrichment"
+  },
+  "textCap": 45000,
+  "summary": {
+    "attemptedCount": 20,
+    "storedCount": 18,
+    "skippedCount": 2,
+    "domainsWithOutreachSuitableEmail": 4,
+    "domainsWithSignals": 9,
+    "idempotencyRerun": [
+      {
+        "rootDomain": "linear.app",
+        "status": "unchanged"
+      },
+      {
+        "rootDomain": "posthog.com",
+        "status": "unchanged"
+      }
+    ]
+  },
+  "guardrails": {
+    "crawlerEnabledFlag": false,
+    "crmProspectsBefore": 73,
+    "crmProspectsAfter": 73,
+    "crmProspectsScraperCount": 0,
+    "aiRunsBefore": 32,
+    "aiRunsAfter": 32,
+    "crawlerChunksBefore": 0,
+    "crawlerChunksAfter": 0
+  },
+  "attemptedDomains": [
+    {
+      "rootDomain": "linear.app",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 1,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 16262,
+      "storedTextLength": 16262,
+      "textCap": 45000,
+      "emailsCount": 1,
+      "emails": [
+        {
+          "email": "hello@linear.app",
+          "snippet": "press inquiries, partnerships, or other questions. hello@linear.app ​ Resources Other Get in touch with our team for pr",
+          "found_in": "visible_text",
+          "page_url": "https://linear.app/contact",
+          "is_personal": false,
+          "domain_has_mx": true,
+          "classification": "role",
+          "related_domain": false,
+          "outreach_suitability": "good",
+          "default_contact_eligible": true
+        }
+      ],
+      "bestOutreachEmail": "hello@linear.app",
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "github": "https://github.com/linear",
+        "twitter": "https://x.com/linear",
+        "youtube": "https://www.youtube.com/@linear"
+      },
+      "signalsCount": 1,
+      "signals": [
+        {
+          "text": "Actively hiring 5 roles including Account Executive, Customer Success Manager, Solutions Engineer",
+          "type": "hiring",
+          "event_date": null,
+          "expires_at": "2027-01-18T08:59:17.894Z",
+          "source_url": "https://linear.app/careers",
+          "detected_at": "2026-12-04T08:59:17.894Z"
+        }
+      ],
+      "contentHash": "b98b5400a9bd3cbef8440082c1d0e3c9a4f2c2319533666df742d092947356b0"
+    },
+    {
+      "rootDomain": "posthog.com",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 3,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 55331,
+      "storedTextLength": 45000,
+      "textCap": 45000,
+      "emailsCount": 1,
+      "emails": [
+        {
+          "email": "sales@posthog.com",
+          "snippet": "ny handbook Store Careers Trash Talk to a human To sales@posthog.com Your email * Company * Role * Select role Monthly",
+          "found_in": "visible_text",
+          "page_url": "https://posthog.com/talk-to-a-human",
+          "is_personal": false,
+          "domain_has_mx": true,
+          "classification": "role",
+          "related_domain": false,
+          "outreach_suitability": "good",
+          "default_contact_eligible": true
+        }
+      ],
+      "bestOutreachEmail": "sales@posthog.com",
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "github": "https://github.com/PostHog",
+        "twitter": "https://x.com/PostHog",
+        "linkedin": "https://www.linkedin.com/company/posthog"
+      },
+      "signalsCount": 1,
+      "signals": [
+        {
+          "text": "Actively hiring 3 roles including Product Manager, product engineer, Customer Success Manager",
+          "type": "hiring",
+          "event_date": null,
+          "expires_at": "2027-01-18T08:59:16.712Z",
+          "source_url": "https://posthog.com/careers",
+          "detected_at": "2026-12-04T08:59:16.712Z"
+        }
+      ],
+      "contentHash": "8243356e6cc70714050a5d9b2cb99be006057e0d23752424d1bcf7dc62b45c38"
+    },
+    {
+      "rootDomain": "resend.com",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 4,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 39208,
+      "storedTextLength": 39208,
+      "textCap": 45000,
+      "emailsCount": 4,
+      "emails": [
+        {
+          "email": "zeno@resend.com",
+          "snippet": "ave, and make decisions. Dec 6th, 2022 Zeno Rocha < zeno@resend.com > Do work that inspires others You can't inspire pe",
+          "found_in": "visible_text",
+          "page_url": "https://resend.com/about",
+          "is_personal": true,
+          "domain_has_mx": true,
+          "classification": "personal",
+          "related_domain": false,
+          "outreach_suitability": "low",
+          "default_contact_eligible": false
+        },
+        {
+          "email": "jonni@resend.com",
+          "snippet": "akes something special. Jan 2nd, 2023 Jonni Lundy < jonni@resend.com > No ego Helping others is part of the job. It's ok",
+          "found_in": "visible_text",
+          "page_url": "https://resend.com/about",
+          "is_personal": true,
+          "domain_has_mx": true,
+          "classification": "personal",
+          "related_domain": false,
+          "outreach_suitability": "low",
+          "default_contact_eligible": false
+        },
+        {
+          "email": "bu@resend.com",
+          "snippet": ", and transparent way . Dec 6th, 2022 Bu Kinoshita < bu@resend.com > Keep shipping Speed is key. We prioritize ruthless",
+          "found_in": "visible_text",
+          "page_url": "https://resend.com/about",
+          "is_personal": true,
+          "domain_has_mx": true,
+          "classification": "personal",
+          "related_domain": false,
+          "outreach_suitability": "low",
+          "default_contact_eligible": false
+        },
+        {
+          "email": "zeh@resend.com",
+          "snippet": ", and we ship often . May 15th, 2023 Zeh Fernandes < zeh@resend.com > Default to action Regardless of what you do, we ar",
+          "found_in": "visible_text",
+          "page_url": "https://resend.com/about",
+          "is_personal": true,
+          "domain_has_mx": true,
+          "classification": "personal",
+          "related_domain": false,
+          "outreach_suitability": "low",
+          "default_contact_eligible": false
+        }
+      ],
+      "bestOutreachEmail": null,
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "github": "https://github.com/resend",
+        "twitter": "https://x.com/resend",
+        "youtube": "https://www.youtube.com/@resendlabs",
+        "linkedin": "https://www.linkedin.com/company/resend"
+      },
+      "signalsCount": 1,
+      "signals": [
+        {
+          "text": "Actively hiring 2 roles including Security Engineer, Software Engineer",
+          "type": "hiring",
+          "event_date": null,
+          "expires_at": "2027-01-18T08:59:20.754Z",
+          "source_url": "https://resend.com/careers",
+          "detected_at": "2026-12-04T08:59:20.754Z"
+        }
+      ],
+      "contentHash": "ad1f669fa533ca92cc29522138f3a16e210a123a971bf14ade57a51222b6d322"
+    },
+    {
+      "rootDomain": "supabase.com",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 2,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 15938,
+      "storedTextLength": 15938,
+      "textCap": 45000,
+      "emailsCount": 0,
+      "emails": [],
+      "bestOutreachEmail": null,
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "github": "https://github.com/supabase",
+        "twitter": "https://x.com/supabase",
+        "youtube": "https://www.youtube.com/c/supabase",
+        "linkedin": "https://www.linkedin.com/company/supabase",
+        "instagram": "https://www.instagram.com/supabasecom"
+      },
+      "signalsCount": 0,
+      "signals": [],
+      "contentHash": "30a85c11de7638591a1e9892f13b21cfdc4839288739b410383738ce8161c7b8"
+    },
+    {
+      "rootDomain": "vercel.com",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 5,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 16264,
+      "storedTextLength": 16264,
+      "textCap": 45000,
+      "emailsCount": 0,
+      "emails": [],
+      "bestOutreachEmail": null,
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "github": "https://github.com/vercel",
+        "twitter": "https://x.com/vercel",
+        "youtube": "https://www.youtube.com/@VercelHQ",
+        "facebook": "https://www.facebook.com/VercelHQ",
+        "linkedin": "https://www.linkedin.com/company/vercel",
+        "instagram": "https://www.instagram.com/vercel"
+      },
+      "signalsCount": 1,
+      "signals": [
+        {
+          "text": "Actively hiring 6 roles including Account Executive, Business Development Representative, Marketing Manager",
+          "type": "hiring",
+          "event_date": null,
+          "expires_at": "2027-01-18T08:59:27.788Z",
+          "source_url": "https://vercel.com/careers",
+          "detected_at": "2026-12-04T08:59:27.788Z"
+        }
+      ],
+      "contentHash": "f95c6d5da60ebfeb8821ba07bdcfe990d9401f4fc8061e3000d41b455bd578d6"
+    },
+    {
+      "rootDomain": "stripe.com",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 7,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 29280,
+      "storedTextLength": 29280,
+      "textCap": 45000,
+      "emailsCount": 0,
+      "emails": [],
+      "bestOutreachEmail": null,
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "github": "https://github.com/stripe",
+        "twitter": "https://x.com/stripe",
+        "youtube": "https://www.youtube.com/@stripe",
+        "facebook": "https://www.facebook.com/StripeHQ",
+        "linkedin": "https://www.linkedin.com/company/stripe",
+        "instagram": "https://www.instagram.com/stripehq"
+      },
+      "signalsCount": 0,
+      "signals": [],
+      "contentHash": "6dbea3deb5240c533a4bb276e0496ee39691d9a8db4bdbff9a3360da16498e82"
+    },
+    {
+      "rootDomain": "raycast.com",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 6,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 35452,
+      "storedTextLength": 35452,
+      "textCap": 45000,
+      "emailsCount": 1,
+      "emails": [
+        {
+          "email": "jobs@raycast.com",
+          "snippet": "Want to apply anyway?Get in touch",
+          "found_in": "mailto",
+          "page_url": "https://www.raycast.com/careers",
+          "is_personal": false,
+          "domain_has_mx": true,
+          "classification": "role",
+          "related_domain": false,
+          "outreach_suitability": "never",
+          "default_contact_eligible": false
+        }
+      ],
+      "bestOutreachEmail": null,
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "github": "https://github.com/raycast",
+        "twitter": "https://x.com/raycast",
+        "youtube": "https://www.youtube.com/@raycastapp"
+      },
+      "signalsCount": 0,
+      "signals": [],
+      "contentHash": "94704fead10b2c6c2e16fc1c3a332c0caab6730f4a37d57a7331276ee77f467d"
+    },
+    {
+      "rootDomain": "cal.com",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 8,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 33024,
+      "storedTextLength": 33024,
+      "textCap": 45000,
+      "emailsCount": 0,
+      "emails": [],
+      "bestOutreachEmail": null,
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "github": "https://github.com/calcom",
+        "twitter": "https://x.com/calcom",
+        "youtube": "https://www.youtube.com/@calcominc",
+        "linkedin": "https://www.linkedin.com/company/cal-com",
+        "instagram": "https://www.instagram.com/cal.com.inc"
+      },
+      "signalsCount": 0,
+      "signals": [],
+      "contentHash": "8909e3d1f1a7ea14aa05b0cf70292dd4b59f99007c1a1d2168a4fc28c1e9cfff"
+    },
+    {
+      "rootDomain": "loom.com",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 9,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 9031,
+      "storedTextLength": 9031,
+      "textCap": 45000,
+      "emailsCount": 0,
+      "emails": [],
+      "bestOutreachEmail": null,
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "twitter": "https://x.com/loom",
+        "youtube": "https://www.youtube.com/channel/UCnqj2rfVX8V0t377WcOjYoA",
+        "facebook": "https://www.facebook.com/useloom",
+        "linkedin": "https://www.linkedin.com/company/useloom"
+      },
+      "signalsCount": 0,
+      "signals": [],
+      "contentHash": "959f5aa7ef690d335484fa7e5436033555d49014e6f56d6e4933760b534be370"
+    },
+    {
+      "rootDomain": "notion.so",
+      "status": "skipped",
+      "reason": "redirected_to_external_domain:notion.com",
+      "pageId": null,
+      "httpStatus": null,
+      "language": null,
+      "rawTextLength": 0,
+      "storedTextLength": 0,
+      "textCap": 45000,
+      "emailsCount": 0,
+      "emails": [],
+      "bestOutreachEmail": null,
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {},
+      "signalsCount": 0,
+      "signals": [],
+      "contentHash": null
+    },
+    {
+      "rootDomain": "figma.com",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 13,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 28028,
+      "storedTextLength": 28028,
+      "textCap": 45000,
+      "emailsCount": 1,
+      "emails": [
+        {
+          "email": "press@figma.com",
+          "snippet": "Send us a note here.",
+          "found_in": "mailto",
+          "page_url": "https://www.figma.com/contact/",
+          "is_personal": false,
+          "domain_has_mx": true,
+          "classification": "role",
+          "related_domain": false,
+          "outreach_suitability": "never",
+          "default_contact_eligible": false
+        }
+      ],
+      "bestOutreachEmail": null,
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "twitter": "https://x.com/figma",
+        "youtube": "https://www.youtube.com/@figma",
+        "facebook": "https://www.facebook.com/figmadesign",
+        "linkedin": "https://www.linkedin.com/company/figma",
+        "instagram": "https://www.instagram.com/figma"
+      },
+      "signalsCount": 1,
+      "signals": [
+        {
+          "text": "Actively hiring 6 roles including AI Engineer, Product Designer, Data Engineer",
+          "type": "hiring",
+          "event_date": null,
+          "expires_at": "2027-01-18T08:59:56.234Z",
+          "source_url": "https://www.figma.com/careers/",
+          "detected_at": "2026-12-04T08:59:56.234Z"
+        }
+      ],
+      "contentHash": "4c38388203d11330ebe41a3683e9b1704c361acb5033f617b67cdc172c553ba7"
+    },
+    {
+      "rootDomain": "retool.com",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 10,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 28206,
+      "storedTextLength": 28206,
+      "textCap": 45000,
+      "emailsCount": 1,
+      "emails": [
+        {
+          "email": "abuse-reports@retool.com",
+          "snippet": "Terms of usePrivacy policySecurityTrust CenterReport abuseChangelogStatusSite map",
+          "found_in": "mailto",
+          "page_url": "https://retool.com/",
+          "is_personal": true,
+          "domain_has_mx": true,
+          "classification": "personal",
+          "related_domain": false,
+          "outreach_suitability": "low",
+          "default_contact_eligible": false
+        }
+      ],
+      "bestOutreachEmail": null,
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "twitter": "https://x.com/retool",
+        "youtube": "https://www.youtube.com/@Retool",
+        "linkedin": "https://www.linkedin.com/company/tryretool"
+      },
+      "signalsCount": 2,
+      "signals": [
+        {
+          "text": "Actively hiring 5 roles including Software Engineer, Product Manager, Principal Solutions Architect",
+          "type": "hiring",
+          "event_date": null,
+          "expires_at": "2027-01-18T08:59:44.141Z",
+          "source_url": "https://retool.com/careers",
+          "detected_at": "2026-12-04T08:59:44.141Z"
+        },
+        {
+          "text": "Singapore’s framework for agentic AI (opens in a new tab) , launched in January, says each agent’s identity should be linked to a person, a department, or a supervising agent, with human approval for.",
+          "type": "expansion",
+          "event_date": "2026-11-10T00:00:00.000Z",
+          "expires_at": "2027-01-09T00:00:00.000Z",
+          "source_url": "https://retool.com/blog/ai-agent-governance-agent-org-chart",
+          "detected_at": "2026-12-04T08:59:49.185Z"
+        }
+      ],
+      "contentHash": "6ac1078fb224666c5a31f7256dae00fe5193717fff0af601b1da9527092eec34"
+    },
+    {
+      "rootDomain": "planetscale.com",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 11,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 22688,
+      "storedTextLength": 22688,
+      "textCap": 45000,
+      "emailsCount": 0,
+      "emails": [],
+      "bestOutreachEmail": null,
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "github": "https://github.com/planetscale",
+        "twitter": "https://x.com/PlanetScale",
+        "facebook": "https://www.facebook.com/planetscaledata",
+        "linkedin": "https://www.linkedin.com/company/planetscale",
+        "instagram": "https://www.instagram.com/planetscale"
+      },
+      "signalsCount": 1,
+      "signals": [
+        {
+          "text": "Actively hiring 1 roles including Software Engineer",
+          "type": "hiring",
+          "event_date": null,
+          "expires_at": "2027-01-18T08:59:48.650Z",
+          "source_url": "https://planetscale.com/careers",
+          "detected_at": "2026-12-04T08:59:48.650Z"
+        }
+      ],
+      "contentHash": "fa67b4ff787b4a2f9f35394193c54bf6cf3a437ae4480f4c6bcb6f0d96e0671b"
+    },
+    {
+      "rootDomain": "render.com",
+      "status": "skipped",
+      "reason": "empty_or_thin_homepage",
+      "pageId": null,
+      "httpStatus": null,
+      "language": null,
+      "rawTextLength": 0,
+      "storedTextLength": 0,
+      "textCap": 45000,
+      "emailsCount": 0,
+      "emails": [],
+      "bestOutreachEmail": null,
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {},
+      "signalsCount": 0,
+      "signals": [],
+      "contentHash": null
+    },
+    {
+      "rootDomain": "fly.io",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 12,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 82122,
+      "storedTextLength": 45000,
+      "textCap": 45000,
+      "emailsCount": 0,
+      "emails": [],
+      "bestOutreachEmail": null,
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "github": "https://github.com/superfly",
+        "twitter": "https://x.com/flydotio",
+        "youtube": "https://www.youtube.com/@flydotio",
+        "linkedin": "https://www.linkedin.com/company/flydotio"
+      },
+      "signalsCount": 0,
+      "signals": [],
+      "contentHash": "67a900e61fe7b7b6b8465c5d7685ce86e4299f50846a2ae855ede172f4faefb5"
+    },
+    {
+      "rootDomain": "clerk.com",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 14,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 14040,
+      "storedTextLength": 14040,
+      "textCap": 45000,
+      "emailsCount": 1,
+      "emails": [
+        {
+          "email": "support@clerk.com",
+          "snippet": "pport Submit a ticket to our support team or email support@clerk.com directly Submit a ticket Join the community Connec",
+          "found_in": "visible_text",
+          "page_url": "https://clerk.com/contact",
+          "is_personal": false,
+          "domain_has_mx": true,
+          "classification": "role",
+          "related_domain": false,
+          "outreach_suitability": "low",
+          "default_contact_eligible": true
+        }
+      ],
+      "bestOutreachEmail": "support@clerk.com",
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "github": "https://github.com/clerk",
+        "twitter": "https://x.com/clerk",
+        "youtube": "https://www.youtube.com/@clerkdev",
+        "linkedin": "https://www.linkedin.com/company/clerkinc"
+      },
+      "signalsCount": 0,
+      "signals": [],
+      "contentHash": "d8e2810e8868e992d6f61a43197353e7c52f05c4750aedaf1380f5fd9b27ba14"
+    },
+    {
+      "rootDomain": "axiom.co",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 15,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 24309,
+      "storedTextLength": 24309,
+      "textCap": 45000,
+      "emailsCount": 2,
+      "emails": [
+        {
+          "email": "sales@axiom.co",
+          "snippet": "Sales — pricing, migrations, and enterprise termsEmail →",
+          "found_in": "mailto",
+          "page_url": "https://axiom.co/contact",
+          "is_personal": false,
+          "domain_has_mx": true,
+          "classification": "role",
+          "related_domain": false,
+          "outreach_suitability": "good",
+          "default_contact_eligible": true
+        },
+        {
+          "email": "support@axiom.co",
+          "snippet": "Support — questions about a workspace you runOpen →",
+          "found_in": "mailto",
+          "page_url": "https://axiom.co/contact",
+          "is_personal": false,
+          "domain_has_mx": true,
+          "classification": "role",
+          "related_domain": false,
+          "outreach_suitability": "low",
+          "default_contact_eligible": true
+        }
+      ],
+      "bestOutreachEmail": "sales@axiom.co",
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "github": "https://github.com/axiomhq",
+        "twitter": "https://x.com/axiomhq",
+        "linkedin": "https://www.linkedin.com/company/axiomhq"
+      },
+      "signalsCount": 0,
+      "signals": [],
+      "contentHash": "b8c75f47f7b0f217fef6cf4324a37d6871a5054661a9836c2a925b00be83ccd6"
+    },
+    {
+      "rootDomain": "trigger.dev",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 17,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 65760,
+      "storedTextLength": 45000,
+      "textCap": 45000,
+      "emailsCount": 0,
+      "emails": [],
+      "bestOutreachEmail": null,
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "twitter": "https://x.com/triggerdotdev",
+        "linkedin": "https://www.linkedin.com/company/triggerdotdev"
+      },
+      "signalsCount": 2,
+      "signals": [
+        {
+          "text": "Actively hiring 3 roles including Senior Software Engineer, Senior Backend Engineer, Security Lead",
+          "type": "hiring",
+          "event_date": null,
+          "expires_at": "2027-01-18T09:00:13.648Z",
+          "source_url": "https://trigger.dev/careers",
+          "detected_at": "2026-12-04T09:00:13.648Z"
+        },
+        {
+          "text": "Changelog • December 22, 2025 Trigger.dev raises $16M Series A We've raised a $16M Series A led by Standard Capital, with participation from Y Combinator.",
+          "type": "funding",
+          "event_date": "2025-12-21T18:30:00.000Z",
+          "expires_at": "2026-03-21T18:30:00.000Z",
+          "source_url": "https://trigger.dev/blog",
+          "detected_at": "2026-12-04T09:00:18.152Z"
+        }
+      ],
+      "contentHash": "a0e6c0efd676cf25db3384ad119213995d5182f4f604b7503644fe98186ca150"
+    },
+    {
+      "rootDomain": "mintlify.com",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 18,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 20344,
+      "storedTextLength": 20344,
+      "textCap": 45000,
+      "emailsCount": 0,
+      "emails": [],
+      "bestOutreachEmail": null,
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "github": "https://github.com/mintlify",
+        "twitter": "https://x.com/mintlify",
+        "youtube": "https://www.youtube.com/@getmintlify",
+        "linkedin": "https://www.linkedin.com/company/mintlify"
+      },
+      "signalsCount": 0,
+      "signals": [],
+      "contentHash": "28497474f7c16a411ec441d4743a8add5356536f16ad8849b8679251bde679d4"
+    },
+    {
+      "rootDomain": "dub.co",
+      "status": "inserted",
+      "reason": null,
+      "pageId": 16,
+      "httpStatus": 200,
+      "language": "en",
+      "rawTextLength": 29035,
+      "storedTextLength": 29035,
+      "textCap": 45000,
+      "emailsCount": 1,
+      "emails": [
+        {
+          "email": "danielle@dub.co",
+          "snippet": "Leads 8.2K Sales $ 12K acme.link US Danielle Wilson danielle@dub.co Lifetime value $12.5k Account Pro Subscription 2y 1",
+          "found_in": "visible_text",
+          "page_url": "https://dub.co/",
+          "is_personal": true,
+          "domain_has_mx": true,
+          "classification": "personal",
+          "related_domain": false,
+          "outreach_suitability": "low",
+          "default_contact_eligible": false
+        }
+      ],
+      "bestOutreachEmail": null,
+      "phonesCount": 0,
+      "phones": [],
+      "socialLinks": {
+        "github": "https://github.com/steven-tey",
+        "twitter": "https://x.com/dubdotco",
+        "youtube": "https://www.youtube.com/@dubdotco",
+        "linkedin": "https://www.linkedin.com/company/dubinc"
+      },
+      "signalsCount": 1,
+      "signals": [
+        {
+          "text": "Actively hiring 2 roles including Growth Lead, Staff Software Engineer",
+          "type": "hiring",
+          "event_date": null,
+          "expires_at": "2027-01-18T09:00:13.920Z",
+          "source_url": "https://dub.co/careers",
+          "detected_at": "2026-12-04T09:00:13.920Z"
+        }
+      ],
+      "contentHash": "42d81ec77f2c6cb8b62e7f8a1de4fb07d4fb53d9fb92260ad0ae3b4236a6faf5"
+    }
+  ],
+  "stage4GateCheck": {
+    "embedderUsed": "llmProvider.embed (local 128-dim bag-of-words feature hashing, zero Gemini calls)",
+    "crawlerChunksRowCount": 0,
+    "query": "product analytics session replay feature flags error tracking",
+    "top5Ranked": [
+      {
+        "rootDomain": "posthog.com",
+        "similarity": 0.3873
+      },
+      {
+        "rootDomain": "dub.co",
+        "similarity": 0.2337
+      },
+      {
+        "rootDomain": "mintlify.com",
+        "similarity": 0.1789
+      },
+      {
+        "rootDomain": "trigger.dev",
+        "similarity": 0.1753
+      },
+      {
+        "rootDomain": "stripe.com",
+        "similarity": 0.1683
+      }
+    ],
+    "posthogRankedFirst": true
+  }
+}

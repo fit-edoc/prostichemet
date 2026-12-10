@@ -15,4 +15,10 @@ router.get('/icp/:icpId', crmController.getLeadsByIcp);
 // PATCH /api/v1/crm/prospect/:id/status (update pipeline status)
 router.patch('/prospect/:id/status', validate(crmController.updateStatusSchema), crmController.updateLeadStatus);
 
+// DELETE /api/v1/crm/prospect/:id (delete single lead)
+router.delete('/prospect/:id', crmController.deleteLead);
+
+// DELETE /api/v1/crm/leads (delete all workspace leads, optional ?icpId=)
+router.delete('/leads', crmController.deleteAllLeads);
+
 module.exports = router;

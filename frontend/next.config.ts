@@ -3,9 +3,9 @@ import type { NextConfig } from "next";
 const rawBackendUrl =
   process.env.NEXT_PUBLIC_BACKEND_URL ||
   process.env.BACKEND_URL ||
-  "http://localhost:4000";
+  "http://127.0.0.1:4000";
 
-const backendUrl = rawBackendUrl.replace(/\/api\/v1\/?$/, "").replace(/\/+$/, "");
+const backendUrl = rawBackendUrl.replace(/^(https?:\/\/)localhost(?=[:/]|$)/i, (_, protocol: string) => `${protocol}127.0.0.1`).replace(/\/api\/v1\/?$/, "").replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   /* config options here */
