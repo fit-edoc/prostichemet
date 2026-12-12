@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { eq } = require('drizzle-orm');
 const { db, client } = require('../src/db');
-const { businessProfiles, icpProfiles, crawlerPages } = require('../src/db/schema');
+const { businessProfiles, icpProfiles, crawlerPages, workspaces, crmProspects } = require('../src/db/schema');
 const { extractPageData } = require('../src/crawler/extractor');
 const { chunkDomainPage } = require('../src/crawler/embedder');
 const { doesLocationMatchIcp, scoreDomainAgainstIcp } = require('../src/crawler/scorer');
@@ -80,29 +80,54 @@ async function testBackendEdgeCases() {
   assert.strictEqual(canonicalizeDomain('https://app.clerk.dev/docs'), 'clerk.com');
   assert.strictEqual(canonicalizeDomain('https://www.posthog.com/pricing'), 'posthog.com');
 
-  const ws1Keys = await getWorkspaceExistingKeys(1);
-  assert.ok(ws1Keys.existingDomains.has('dataflowsolutions.com'), 'Must detect legacy gemini website_link domain even when domain column is null');
-  assert.ok(ws1Keys.existingCompanySlugs.has('nexuslabs'), 'Must detect existing company name slug in workspace');
+  let deduped;
+  const [tempWs] = await db.insert(workspaces).values({ name: 'Temp Dedupe Edge Case WS' }).returning();
+  try {
+    await db.insert(crmProspects).values([
+      {
+        workspaceId: tempWs.id,
+        companyName: 'DataFlow Solutions',
+        websiteLink: 'https://www.dataflowsolutions.com',
+        domain: null,
+        source: 'gemini',
+        status: 'New',
+        score: 85,
+      },
+      {
+        workspaceId: tempWs.id,
+        companyName: 'NexusLabs',
+        websiteLink: 'https://nexuslabs.io',
+        domain: null,
+        source: 'gemini',
+        status: 'New',
+        score: 82,
+      },
+    ]);
 
-  const deduped = await dedupeCandidateDomains(
-    [
-      'https://posthog.com',
-      'https://www.posthog.com/about',
-      'https://clerk.dev',
-      'https://clerk.com',
-      'https://dataflowsolutions.com', // already in ws1 as source='gemini'
-    ],
-    1
-  );
-  assert.deepStrictEqual(deduped.accepted, ['posthog.com', 'clerk.com']);
-  assert.strictEqual(deduped.skipped.length, 3);
-  assert.strictEqual(deduped.skipped[2].reason, 'duplicate_in_workspace');
+    const ws1Keys = await getWorkspaceExistingKeys(tempWs.id);
+    assert.ok(ws1Keys.existingDomains.has('dataflowsolutions.com'), 'Must detect legacy gemini website_link domain even when domain column is null');
+    assert.ok(ws1Keys.existingCompanySlugs.has('nexuslabs'), 'Must detect existing company name slug in workspace');
 
-  const nameDup = isDuplicateLeadCandidate(
-    { domain: 'nexuslabs-new.io', companyName: 'NexusLabs' },
-    ws1Keys
-  );
-  assert.strictEqual(nameDup.duplicate, true);
+    deduped = await dedupeCandidateDomains(
+      [
+        'https://posthog.com',
+        'https://www.posthog.com/about',
+        'https://clerk.dev',
+        'https://clerk.com',
+        'https://dataflowsolutions.com', // already in tempWs as source='gemini'
+      ],
+      tempWs.id
+    );
+    assert.deepStrictEqual(deduped.accepted, ['posthog.com', 'clerk.com']);
+    assert.strictEqual(deduped.skipped.length, 3);
+    assert.strictEqual(deduped.skipped[2].reason, 'duplicate_in_workspace');
+
+    const dupByName = isDuplicateLeadCandidate({ domain: 'nexus-labs-new.com', companyName: 'NexusLabs Inc.' }, ws1Keys);
+    assert.strictEqual(dupByName.duplicate, true, 'Must catch company name slug duplicate even across domains');
+  } finally {
+    await db.delete(crmProspects).where(eq(crmProspects.workspaceId, tempWs.id));
+    await db.delete(workspaces).where(eq(workspaces.id, tempWs.id));
+  }
 
   // 5. Real DB Profile Edge Case: WISESHIFT STUDIO (bp=12, icp=13, region='delhi')
   // Check against US DevTools pages (must reject ALL for location_mismatch or vertical mismatch)
