@@ -24,7 +24,7 @@ const initialState: ICPState = {
 
 export const fetchIcps = createAsyncThunk(
   'icp/fetchIcps',
-  async (_, { rejectWithValue }) => {
+  async (_options: { refresh?: boolean } | undefined, { rejectWithValue }) => {
     try {
       const data = await icpApi.getIcps();
       return data;
@@ -33,9 +33,9 @@ export const fetchIcps = createAsyncThunk(
     }
   },
   {
-    condition: (_, { getState }) => {
+    condition: (options, { getState }) => {
       const { icp } = getState() as { icp: ICPState };
-      if (icp.isLoading || icp.hasLoaded) {
+      if (icp.isLoading || (icp.hasLoaded && !options?.refresh)) {
         return false;
       }
     },
@@ -72,9 +72,8 @@ const icpSlice = createSlice({
         state.isLoading = false;
         state.hasLoaded = true;
         state.icps = action.payload;
-        if (action.payload.length > 0 && !state.activeIcp) {
-          state.activeIcp = action.payload[0];
-        }
+        state.activeIcp = action.payload.find((icp) => icp.id === state.activeIcp?.id) ??
+          action.payload[0] ?? null;
       })
       .addCase(fetchIcps.rejected, (state, action) => {
         state.isLoading = false;
