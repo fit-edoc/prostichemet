@@ -19,12 +19,12 @@
     "candidatesScored": 27,
     "indexStats": {
       "totalChunks": 212,
-      "cacheHits": 50,
-      "geminiEmbedCalls": 27
+      "cacheHits": 212,
+      "geminiEmbedCalls": 0
     },
     "publishedCount": 3,
     "rejectedCount": 24,
-    "totalGeminiScorerTokens": 52800,
+    "totalGeminiScorerTokens": 54911,
     "crmScraperRowsInDb": 0
   },
   "publishedLeads": [
@@ -40,29 +40,19 @@
       "emailVerified": true,
       "domainHasMx": true,
       "contactLinkedin": null,
-      "icpScore": 90,
+      "icpScore": 85,
       "fit": "strong",
       "matchedCriteria": [
-        "target_industries",
-        "geography",
-        "pain_points"
+        "target_industries"
       ],
       "evidence": [
         {
           "criterion": "target_industries",
           "quote": "The Derma Co Product – Buy Dermatologist Approved Skincare & Body, Hair Care Products Online on the Official Website"
-        },
-        {
-          "criterion": "geography",
-          "quote": "India has a hot and humid climate."
-        },
-        {
-          "criterion": "pain_points",
-          "quote": "The Derma Co app is available for both The Derma Co Play Store App and The Derma Co iOS app, and the duo offers an intuitive user experience. These apps also feature a payment gateway for secure and faster checkouts"
         }
       ],
       "hqLocation": "Gurgaon, Haryana, IN",
-      "industryDetected": "D2C & Modern Digital Retail Brands, Consumer Brands & E-Commerce",
+      "industryDetected": "D2C & Modern Digital Retail Brands / Consumer Brands & E-Commerce",
       "source": "scraper",
       "status": "new"
     },
@@ -86,11 +76,11 @@
       "evidence": [
         {
           "criterion": "target_industries",
-          "quote": "Coffee Premix Coffee Filter Coffee Merchandise Gift Store Bestsellers Deal of the Week All Products Free Coffee Combos"
+          "quote": "Coffee Premix Coffee Filter Coffee Merchandise Gift Store Bestsellers Deal of the Week All Products Free Coffee Combos New Bestsellers Featured Premium Instant"
         }
       ],
       "hqLocation": "Gurugram, Haryana",
-      "industryDetected": "D2C & Modern Digital Retail Brands / Consumer Brands & E-Commerce",
+      "industryDetected": "Consumer Brands & E-Commerce / D2C",
       "source": "scraper",
       "status": "new"
     },
@@ -109,12 +99,17 @@
       "icpScore": 85,
       "fit": "strong",
       "matchedCriteria": [
-        "target_industries"
+        "target_industries",
+        "geography"
       ],
       "evidence": [
         {
           "criterion": "target_industries",
           "quote": "India's Top D2C Brand"
+        },
+        {
+          "criterion": "geography",
+          "quote": "Sohna - Gurgaon Road, Gurugram, Haryana – 122103"
         }
       ],
       "hqLocation": "Gurugram, Haryana",
@@ -130,10 +125,10 @@
       "hqLocation": null,
       "locationDetected": null,
       "fit": "none",
-      "score": 0,
-      "maxSimilarity": 0.6078,
+      "score": 0.1,
+      "maxSimilarity": 0.6066,
       "rejectionReason": "fit_none",
-      "reason": "The company Linear does not meet the strict geography requirement of Delhi NCR as no location is mentioned in the provided text, nor does the text contain evidence of being located in Delhi NCR."
+      "reason": "Although Linear operates in the B2B SaaS & Tech-Enabled Startups industry, there is no evidence in the text indicating its headquarters or presence in Delhi NCR, which is a requirement of the geographic criteria."
     },
     {
       "rootDomain": "supabase.com",
@@ -142,9 +137,9 @@
       "locationDetected": "Singapore, SG",
       "fit": "none",
       "score": 0,
-      "maxSimilarity": 0.6296,
+      "maxSimilarity": 0.6285,
       "rejectionReason": "fit_none",
-      "reason": "The company Supabase is headquartered in Singapore, which does not match the required geography of Delhi NCR. Additionally, there is no evidence of the target roles, company size, or specific pain points matching the ICP in the text."
+      "reason": "The company Supabase is headquartered in Singapore, which does not match the required geography of Delhi NCR. Additionally, the company is a B2B SaaS infrastructure provider rather than a target buyer matching the ICP criteria such as Delhi NCR location."
     },
     {
       "rootDomain": "vercel.com",
@@ -153,9 +148,9 @@
       "locationDetected": "Covina, CA, US",
       "fit": "none",
       "score": 0,
-      "maxSimilarity": 0.6327,
+      "maxSimilarity": 0.6319,
       "rejectionReason": "fit_none",
-      "reason": "The company Vercel Inc. is headquartered in Covina, CA, US, which does not match the target geography of Delhi NCR. Additionally, its industry does not match the specified target industries in the ICP."
+      "reason": "The company Vercel Inc. does not match the required geography of Delhi NCR (detected HQ is Covina, CA, US) and does not align with the target industries or specific pain points specified in the ICP."
     },
     {
       "rootDomain": "raycast.com",
@@ -164,9 +159,9 @@
       "locationDetected": null,
       "fit": "none",
       "score": 0,
-      "maxSimilarity": 0.5859,
+      "maxSimilarity": 0.5848,
       "rejectionReason": "fit_none",
-      "reason": "The company Raycast does not meet the geographic requirement as its headquarters location in Delhi NCR is not mentioned in the text. Additionally, none of the specific target pain points or roles matching the seller's ICP are evidenced in the provided website text."
+      "reason": "The text does not provide evidence of company size, industry, or geography matching the target criteria (such as Delhi NCR). The text focuses entirely on Raycast's software features and productivity tools."
     },
     {
       "rootDomain": "stripe.com",
@@ -175,9 +170,9 @@
       "locationDetected": null,
       "fit": "none",
       "score": 0,
-      "maxSimilarity": 0.6423,
+      "maxSimilarity": 0.6416,
       "rejectionReason": "fit_none",
-      "reason": "The company does not match the geographic criteria (Delhi NCR) as no location is detected in the text, and it does not align with the target buyer profile for the seller's custom web application and e-commerce services based on the provided text."
+      "reason": "The company Stripe does not match the required geography of Delhi NCR as no location details or Delhi NCR presence are mentioned in the text."
     },
     {
       "rootDomain": "cal.com",
@@ -185,10 +180,10 @@
       "hqLocation": null,
       "locationDetected": null,
       "fit": "none",
-      "score": 0,
-      "maxSimilarity": 0.574,
+      "score": 0.1,
+      "maxSimilarity": 0.5727,
       "rejectionReason": "fit_none",
-      "reason": "The provided website text does not mention the company's geography, industry, size, target roles, or specific pain points matching the ICP requirements."
+      "reason": "The company Cal.com operates in the scheduling software space, but the provided text does not contain evidence regarding its company size, specific industry classification matching the ICP, geographic location (Delhi NCR), or target roles/pain_points aligning with the seller's custom web application and e-commerce development services."
     },
     {
       "rootDomain": "loom.com",
@@ -197,9 +192,9 @@
       "locationDetected": null,
       "fit": "none",
       "score": 0,
-      "maxSimilarity": 0.5882,
+      "maxSimilarity": 0.5876,
       "rejectionReason": "fit_none",
-      "reason": "The provided text contains no evidence matching the target geography of Delhi NCR, company size, target roles, or pain points specified in the ICP."
+      "reason": "The provided text contains no information regarding Loom's company size, internal industry classification, specific pain points related to custom SaaS or web storefront UX, or location in Delhi NCR."
     },
     {
       "rootDomain": "mintlify.com",
@@ -208,9 +203,9 @@
       "locationDetected": "San Francisco, CA, US",
       "fit": "none",
       "score": 0,
-      "maxSimilarity": 0.6361,
+      "maxSimilarity": 0.6354,
       "rejectionReason": "fit_none",
-      "reason": "Mintlify is headquartered in San Francisco, CA, US, which does not match the target geography of Delhi NCR. Additionally, there is no evidence in the text connecting the company to the Delhi NCR region."
+      "reason": "The company's detected headquarters is San Francisco, CA, US, which fails the Delhi NCR geography requirement. Additionally, there is no evidence of the required industry, company size, or specific pain points from the provided text."
     },
     {
       "rootDomain": "rategain.com",
@@ -219,9 +214,9 @@
       "locationDetected": null,
       "fit": "insufficient_data",
       "score": 0,
-      "maxSimilarity": 0.5747,
+      "maxSimilarity": 0.5739,
       "rejectionReason": "insufficient_data",
-      "reason": "The provided text is too thin and only contains a URL rejection error message, offering no information to evaluate company industry, location, size, or ICP fit."
+      "reason": "The provided text is too thin and only contains a URL rejection error message, offering no information about the company's industry, location, size, or pain points."
     },
     {
       "rootDomain": "planetscale.com",
@@ -230,9 +225,9 @@
       "locationDetected": "San Francisco, CA, US",
       "fit": "none",
       "score": 0,
-      "maxSimilarity": 0.5947,
+      "maxSimilarity": 0.5928,
       "rejectionReason": "fit_none",
-      "reason": "The company does not match the geographic requirement of Delhi NCR, as its detected headquarters is in San Francisco, CA, US. Furthermore, its industry is database infrastructure rather than the target industries specified in the ICP."
+      "reason": "PlanetScale is headquartered in San Francisco, CA, US, which fails the geographic requirement of Delhi NCR. Additionally, its industry as a database infrastructure provider does not match the target industries of D2C, e-commerce, or digital agencies."
     },
     {
       "rootDomain": "fly.io",
@@ -241,9 +236,9 @@
       "locationDetected": "San Francisco, CA, US",
       "fit": "none",
       "score": 0,
-      "maxSimilarity": 0.6089,
+      "maxSimilarity": 0.6076,
       "rejectionReason": "fit_none",
-      "reason": "The company Fly.io is headquartered in San Francisco, CA, US, which fails the Delhi NCR geography requirement. Additionally, its industry is cloud infrastructure and hosting, which does not match the target industries, and its location and details do not fulfill the ICP criteria."
+      "reason": "The company Fly.io is headquartered in San Francisco, California, which does not match the required geography of Delhi NCR. Additionally, its industry as a cloud infrastructure provider does not match the target industries, and none of the specific ICP criteria or pain points are supported by text evidence."
     },
     {
       "rootDomain": "clerk.com",
@@ -252,9 +247,9 @@
       "locationDetected": "San Francisco, CA, US",
       "fit": "none",
       "score": 0,
-      "maxSimilarity": 0.6178,
+      "maxSimilarity": 0.6175,
       "rejectionReason": "fit_none",
-      "reason": "The company Clerk provides authentication infrastructure and user management tools for software developers. The text does not provide evidence that Clerk operates in the required geography (Delhi NCR) or fits the target buyer profile for the seller's custom web application and e-commerce services."
+      "reason": "The company Clerk is located in San Francisco, CA, US according to the metadata, which does not match the required geography of Delhi NCR. Furthermore, the text does not contain evidence regarding company size, specific pain points matching the seller ICP, or location in Delhi NCR."
     },
     {
       "rootDomain": "axiom.co",
@@ -262,10 +257,10 @@
       "hqLocation": null,
       "locationDetected": null,
       "fit": "none",
-      "score": 0.1,
-      "maxSimilarity": 0.5956,
+      "score": 0,
+      "maxSimilarity": 0.5938,
       "rejectionReason": "fit_none",
-      "reason": "The company operates in the B2B SaaS/observability domain and does not match the target industries, company size, pain points, or Delhi NCR geography specified in the ICP."
+      "reason": "Axiom is a B2B observability and machine data platform. The text does not provide evidence that Axiom belongs to the target industries (D2C, e-commerce, digital agencies), has a presence in Delhi NCR, or suffers from the target pain points related to web storefront conversions or custom digital flagships. Therefore, it is not a qualified buyer for WiseShift Studio's web application and headless e-commerce services."
     },
     {
       "rootDomain": "dub.co",
@@ -274,9 +269,9 @@
       "locationDetected": "San Francisco, CA, US",
       "fit": "none",
       "score": 0,
-      "maxSimilarity": 0.6281,
+      "maxSimilarity": 0.6273,
       "rejectionReason": "fit_none",
-      "reason": "The company Dub is headquartered in San Francisco, CA, US, which fails the geographic requirement of Delhi NCR. Additionally, there is no text indicating operations in Delhi NCR or alignment with the specific pain points and company size in the ICP."
+      "reason": "The company's headquarters is detected as San Francisco, CA, US, which fails the target geography of Delhi NCR."
     },
     {
       "rootDomain": "trigger.dev",
@@ -284,10 +279,10 @@
       "hqLocation": null,
       "locationDetected": null,
       "fit": "none",
-      "score": 0,
-      "maxSimilarity": 0.5842,
+      "score": 0.1,
+      "maxSimilarity": 0.5828,
       "rejectionReason": "fit_none",
-      "reason": "The company operates as a B2B SaaS platform for building AI agents and workflows, but there is no evidence that it is located in Delhi NCR as required by the geographic criteria."
+      "reason": "The company does not meet the geographic requirement (Delhi NCR) as there is no mention of location in the text, and it is a B2B developer tool company rather than matching the target industries in the specified geography."
     },
     {
       "rootDomain": "figma.com",
@@ -295,10 +290,10 @@
       "hqLocation": null,
       "locationDetected": null,
       "fit": "none",
-      "score": 0,
-      "maxSimilarity": 0.6242,
+      "score": 0.1,
+      "maxSimilarity": 0.6236,
       "rejectionReason": "fit_none",
-      "reason": "The text does not provide any evidence that Figma is located in Delhi NCR, nor does it match the target industries or ICP criteria for a buyer of WiseShift Studio's custom web development services."
+      "reason": "The company text does not show any presence in Delhi NCR, nor does it fit the target industries or pain points outlined in the seller's ICP (such as needing custom web applications, SaaS dashboards, or digital customer acquisition in Delhi NCR). Therefore, it is not a qualified buyer."
     },
     {
       "rootDomain": "resend.com",
@@ -306,10 +301,10 @@
       "hqLocation": "San Francisco, CA, US",
       "locationDetected": "San Francisco, CA, US",
       "fit": "none",
-      "score": 0,
-      "maxSimilarity": 0.5902,
+      "score": 0.1,
+      "maxSimilarity": 0.5896,
       "rejectionReason": "fit_none",
-      "reason": "Resend is headquartered in San Francisco, CA, whereas the ICP strictly requires companies to be located in Delhi NCR. Furthermore, Resend is a developer tools and email infrastructure company rather than a D2C brand, e-commerce company, or digital agency located in Delhi NCR."
+      "reason": "Resend is located in San Francisco, CA, US, whereas the ICP strictly requires the geography to be Delhi NCR. Additionally, Resend's industry as a developer-focused email platform does not match the target industries of D2C, modern digital retail, or Delhi NCR-based digital agencies/startups."
     },
     {
       "rootDomain": "retool.com",
@@ -318,9 +313,9 @@
       "locationDetected": "San Francisco, CA, USA",
       "fit": "none",
       "score": 0,
-      "maxSimilarity": 0.6187,
+      "maxSimilarity": 0.618,
       "rejectionReason": "fit_none",
-      "reason": "Retool is headquartered in San Francisco, CA, USA, which does not match the required Delhi NCR geography. Furthermore, the company does not match the target industries or experience the specified local pain points in the ICP."
+      "reason": "The company Retool does not match the required geography of Delhi NCR (detected HQ is San Francisco, CA, USA, and text shows no presence in Delhi NCR), nor do they fit the target industries or specific buyer pain points of needing custom web development or scaling D2C e-commerce in Delhi NCR as a buyer of WiseShift Studio's services."
     },
     {
       "rootDomain": "posthog.com",
@@ -329,9 +324,9 @@
       "locationDetected": "San Francisco, CA, US",
       "fit": "none",
       "score": 0,
-      "maxSimilarity": 0.6021,
+      "maxSimilarity": 0.6007,
       "rejectionReason": "fit_none",
-      "reason": "The company PostHog is headquartered in San Francisco, CA, US (outside the required Delhi NCR geography) and does not provide any evidence of meeting the Delhi NCR geography or other target criteria from the ICP in the text."
+      "reason": "The company PostHog is headquartered in San Francisco, CA, US, which does not match the required geography of Delhi NCR. Additionally, the text contains no evidence regarding target industries, company size, relevant roles, or specific pain points matching the ICP."
     },
     {
       "rootDomain": "peoplestrong.com",
@@ -340,9 +335,9 @@
       "locationDetected": null,
       "fit": "none",
       "score": 0.1,
-      "maxSimilarity": 0.6271,
+      "maxSimilarity": 0.6265,
       "rejectionReason": "fit_none",
-      "reason": "PeopleStrong operates in the HR tech and B2B SaaS space as a human capital management platform provider. They do not match the target industries of D2C & Modern Digital Retail Brands, Consumer Brands & E-Commerce, or Digital Agencies, and their specific geography is not mentioned in the text."
+      "reason": "PeopleStrong operates as an HR tech and HCM platform provider rather than matching the seller's target industries of D2C/Modern Digital Retail Brands, Consumer Brands, or Digital Agencies. Furthermore, no specific company size, location, or matching pain points are evidenced in the provided text."
     },
     {
       "rootDomain": "shiprocket.in",
@@ -350,10 +345,10 @@
       "hqLocation": "Gurugram, Haryana",
       "locationDetected": "Gurugram, Haryana",
       "fit": "none",
-      "score": 0.2,
-      "maxSimilarity": 0.672,
+      "score": 0.1,
+      "maxSimilarity": 0.6707,
       "rejectionReason": "fit_none",
-      "reason": "While Shiprocket is located in Gurugram, Haryana (matching the Delhi NCR geography), its business is providing shipping, logistics, fulfillment, and checkout solutions rather than being a target buyer matching the ICP industries, roles, or pain points for custom web applications and SaaS platforms."
+      "reason": "Shiprocket operates in the logistics, shipping, and e-commerce enablement space, providing shipping solutions and tools rather than acting as a target buyer in need of custom web applications, headless e-commerce storefronts, or SaaS platforms as defined in the seller's ICP."
     },
     {
       "rootDomain": "infeedo.ai",
@@ -361,10 +356,10 @@
       "hqLocation": null,
       "locationDetected": null,
       "fit": "none",
-      "score": 0.1,
-      "maxSimilarity": 0.6095,
+      "score": 0,
+      "maxSimilarity": 0.6081,
       "rejectionReason": "fit_none",
-      "reason": "The company is an HR tech SaaS provider offering employee engagement software. The provided text lacks any information regarding their company size, location (Delhi NCR), target roles, or specific pain points matching the seller's focus on custom web applications and e-commerce storefronts."
+      "reason": "The company inFeedo AI operates in HR tech and employee engagement SaaS. The provided text contains no information regarding its specific geography, company size, or pain points matching the seller's focus on custom web applications, headless e-commerce storefronts, or digital flagships in Delhi NCR."
     },
     {
       "rootDomain": "browserstack.com",
@@ -373,9 +368,9 @@
       "locationDetected": null,
       "fit": "none",
       "score": 0,
-      "maxSimilarity": 0.611,
+      "maxSimilarity": 0.6108,
       "rejectionReason": "fit_none",
-      "reason": "The company BrowserStack operates in software testing and QA, which does not match the target industries of D2C & Modern Digital Retail Brands, B2B SaaS & Tech-Enabled Startups, Consumer Brands & E-Commerce, or Digital Agencies & Tech Services. Furthermore, the geography of Delhi NCR is not mentioned or supported in the text."
+      "reason": "The company BrowserStack is a testing platform and does not match the target industries, required roles, company size, pain points, or geographic focus specified in the ICP."
     },
     {
       "rootDomain": "wingify.com",
@@ -384,9 +379,9 @@
       "locationDetected": "Delhi, India",
       "fit": "none",
       "score": 0.2,
-      "maxSimilarity": 0.6846,
+      "maxSimilarity": 0.6848,
       "rejectionReason": "fit_none",
-      "reason": "While the company is located in Delhi, India, the text does not demonstrate that they match the target industries, target roles, company size, or specific pain points of the ICP as a buyer of custom web application services."
+      "reason": "While the company's location (Delhi, India) matches the geography criteria, the provided text does not contain evidence of target roles, company size, pain points matching the seller's focus on custom web applications/storefronts, or specific target industries beyond selling software tools itself."
     }
   ],
   "allEvaluations": [
@@ -395,18 +390,19 @@
       "companyName": "Linear",
       "hqLocation": null,
       "locationDetected": null,
-      "industryDetected": "B2B SaaS / Tech Tool",
-      "maxSimilarity": 0.6078,
+      "industryDetected": "B2B SaaS & Tech-Enabled Startups",
+      "maxSimilarity": 0.6066,
       "fit": "none",
-      "score": 0,
+      "score": 0.1,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The company Linear does not meet the strict geography requirement of Delhi NCR as no location is mentioned in the provided text, nor does the text contain evidence of being located in Delhi NCR.",
+      "reason": "Although Linear operates in the B2B SaaS & Tech-Enabled Startups industry, there is no evidence in the text indicating its headquarters or presence in Delhi NCR, which is a requirement of the geographic criteria.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
+          "Tech-Enabled",
           "Delhi"
         ],
         "flaggedNumbers": [],
@@ -417,7 +413,7 @@
       "domainHasMx": true,
       "emailSuitability": "good",
       "socialLinkedin": null,
-      "tokensUsed": 1974,
+      "tokensUsed": 1994,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -425,15 +421,15 @@
       "companyName": "Supabase",
       "hqLocation": "Singapore, SG",
       "locationDetected": "Singapore, SG",
-      "industryDetected": "B2B SaaS / Developer Tools",
-      "maxSimilarity": 0.6296,
+      "industryDetected": "B2B SaaS & Tech",
+      "maxSimilarity": 0.6285,
       "fit": "none",
       "score": 0,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The company Supabase is headquartered in Singapore, which does not match the required geography of Delhi NCR. Additionally, there is no evidence of the target roles, company size, or specific pain points matching the ICP in the text.",
+      "reason": "The company Supabase is headquartered in Singapore, which does not match the required geography of Delhi NCR. Additionally, the company is a B2B SaaS infrastructure provider rather than a target buyer matching the ICP criteria such as Delhi NCR location.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
@@ -449,7 +445,7 @@
       "domainHasMx": null,
       "emailSuitability": null,
       "socialLinkedin": "https://www.linkedin.com/company/supabase",
-      "tokensUsed": 1855,
+      "tokensUsed": 1807,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -457,20 +453,20 @@
       "companyName": "Vercel Inc.",
       "hqLocation": "Covina, CA, US",
       "locationDetected": "Covina, CA, US",
-      "industryDetected": "B2B SaaS / Tech",
-      "maxSimilarity": 0.6327,
+      "industryDetected": "B2B SaaS & Tech",
+      "maxSimilarity": 0.6319,
       "fit": "none",
       "score": 0,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The company Vercel Inc. is headquartered in Covina, CA, US, which does not match the target geography of Delhi NCR. Additionally, its industry does not match the specified target industries in the ICP.",
+      "reason": "The company Vercel Inc. does not match the required geography of Delhi NCR (detected HQ is Covina, CA, US) and does not align with the target industries or specific pain points specified in the ICP.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
-          "Covina",
-          "Delhi"
+          "Delhi",
+          "Covina"
         ],
         "flaggedNumbers": [],
         "hasUnverifiedClaims": true
@@ -480,7 +476,7 @@
       "domainHasMx": null,
       "emailSuitability": null,
       "socialLinkedin": "https://www.linkedin.com/company/vercel",
-      "tokensUsed": 1847,
+      "tokensUsed": 1866,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -488,15 +484,15 @@
       "companyName": "Raycast",
       "hqLocation": null,
       "locationDetected": null,
-      "industryDetected": "B2B SaaS / Tech",
-      "maxSimilarity": 0.5859,
+      "industryDetected": null,
+      "maxSimilarity": 0.5848,
       "fit": "none",
       "score": 0,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The company Raycast does not meet the geographic requirement as its headquarters location in Delhi NCR is not mentioned in the text. Additionally, none of the specific target pain points or roles matching the seller's ICP are evidenced in the provided website text.",
+      "reason": "The text does not provide evidence of company size, industry, or geography matching the target criteria (such as Delhi NCR). The text focuses entirely on Raycast's software features and productivity tools.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
@@ -510,7 +506,7 @@
       "domainHasMx": null,
       "emailSuitability": null,
       "socialLinkedin": null,
-      "tokensUsed": 2114,
+      "tokensUsed": 2095,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -519,14 +515,14 @@
       "hqLocation": null,
       "locationDetected": null,
       "industryDetected": null,
-      "maxSimilarity": 0.6423,
+      "maxSimilarity": 0.6416,
       "fit": "none",
       "score": 0,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The company does not match the geographic criteria (Delhi NCR) as no location is detected in the text, and it does not align with the target buyer profile for the seller's custom web application and e-commerce services based on the provided text.",
+      "reason": "The company Stripe does not match the required geography of Delhi NCR as no location details or Delhi NCR presence are mentioned in the text.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
@@ -540,7 +536,7 @@
       "domainHasMx": null,
       "emailSuitability": null,
       "socialLinkedin": "https://www.linkedin.com/company/stripe",
-      "tokensUsed": 1969,
+      "tokensUsed": 1948,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -549,26 +545,28 @@
       "hqLocation": null,
       "locationDetected": null,
       "industryDetected": null,
-      "maxSimilarity": 0.574,
+      "maxSimilarity": 0.5727,
       "fit": "none",
-      "score": 0,
+      "score": 0.1,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The provided website text does not mention the company's geography, industry, size, target roles, or specific pain points matching the ICP requirements.",
-      "reasonAuditFlagged": false,
+      "reason": "The company Cal.com operates in the scheduling software space, but the provided text does not contain evidence regarding its company size, specific industry classification matching the ICP, geographic location (Delhi NCR), or target roles/pain_points aligning with the seller's custom web application and e-commerce development services.",
+      "reasonAuditFlagged": true,
       "reasonAuditDetails": {
-        "flaggedProperNouns": [],
+        "flaggedProperNouns": [
+          "Delhi"
+        ],
         "flaggedNumbers": [],
-        "hasUnverifiedClaims": false
+        "hasUnverifiedClaims": true
       },
       "contactEmail": null,
       "noEmail": true,
       "domainHasMx": null,
       "emailSuitability": null,
       "socialLinkedin": "https://www.linkedin.com/company/cal-com",
-      "tokensUsed": 2104,
+      "tokensUsed": 2149,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -577,14 +575,14 @@
       "hqLocation": null,
       "locationDetected": null,
       "industryDetected": null,
-      "maxSimilarity": 0.5882,
+      "maxSimilarity": 0.5876,
       "fit": "none",
       "score": 0,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The provided text contains no evidence matching the target geography of Delhi NCR, company size, target roles, or pain points specified in the ICP.",
+      "reason": "The provided text contains no information regarding Loom's company size, internal industry classification, specific pain points related to custom SaaS or web storefront UX, or location in Delhi NCR.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
@@ -599,7 +597,7 @@
       "domainHasMx": null,
       "emailSuitability": null,
       "socialLinkedin": "https://www.linkedin.com/company/useloom",
-      "tokensUsed": 1833,
+      "tokensUsed": 1844,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -607,15 +605,15 @@
       "companyName": "Mintlify",
       "hqLocation": "San Francisco, CA, US",
       "locationDetected": "San Francisco, CA, US",
-      "industryDetected": "B2B SaaS & Tech",
-      "maxSimilarity": 0.6361,
+      "industryDetected": "B2B SaaS / Developer Tools",
+      "maxSimilarity": 0.6354,
       "fit": "none",
       "score": 0,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "Mintlify is headquartered in San Francisco, CA, US, which does not match the target geography of Delhi NCR. Additionally, there is no evidence in the text connecting the company to the Delhi NCR region.",
+      "reason": "The company's detected headquarters is San Francisco, CA, US, which fails the Delhi NCR geography requirement. Additionally, there is no evidence of the required industry, company size, or specific pain points from the provided text.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
@@ -630,7 +628,7 @@
       "domainHasMx": null,
       "emailSuitability": null,
       "socialLinkedin": "https://www.linkedin.com/company/mintlify",
-      "tokensUsed": 2048,
+      "tokensUsed": 2067,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -639,14 +637,14 @@
       "hqLocation": null,
       "locationDetected": null,
       "industryDetected": null,
-      "maxSimilarity": 0.5747,
+      "maxSimilarity": 0.5739,
       "fit": "insufficient_data",
       "score": 0,
       "wouldPublish": false,
       "rejectionReason": "insufficient_data",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The provided text is too thin and only contains a URL rejection error message, offering no information to evaluate company industry, location, size, or ICP fit.",
+      "reason": "The provided text is too thin and only contains a URL rejection error message, offering no information about the company's industry, location, size, or pain points.",
       "reasonAuditFlagged": false,
       "reasonAuditDetails": {
         "flaggedProperNouns": [],
@@ -658,7 +656,7 @@
       "domainHasMx": null,
       "emailSuitability": null,
       "socialLinkedin": null,
-      "tokensUsed": 1210,
+      "tokensUsed": 1212,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -666,19 +664,20 @@
       "companyName": "PlanetScale, Inc.",
       "hqLocation": "San Francisco, CA, US",
       "locationDetected": "San Francisco, CA, US",
-      "industryDetected": "Database Services & Tech",
-      "maxSimilarity": 0.5947,
+      "industryDetected": null,
+      "maxSimilarity": 0.5928,
       "fit": "none",
       "score": 0,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The company does not match the geographic requirement of Delhi NCR, as its detected headquarters is in San Francisco, CA, US. Furthermore, its industry is database infrastructure rather than the target industries specified in the ICP.",
+      "reason": "PlanetScale is headquartered in San Francisco, CA, US, which fails the geographic requirement of Delhi NCR. Additionally, its industry as a database infrastructure provider does not match the target industries of D2C, e-commerce, or digital agencies.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
-          "Delhi"
+          "Delhi",
+          "D2C"
         ],
         "flaggedNumbers": [],
         "hasUnverifiedClaims": true
@@ -688,7 +687,7 @@
       "domainHasMx": null,
       "emailSuitability": null,
       "socialLinkedin": "https://www.linkedin.com/company/planetscale",
-      "tokensUsed": 2318,
+      "tokensUsed": 2284,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -696,19 +695,20 @@
       "companyName": "Fly.io",
       "hqLocation": "San Francisco, CA, US",
       "locationDetected": "San Francisco, CA, US",
-      "industryDetected": "B2B SaaS & Infrastructure",
-      "maxSimilarity": 0.6089,
+      "industryDetected": "B2B SaaS / Infrastructure",
+      "maxSimilarity": 0.6076,
       "fit": "none",
       "score": 0,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The company Fly.io is headquartered in San Francisco, CA, US, which fails the Delhi NCR geography requirement. Additionally, its industry is cloud infrastructure and hosting, which does not match the target industries, and its location and details do not fulfill the ICP criteria.",
+      "reason": "The company Fly.io is headquartered in San Francisco, California, which does not match the required geography of Delhi NCR. Additionally, its industry as a cloud infrastructure provider does not match the target industries, and none of the specific ICP criteria or pain points are supported by text evidence.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
           "Francisco",
+          "California",
           "Delhi"
         ],
         "flaggedNumbers": [],
@@ -719,7 +719,7 @@
       "domainHasMx": null,
       "emailSuitability": null,
       "socialLinkedin": "https://www.linkedin.com/company/flydotio",
-      "tokensUsed": 1751,
+      "tokensUsed": 1754,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -728,14 +728,14 @@
       "hqLocation": "San Francisco, CA, US",
       "locationDetected": "San Francisco, CA, US",
       "industryDetected": "B2B SaaS / Authentication Provider",
-      "maxSimilarity": 0.6178,
+      "maxSimilarity": 0.6175,
       "fit": "none",
       "score": 0,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The company Clerk provides authentication infrastructure and user management tools for software developers. The text does not provide evidence that Clerk operates in the required geography (Delhi NCR) or fits the target buyer profile for the seller's custom web application and e-commerce services.",
+      "reason": "The company Clerk is located in San Francisco, CA, US according to the metadata, which does not match the required geography of Delhi NCR. Furthermore, the text does not contain evidence regarding company size, specific pain points matching the seller ICP, or location in Delhi NCR.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
@@ -749,7 +749,7 @@
       "domainHasMx": true,
       "emailSuitability": "low",
       "socialLinkedin": "https://www.linkedin.com/company/clerkinc",
-      "tokensUsed": 1774,
+      "tokensUsed": 1768,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -757,19 +757,22 @@
       "companyName": "Axiom",
       "hqLocation": null,
       "locationDetected": null,
-      "industryDetected": "B2B SaaS / Tech",
-      "maxSimilarity": 0.5956,
+      "industryDetected": "B2B SaaS / Observability Data Platform",
+      "maxSimilarity": 0.5938,
       "fit": "none",
-      "score": 0.1,
+      "score": 0,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The company operates in the B2B SaaS/observability domain and does not match the target industries, company size, pain points, or Delhi NCR geography specified in the ICP.",
+      "reason": "Axiom is a B2B observability and machine data platform. The text does not provide evidence that Axiom belongs to the target industries (D2C, e-commerce, digital agencies), has a presence in Delhi NCR, or suffers from the target pain points related to web storefront conversions or custom digital flagships. Therefore, it is not a qualified buyer for WiseShift Studio's web application and headless e-commerce services.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
-          "Delhi"
+          "D2C",
+          "Delhi",
+          "WiseShift",
+          "Studio"
         ],
         "flaggedNumbers": [],
         "hasUnverifiedClaims": true
@@ -779,7 +782,7 @@
       "domainHasMx": true,
       "emailSuitability": "good",
       "socialLinkedin": "https://www.linkedin.com/company/axiomhq",
-      "tokensUsed": 1731,
+      "tokensUsed": 1787,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -788,14 +791,14 @@
       "hqLocation": "San Francisco, CA, US",
       "locationDetected": "San Francisco, CA, US",
       "industryDetected": "B2B SaaS & Tech-Enabled Startups",
-      "maxSimilarity": 0.6281,
+      "maxSimilarity": 0.6273,
       "fit": "none",
       "score": 0,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The company Dub is headquartered in San Francisco, CA, US, which fails the geographic requirement of Delhi NCR. Additionally, there is no text indicating operations in Delhi NCR or alignment with the specific pain points and company size in the ICP.",
+      "reason": "The company's headquarters is detected as San Francisco, CA, US, which fails the target geography of Delhi NCR.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
@@ -810,7 +813,7 @@
       "domainHasMx": true,
       "emailSuitability": "low",
       "socialLinkedin": "https://www.linkedin.com/company/dubinc",
-      "tokensUsed": 2050,
+      "tokensUsed": 2004,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -818,15 +821,15 @@
       "companyName": "Trigger.dev",
       "hqLocation": null,
       "locationDetected": null,
-      "industryDetected": "B2B SaaS & Tech",
-      "maxSimilarity": 0.5842,
+      "industryDetected": "B2B SaaS / Developer Tools",
+      "maxSimilarity": 0.5828,
       "fit": "none",
-      "score": 0,
+      "score": 0.1,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The company operates as a B2B SaaS platform for building AI agents and workflows, but there is no evidence that it is located in Delhi NCR as required by the geographic criteria.",
+      "reason": "The company does not meet the geographic requirement (Delhi NCR) as there is no mention of location in the text, and it is a B2B developer tool company rather than matching the target industries in the specified geography.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
@@ -840,7 +843,7 @@
       "domainHasMx": null,
       "emailSuitability": null,
       "socialLinkedin": "https://www.linkedin.com/company/triggerdotdev",
-      "tokensUsed": 2010,
+      "tokensUsed": 2019,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -849,20 +852,18 @@
       "hqLocation": null,
       "locationDetected": null,
       "industryDetected": null,
-      "maxSimilarity": 0.6242,
+      "maxSimilarity": 0.6236,
       "fit": "none",
-      "score": 0,
+      "score": 0.1,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The text does not provide any evidence that Figma is located in Delhi NCR, nor does it match the target industries or ICP criteria for a buyer of WiseShift Studio's custom web development services.",
+      "reason": "The company text does not show any presence in Delhi NCR, nor does it fit the target industries or pain points outlined in the seller's ICP (such as needing custom web applications, SaaS dashboards, or digital customer acquisition in Delhi NCR). Therefore, it is not a qualified buyer.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
-          "Delhi",
-          "WiseShift",
-          "Studio"
+          "Delhi"
         ],
         "flaggedNumbers": [],
         "hasUnverifiedClaims": true
@@ -872,7 +873,7 @@
       "domainHasMx": null,
       "emailSuitability": null,
       "socialLinkedin": "https://www.linkedin.com/company/figma",
-      "tokensUsed": 1838,
+      "tokensUsed": 1881,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -880,21 +881,22 @@
       "companyName": "Resend",
       "hqLocation": "San Francisco, CA, US",
       "locationDetected": "San Francisco, CA, US",
-      "industryDetected": "B2B SaaS & Tech",
-      "maxSimilarity": 0.5902,
+      "industryDetected": "B2B SaaS / Developer Tools",
+      "maxSimilarity": 0.5896,
       "fit": "none",
-      "score": 0,
+      "score": 0.1,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "Resend is headquartered in San Francisco, CA, whereas the ICP strictly requires companies to be located in Delhi NCR. Furthermore, Resend is a developer tools and email infrastructure company rather than a D2C brand, e-commerce company, or digital agency located in Delhi NCR.",
+      "reason": "Resend is located in San Francisco, CA, US, whereas the ICP strictly requires the geography to be Delhi NCR. Additionally, Resend's industry as a developer-focused email platform does not match the target industries of D2C, modern digital retail, or Delhi NCR-based digital agencies/startups.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
           "Francisco",
           "Delhi",
-          "D2C"
+          "D2C",
+          "NCR-based"
         ],
         "flaggedNumbers": [],
         "hasUnverifiedClaims": true
@@ -904,7 +906,7 @@
       "domainHasMx": true,
       "emailSuitability": "low",
       "socialLinkedin": "https://www.linkedin.com/company/resend",
-      "tokensUsed": 2015,
+      "tokensUsed": 3972,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -912,19 +914,21 @@
       "companyName": "Retool",
       "hqLocation": "San Francisco, CA, USA",
       "locationDetected": "San Francisco, CA, USA",
-      "industryDetected": "B2B SaaS / App Development Platform",
-      "maxSimilarity": 0.6187,
+      "industryDetected": "B2B SaaS / Tech",
+      "maxSimilarity": 0.618,
       "fit": "none",
       "score": 0,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "Retool is headquartered in San Francisco, CA, USA, which does not match the required Delhi NCR geography. Furthermore, the company does not match the target industries or experience the specified local pain points in the ICP.",
+      "reason": "The company Retool does not match the required geography of Delhi NCR (detected HQ is San Francisco, CA, USA, and text shows no presence in Delhi NCR), nor do they fit the target industries or specific buyer pain points of needing custom web development or scaling D2C e-commerce in Delhi NCR as a buyer of WiseShift Studio's services.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
-          "Delhi"
+          "Delhi",
+          "D2C",
+          "WiseShift"
         ],
         "flaggedNumbers": [],
         "hasUnverifiedClaims": true
@@ -934,7 +938,7 @@
       "domainHasMx": true,
       "emailSuitability": "low",
       "socialLinkedin": "https://www.linkedin.com/company/tryretool",
-      "tokensUsed": 1879,
+      "tokensUsed": 1904,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -943,14 +947,14 @@
       "hqLocation": "San Francisco, CA, US",
       "locationDetected": "San Francisco, CA, US",
       "industryDetected": null,
-      "maxSimilarity": 0.6021,
+      "maxSimilarity": 0.6007,
       "fit": "none",
       "score": 0,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The company PostHog is headquartered in San Francisco, CA, US (outside the required Delhi NCR geography) and does not provide any evidence of meeting the Delhi NCR geography or other target criteria from the ICP in the text.",
+      "reason": "The company PostHog is headquartered in San Francisco, CA, US, which does not match the required geography of Delhi NCR. Additionally, the text contains no evidence regarding target industries, company size, relevant roles, or specific pain points matching the ICP.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
@@ -964,7 +968,7 @@
       "domainHasMx": true,
       "emailSuitability": "good",
       "socialLinkedin": "https://www.linkedin.com/company/posthog",
-      "tokensUsed": 2021,
+      "tokensUsed": 2065,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -972,15 +976,15 @@
       "companyName": "PeopleStrong",
       "hqLocation": null,
       "locationDetected": null,
-      "industryDetected": "HR Tech / B2B SaaS",
-      "maxSimilarity": 0.6271,
+      "industryDetected": "B2B SaaS / HR Tech",
+      "maxSimilarity": 0.6265,
       "fit": "none",
       "score": 0.1,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "PeopleStrong operates in the HR tech and B2B SaaS space as a human capital management platform provider. They do not match the target industries of D2C & Modern Digital Retail Brands, Consumer Brands & E-Commerce, or Digital Agencies, and their specific geography is not mentioned in the text.",
+      "reason": "PeopleStrong operates as an HR tech and HCM platform provider rather than matching the seller's target industries of D2C/Modern Digital Retail Brands, Consumer Brands, or Digital Agencies. Furthermore, no specific company size, location, or matching pain points are evidenced in the provided text.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
@@ -988,7 +992,6 @@
           "Retail",
           "Brands",
           "Consumer",
-          "E-Commerce",
           "Agencies"
         ],
         "flaggedNumbers": [],
@@ -999,7 +1002,7 @@
       "domainHasMx": true,
       "emailSuitability": "low",
       "socialLinkedin": "https://www.linkedin.com/company/peoplestrong-hr-services",
-      "tokensUsed": 1946,
+      "tokensUsed": 1952,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -1008,28 +1011,26 @@
       "hqLocation": "Gurugram, Haryana",
       "locationDetected": "Gurugram, Haryana",
       "industryDetected": "Logistics and Shipping Technology",
-      "maxSimilarity": 0.672,
+      "maxSimilarity": 0.6707,
       "fit": "none",
-      "score": 0.2,
+      "score": 0.1,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "While Shiprocket is located in Gurugram, Haryana (matching the Delhi NCR geography), its business is providing shipping, logistics, fulfillment, and checkout solutions rather than being a target buyer matching the ICP industries, roles, or pain points for custom web applications and SaaS platforms.",
-      "reasonAuditFlagged": true,
+      "reason": "Shiprocket operates in the logistics, shipping, and e-commerce enablement space, providing shipping solutions and tools rather than acting as a target buyer in need of custom web applications, headless e-commerce storefronts, or SaaS platforms as defined in the seller's ICP.",
+      "reasonAuditFlagged": false,
       "reasonAuditDetails": {
-        "flaggedProperNouns": [
-          "Delhi"
-        ],
+        "flaggedProperNouns": [],
         "flaggedNumbers": [],
-        "hasUnverifiedClaims": true
+        "hasUnverifiedClaims": false
       },
       "contactEmail": null,
       "noEmail": true,
       "domainHasMx": null,
       "emailSuitability": null,
       "socialLinkedin": null,
-      "tokensUsed": 1974,
+      "tokensUsed": 1979,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -1037,15 +1038,15 @@
       "companyName": "inFeedo AI™",
       "hqLocation": null,
       "locationDetected": null,
-      "industryDetected": "B2B SaaS / HR Tech",
-      "maxSimilarity": 0.6095,
+      "industryDetected": "HR Tech / B2B SaaS",
+      "maxSimilarity": 0.6081,
       "fit": "none",
-      "score": 0.1,
+      "score": 0,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The company is an HR tech SaaS provider offering employee engagement software. The provided text lacks any information regarding their company size, location (Delhi NCR), target roles, or specific pain points matching the seller's focus on custom web applications and e-commerce storefronts.",
+      "reason": "The company inFeedo AI operates in HR tech and employee engagement SaaS. The provided text contains no information regarding its specific geography, company size, or pain points matching the seller's focus on custom web applications, headless e-commerce storefronts, or digital flagships in Delhi NCR.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
@@ -1059,7 +1060,7 @@
       "domainHasMx": null,
       "emailSuitability": null,
       "socialLinkedin": "https://www.linkedin.com/company/infeedo",
-      "tokensUsed": 1856,
+      "tokensUsed": 1861,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -1067,8 +1068,8 @@
       "companyName": "The Derma Co",
       "hqLocation": "Gurgaon, Haryana, IN",
       "locationDetected": "Gurgaon, Haryana, IN",
-      "industryDetected": "D2C & Modern Digital Retail Brands, Consumer Brands & E-Commerce",
-      "maxSimilarity": 0.588,
+      "industryDetected": "D2C & Modern Digital Retail Brands / Consumer Brands & E-Commerce",
+      "maxSimilarity": 0.5872,
       "fit": "strong",
       "score": 0.85,
       "wouldPublish": true,
@@ -1076,17 +1077,17 @@
       "matchedCriteria": [
         "target_industries"
       ],
-      "evidence": [],
-      "reason": "The Derma Co operates as a D2C consumer brand selling skincare and haircare products online through its website and apps, fitting the target industries of D2C & Modern Digital Retail Brands / Consumer Brands & E-Commerce. Furthermore, its detected headquarters is in Gurgaon, Haryana, IN, which aligns with the Delhi NCR geography requirement.",
+      "evidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "The Derma Co Product – Buy Dermatologist Approved Skincare & Body, Hair Care Products Online on the Official Website"
+        }
+      ],
+      "reason": "The company is a D2C consumer e-commerce brand operating in Gurgaon, Haryana, IN, which matches the target industries and geography in the ICP.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
           "D2C",
-          "Modern",
-          "Digital",
-          "Retail",
-          "Brands",
-          "E-Commerce",
           "Gurgaon"
         ],
         "flaggedNumbers": [],
@@ -1097,7 +1098,7 @@
       "domainHasMx": true,
       "emailSuitability": "low",
       "socialLinkedin": null,
-      "tokensUsed": 2093,
+      "tokensUsed": 2115,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -1105,36 +1106,27 @@
       "companyName": "BrowserStack",
       "hqLocation": null,
       "locationDetected": null,
-      "industryDetected": null,
-      "maxSimilarity": 0.611,
+      "industryDetected": "B2B SaaS / Testing Platform",
+      "maxSimilarity": 0.6108,
       "fit": "none",
       "score": 0,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "The company BrowserStack operates in software testing and QA, which does not match the target industries of D2C & Modern Digital Retail Brands, B2B SaaS & Tech-Enabled Startups, Consumer Brands & E-Commerce, or Digital Agencies & Tech Services. Furthermore, the geography of Delhi NCR is not mentioned or supported in the text.",
-      "reasonAuditFlagged": true,
+      "reason": "The company BrowserStack is a testing platform and does not match the target industries, required roles, company size, pain points, or geographic focus specified in the ICP.",
+      "reasonAuditFlagged": false,
       "reasonAuditDetails": {
-        "flaggedProperNouns": [
-          "D2C",
-          "Retail",
-          "Brands",
-          "Tech-Enabled",
-          "Startups",
-          "E-Commerce",
-          "Agencies",
-          "Delhi"
-        ],
+        "flaggedProperNouns": [],
         "flaggedNumbers": [],
-        "hasUnverifiedClaims": true
+        "hasUnverifiedClaims": false
       },
       "contactEmail": "support@browserstack.com",
       "noEmail": false,
       "domainHasMx": true,
       "emailSuitability": "low",
       "socialLinkedin": "https://www.linkedin.com/company/browserstack",
-      "tokensUsed": 1819,
+      "tokensUsed": 1793,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -1142,8 +1134,8 @@
       "companyName": "Sleepy Owl",
       "hqLocation": "Gurugram, Haryana",
       "locationDetected": "Gurugram, Haryana",
-      "industryDetected": "D2C & Modern Digital Retail Brands / Consumer Brands & E-Commerce",
-      "maxSimilarity": 0.5874,
+      "industryDetected": "Consumer Brands & E-Commerce / D2C",
+      "maxSimilarity": 0.5867,
       "fit": "strong",
       "score": 0.85,
       "wouldPublish": true,
@@ -1151,14 +1143,16 @@
       "matchedCriteria": [
         "target_industries"
       ],
-      "evidence": [],
-      "reason": "Sleepy Owl is a D2C consumer brand and e-commerce merchant selling coffee products online, which matches the target industries of D2C & Modern Digital Retail Brands / Consumer Brands & E-Commerce. Its detected headquarters is in Gurugram, Haryana, matching the Delhi NCR geographic requirement.",
+      "evidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "Coffee Premix Coffee Filter Coffee Merchandise Gift Store Bestsellers Deal of the Week All Products Free Coffee Combos New Bestsellers Featured Premium Instant"
+        }
+      ],
+      "reason": "Sleepy Owl operates as a consumer D2C e-commerce brand selling coffee and related merchandise online, which aligns with the target industry of Consumer Brands & E-Commerce. Additionally, its headquarters is detected in Gurugram, Haryana, matching the Delhi NCR geography.",
       "reasonAuditFlagged": true,
       "reasonAuditDetails": {
         "flaggedProperNouns": [
-          "Modern",
-          "Digital",
-          "Retail",
           "Consumer",
           "E-Commerce",
           "NCR"
@@ -1171,7 +1165,7 @@
       "domainHasMx": true,
       "emailSuitability": "low",
       "socialLinkedin": "https://www.linkedin.com/company/sleepy-owl-coffee",
-      "tokensUsed": 2203,
+      "tokensUsed": 2177,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -1180,18 +1174,26 @@
       "hqLocation": "Gurugram, Haryana",
       "locationDetected": "Gurugram, Haryana",
       "industryDetected": "Consumer Brands & E-Commerce / D2C",
-      "maxSimilarity": 0.6297,
+      "maxSimilarity": 0.6291,
       "fit": "strong",
       "score": 0.85,
       "wouldPublish": true,
       "rejectionReason": null,
       "matchedCriteria": [
         "target_industries",
-        "geography",
-        "pain_points"
+        "geography"
       ],
-      "evidence": [],
-      "reason": "Bombay Shaving Company matches the target industries as a D2C consumer brand and is located in Gurugram, Haryana within the Delhi NCR geography requirement. The text confirms its operations in e-commerce and retail.",
+      "evidence": [
+        {
+          "criterion": "target_industries",
+          "quote": "India's Top D2C Brand"
+        },
+        {
+          "criterion": "geography",
+          "quote": "Sohna - Gurgaon Road, Gurugram, Haryana – 122103"
+        }
+      ],
+      "reason": "Bombay Shaving Company matches the ICP as an established D2C consumer brand and e-commerce business headquartered in Gurugram, Haryana within the Delhi NCR region. Their business model aligns with the target industries for scaling online storefronts and digital customer acquisition. Target roles and company size were not mentioned in the text.",
       "reasonAuditFlagged": false,
       "reasonAuditDetails": {
         "flaggedProperNouns": [],
@@ -1203,7 +1205,7 @@
       "domainHasMx": true,
       "emailSuitability": "low",
       "socialLinkedin": null,
-      "tokensUsed": 2614,
+      "tokensUsed": 2647,
       "modelUsed": "gemini-2.5-flash"
     },
     {
@@ -1211,15 +1213,15 @@
       "companyName": "Wingify",
       "hqLocation": "Delhi, India",
       "locationDetected": "Delhi, India",
-      "industryDetected": "B2B SaaS / Tech",
-      "maxSimilarity": 0.6846,
+      "industryDetected": null,
+      "maxSimilarity": 0.6848,
       "fit": "none",
       "score": 0.2,
       "wouldPublish": false,
       "rejectionReason": "fit_none",
       "matchedCriteria": [],
       "evidence": [],
-      "reason": "While the company is located in Delhi, India, the text does not demonstrate that they match the target industries, target roles, company size, or specific pain points of the ICP as a buyer of custom web application services.",
+      "reason": "While the company's location (Delhi, India) matches the geography criteria, the provided text does not contain evidence of target roles, company size, pain points matching the seller's focus on custom web applications/storefronts, or specific target industries beyond selling software tools itself.",
       "reasonAuditFlagged": false,
       "reasonAuditDetails": {
         "flaggedProperNouns": [],
@@ -1231,7 +1233,7 @@
       "domainHasMx": true,
       "emailSuitability": "low",
       "socialLinkedin": "https://www.linkedin.com/company/wingify",
-      "tokensUsed": 1954,
+      "tokensUsed": 1967,
       "modelUsed": "gemini-2.5-flash"
     }
   ]
