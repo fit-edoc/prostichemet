@@ -76,7 +76,36 @@ Rules:
       }
     `;
 
-    const generated = await llmProvider.generate({ prompt, system });
+    let generated = await llmProvider.generate({ prompt, system });
+
+    if (!generated && llmProvider.ai) {
+      try {
+        const fallbackResp = await llmProvider.ai.models.generateContent({
+          model: 'gemini-2.5-flash',
+          contents: prompt,
+          config: {
+            systemInstruction: system,
+            responseMimeType: 'application/json',
+          },
+        });
+        let raw = (fallbackResp.text || '').trim();
+        if (raw.startsWith('```json')) raw = raw.replace(/^```json\s*/, '').replace(/\s*```$/, '');
+        else if (raw.startsWith('```')) raw = raw.replace(/^```\s*/, '').replace(/\s*```$/, '');
+        const first = raw.search(/[{\[]/);
+        const last = Math.max(raw.lastIndexOf('}'), raw.lastIndexOf(']'));
+        if (first !== -1 && last >= first) raw = raw.slice(first, last + 1);
+        generated = JSON.parse(raw);
+      } catch (fallbackErr) {
+        console.warn('EmailAgent gemini-2.5-flash fallback failed:', fallbackErr.message);
+      }
+    }
+
+    if (!generated || !generated.subject || !generated.body) {
+      throw Object.assign(new Error('Email generation service is temporarily unavailable.'), {
+        code: 'EMAIL_GENERATION_UNAVAILABLE',
+        statusCode: 503,
+      });
+    }
 
     // 5. Store generated email in database
     const [savedEmail] = await db
