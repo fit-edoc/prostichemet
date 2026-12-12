@@ -207,28 +207,6 @@ export default function LoginPage() {
     }
   };
 
-  const handleDevBypassLogin = async () => {
-    setShowSignInNotice(false);
-    setIsProcessing(true);
-    setStatusMessage("Signing into local dev workspace...");
-    try {
-      const resultAction = await dispatch(
-        loginWithGoogle({ email: "founder@aiagency.io", name: "Alex Founder" })
-      );
-      if (loginWithGoogle.fulfilled.match(resultAction)) {
-        await routeUserAfterLogin();
-      } else {
-        setShowSignInNotice(true);
-        setIsProcessing(false);
-        setStatusMessage(null);
-      }
-    } catch (err: any) {
-      setShowSignInNotice(true);
-      setIsProcessing(false);
-      setStatusMessage(null);
-    }
-  };
-
   const isLoading = isAuthLoading || isProcessing || sessionStatus === "loading";
 
   return (
@@ -348,18 +326,6 @@ export default function LoginPage() {
 
             {/* Silent Fallback container for GIS button mount */}
             <div id="gsi-button-container" className="hidden" aria-hidden="true" />
-
-            {process.env.NODE_ENV === "development" && (
-              <button
-                type="button"
-                id="dev-bypass-login-btn"
-                onClick={handleDevBypassLogin}
-                disabled={isLoading}
-                className="w-full py-2.5 px-4 rounded-xl border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] text-xs text-[#EDEFF0] transition-colors cursor-pointer"
-              >
-                Dev Sign-In (Localhost Testing Only)
-              </button>
-            )}
 
             {/* Trust and Policy Highlights */}
             <div className="pt-4 space-y-3 text-xs text-[#EDEFF0]/80 font-normal">
