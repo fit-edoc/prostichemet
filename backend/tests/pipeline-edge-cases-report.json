@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T13:59:17.332Z",
+  "generatedAt": "2026-12-12T11:56:20.335Z",
   "wiseshiftProfile": {
     "id": 12,
     "companyName": "WISESHIFT STUDIO",
@@ -39,7 +39,7 @@
       "rejectionReason": "fit_none"
     },
     {
-      "domain": "resend.com",
+      "domain": "vercel.com",
       "fit": "none",
       "score": 0,
       "rejectionReason": "fit_none"
@@ -58,12 +58,12 @@
           "quote": "Kaira Botanicals is a fast-growing D2C modern digital skincare retail brand based in New Delhi, India."
         },
         {
-          "criterion": "pain_points",
-          "quote": "Our digital brand team is expanding e-commerce merchandising and looking to upgrade our online storefront UX."
-        },
-        {
           "criterion": "geography",
           "quote": "based in New Delhi, India."
+        },
+        {
+          "criterion": "pain_points",
+          "quote": "Our digital brand team is expanding e-commerce merchandising and looking to upgrade our online storefront UX."
         }
       ]
     },
