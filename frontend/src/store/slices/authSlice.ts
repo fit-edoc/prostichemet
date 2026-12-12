@@ -118,7 +118,13 @@ const authSlice = createSlice({
         state.hasLoaded = true;
         state.error = action.payload as string;
         const msg = (action.payload as string) || '';
-        if (msg.includes('401') || msg.toLowerCase().includes('unauthorized') || msg.toLowerCase().includes('invalid token')) {
+        if (
+          msg.includes('401') ||
+          msg.toLowerCase().includes('unauthorized') ||
+          msg.toLowerCase().includes('invalid token') ||
+          msg.toLowerCase().includes('expired') ||
+          msg.toLowerCase().includes('token')
+        ) {
           state.user = null;
           state.token = null;
           if (typeof window !== 'undefined') {
