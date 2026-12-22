@@ -1,0 +1,86 @@
+[
+  {
+    "companyName": "iThink Logistics",
+    "websiteLink": "https://www.ithinklogistics.com/",
+    "industry": "Logistics",
+    "sourceUrl": "https://www.ithinklogistics.com/about"
+  },
+  {
+    "companyName": "WareIQ",
+    "websiteLink": "https://www.wareiq.com/",
+    "industry": "Logistics",
+    "sourceUrl": "https://www.ycombinator.com/companies/wareiq"
+  },
+  {
+    "companyName": "GoLorry",
+    "websiteLink": "http://www.golorry.com/",
+    "industry": "Logistics",
+    "sourceUrl": "https://www.ycombinator.com/companies/golorry"
+  },
+  {
+    "companyName": "Shipyaari",
+    "websiteLink": "https://www.shipyaari.com/",
+    "industry": "Logistics",
+    "sourceUrl": "https://www.shipyaari.com/contact/"
+  },
+  {
+    "companyName": "Shiprocket",
+    "websiteLink": "https://www.shiprocket.in/",
+    "industry": "Logistics",
+    "sourceUrl": "https://www.shiprocket.in/about-us/"
+  },
+  {
+    "companyName": "Karkhana.io",
+    "websiteLink": "https://karkhana.io/",
+    "industry": "Manufacturing",
+    "sourceUrl": "https://karkhana.io/"
+  },
+  {
+    "companyName": "Zetwerk",
+    "websiteLink": "https://www.zetwerk.com/",
+    "industry": "Manufacturing",
+    "sourceUrl": "https://www.zetwerk.com/"
+  },
+  {
+    "companyName": "Zoho",
+    "websiteLink": "https://www.zoho.com/",
+    "industry": "Software",
+    "sourceUrl": "https://www.zoho.com/aboutus.html"
+  },
+  {
+    "companyName": "SuprSend",
+    "websiteLink": "https://www.suprsend.com/",
+    "industry": "Software",
+    "sourceUrl": "https://www.suprsend.com/"
+  },
+  {
+    "companyName": "Razorpay",
+    "websiteLink": "https://razorpay.com/",
+    "industry": "Fintech",
+    "sourceUrl": "https://www.ycombinator.com/companies/razorpay"
+  },
+  {
+    "companyName": "Cashfree Payments",
+    "websiteLink": "https://www.cashfree.com/",
+    "industry": "Fintech",
+    "sourceUrl": "https://www.ycombinator.com/companies/industry/fintech/india"
+  },
+  {
+    "companyName": "Meesho",
+    "websiteLink": "https://www.meesho.com/",
+    "industry": "Ecommerce",
+    "sourceUrl": "https://www.ycombinator.com/companies/meesho"
+  },
+  {
+    "companyName": "Nykaa",
+    "websiteLink": "https://www.nykaa.com/",
+    "industry": "Ecommerce",
+    "sourceUrl": "https://www.nykaa.com/who_are_we"
+  },
+  {
+    "companyName": "Tata 1mg",
+    "websiteLink": "https://www.1mg.com/",
+    "industry": "Healthcare",
+    "sourceUrl": "https://www.1mg.com/aboutus"
+  }
+]
