@@ -1,5 +1,8 @@
 "use client";
 
+import { ChoiceMenu } from "../../components/ui/ChoiceMenu";
+import { LineIcon } from "../../components/common/LineIcon";
+
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -10,21 +13,6 @@ import { generateIcpWithRAG } from "../../store/slices/icpSlice";
 import { scrapeAndIngest } from "../../store/slices/ragSlice";
 import { Button } from "../../components/ui/Button";
 import { UserProfileDropdown } from "../../components/common/UserProfileDropdown";
-import {
-  Buildings,
-  Sparkle,
-  Target,
-  ArrowRight,
-  Check,
-  Lightning,
-  Briefcase,
-  Globe,
-  Coins,
-  User,
-  ShieldCheck,
-  Database,
-  MapPin,
-} from "@phosphor-icons/react";
 import { SMB_INDUSTRY_CATEGORIES, SMB_COMPANY_SCALE_OPTIONS } from "../../components/dashboard/dashboardUtils";
 
 export default function OnboardingPage() {
@@ -48,6 +36,7 @@ export default function OnboardingPage() {
 
   // Scraping RAG state
   const [websiteUrl, setWebsiteUrl] = React.useState("");
+  const [siteSummary, setSiteSummary] = React.useState("");
   const [scrapeNotice, setScrapeNotice] = React.useState<string | null>(null);
 
   // Protect route
@@ -71,6 +60,7 @@ export default function OnboardingPage() {
         const data = resultAction.payload;
         if (data && data.extractedData) {
           const profile = data.extractedData;
+          setSiteSummary(profile.siteSummary || "");
           if (profile.companyName) setCompanyName(profile.companyName);
           if (profile.industry) setIndustry(profile.industry);
           if (profile.valueProposition) setValueProposition(profile.valueProposition);
@@ -141,6 +131,9 @@ export default function OnboardingPage() {
       const resultAction = await dispatch(
         createBusinessProfile({
           companyName: companyName.trim(),
+          websiteUrl: websiteUrl.trim() ? (/^https?:\/\//i.test(websiteUrl.trim())
+            ? websiteUrl.trim() : `https://${websiteUrl.trim()}`) : undefined,
+          siteSummary,
           industry: finalIndustry,
           valueProposition: valueProposition.trim(),
           productDescription: productDescription.trim() || valueProposition.trim(),
@@ -172,28 +165,25 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#FAFAFA] text-zinc-950 flex flex-col font-normal tracking-tight selection:bg-zinc-900 selection:text-white">
+    <div className="workspace-ui min-h-screen w-full flex flex-col font-normal tracking-tight selection:bg-zinc-900 selection:text-white">
       {/* Top Header */}
-      <header className="w-full border-b border-zinc-200/80 bg-white/80 backdrop-blur-md sticky top-0 z-40 px-6 py-3">
+      <header className="w-full border-b workspace-rule workspace-paper backdrop-blur-md sticky top-0 z-40 px-6 py-3">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
             <Image
-              src="/logo.png"
+              src="/prospail.svg"
               alt="Prospail"
               width={24}
               height={24}
               className="w-6 h-6 rounded object-contain transition-transform group-hover:scale-105"
               priority
             />
-            <span className="text-sm font-normal text-zinc-950">Prospail</span>
-            <span className="bg-blue-700/10 text-blue-600 rounded-[2px] border-0 py-[2px] px-2 text-[10px] hidden sm:inline-flex">
-              Company Intake & RAG Pipeline
-            </span>
+            <span className="text-sm font-normal workspace-ink">Prospail</span>
           </Link>
 
           <div className="flex items-center gap-3">
-            <span className="text-xs text-zinc-500 hidden sm:inline-block">
-              Welcome, <strong className="text-zinc-900">{user?.name || "Founder"}</strong>
+            <span className="text-sm workspace-muted hidden sm:inline-block">
+              Welcome, <strong className="workspace-ink">{user?.name || "Founder"}</strong>
             </span>
             <UserProfileDropdown />
           </div>
@@ -201,45 +191,36 @@ export default function OnboardingPage() {
       </header>
 
       {/* Main Container */}
-      <main className="max-w-3xl w-full mx-auto px-6 py-8 flex-1 space-y-6">
+      <main className="max-w-5xl w-full mx-auto px-5 sm:px-8 py-10 sm:py-14 flex-1 space-y-9">
         <div>
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="bg-zinc-900 text-white rounded-[2px] px-1.5 py-0.5 text-[10px] uppercase font-mono">
-              Step 1 of 2
-            </span>
-            <span className="text-xs text-zinc-400">GTM Grounding Setup</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-normal tracking-tight text-zinc-950">
-            Tell us about your company & target territory
+          <h1 className="text-2xl sm:text-3xl font-normal tracking-tight workspace-ink">
+            Set up your company profile
           </h1>
-          <p className="text-xs text-zinc-500 mt-1 max-w-xl font-normal leading-relaxed">
-            Our multi-agent RAG pipeline retrieves localized market signals and grounds prospect leads strictly within your entered geographic region and target decision-makers.
+          <p className="text-sm workspace-muted mt-1 max-w-xl font-normal leading-relaxed">
+            Describe what you sell and who you want to reach. Your profile guides the target segments and lead research.
           </p>
         </div>
 
         {/* 1. NEW: Scraping RAG Bar */}
-        <div className="p-4 rounded-md bg-white border border-blue-200 shadow-xs space-y-2">
+        <div className="p-5 sm:p-7 rounded-xl workspace-paper space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-900">
-              <Database className="w-3.5 h-3.5 text-blue-600" />
-              <span>Live Web Scraping RAG Engine</span>
+            <div className="flex items-center gap-1.5 text-sm font-medium workspace-ink">
+              <LineIcon name="database-2" className="w-3.5 h-3.5 workspace-text" />
+              <span>Company website</span>
             </div>
-            <span className="text-[10px] bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded">
-              Auto-Extract & Vector Grounding
-            </span>
           </div>
-          <p className="text-[11px] text-zinc-500 leading-normal">
-            Paste your company URL (or target company website). Our autonomous scraper extracts your product offerings, target territory, and value proposition, then indexes it directly into your RAG vector base.
+          <p className="text-sm workspace-muted leading-normal">
+            Use your own company website to fill in its public details, or enter them below.
           </p>
           <div className="flex flex-col sm:flex-row gap-2 pt-1">
             <div className="relative flex-1">
-              <Globe className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <LineIcon name="globe-1" className="w-3.5 h-3.5 workspace-muted absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="url"
                 placeholder="https://yourcompany.com"
                 value={websiteUrl}
                 onChange={(e) => setWebsiteUrl(e.target.value)}
-                className="w-full bg-zinc-50 border border-zinc-200 rounded-[3px] py-1.5 pl-8 pr-3 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 font-normal"
+                className="w-full workspace-canvas rounded-lg py-1.5 pl-8 pr-3 text-sm workspace-ink focus:outline-none font-normal"
               />
             </div>
             <Button
@@ -248,37 +229,37 @@ export default function OnboardingPage() {
               size="sm"
               onClick={handleScrapeAndFill}
               isLoading={isScrapingIngesting}
-              leftIcon={<Sparkle className="w-3.5 h-3.5 text-blue-600" />}
+              leftIcon={<LineIcon name="bolt-2" className="w-3.5 h-3.5 workspace-text" />}
             >
-              Scrape & Auto-Fill Form
+              Import website details
             </Button>
           </div>
           {scrapeNotice && (
-            <div className="p-2 rounded bg-blue-50/70 border border-blue-100 text-[11px] text-blue-800 flex items-center gap-1.5">
-              <Check className="w-3 h-3 text-blue-600 shrink-0" />
+            <div className="p-2 rounded workspace-canvas text-sm workspace-text flex items-center gap-1.5">
+              <LineIcon name="check" className="w-3 h-3 workspace-text shrink-0" />
               <span>{scrapeNotice}</span>
             </div>
           )}
         </div>
 
         {/* Quick Template Presets for SMB & Mid-Market */}
-        <div className="space-y-1.5">
-          <p className="text-[11px] text-zinc-400 uppercase tracking-tight text-center">
-            Or choose a pre-configured Small / Medium Business preset
+        <div className="space-y-3">
+          <p className="text-sm workspace-muted font-medium">
+            Start with a template
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <button
               type="button"
               onClick={() => handleApplyTemplate("hvac")}
-              className="p-3 rounded-md bg-white border border-zinc-200/80 hover:border-zinc-400 transition-all text-left cursor-pointer shadow-xs"
+              className="p-4 rounded-xl workspace-paper workspace-hover transition-all text-left cursor-pointer"
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-medium text-zinc-950">
+                <span className="text-sm font-medium workspace-ink">
                   Commercial HVAC
                 </span>
-                <Buildings className="w-3.5 h-3.5 text-zinc-700" />
+                <LineIcon name="buildings-1" className="w-3.5 h-3.5 workspace-text" />
               </div>
-              <p className="text-[11px] text-zinc-500 line-clamp-2">
+              <p className="text-sm workspace-muted line-clamp-2">
                 Mechanical services &amp; facilities contracts.
               </p>
             </button>
@@ -286,15 +267,15 @@ export default function OnboardingPage() {
             <button
               type="button"
               onClick={() => handleApplyTemplate("agency")}
-              className="p-3 rounded-md bg-white border border-zinc-200/80 hover:border-zinc-400 transition-all text-left cursor-pointer shadow-xs"
+              className="p-4 rounded-xl workspace-paper workspace-hover transition-all text-left cursor-pointer"
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-medium text-zinc-950">
+                <span className="text-sm font-medium workspace-ink">
                   Outbound Agency
                 </span>
-                <Target className="w-3.5 h-3.5 text-zinc-700" />
+                <LineIcon name="target-user" className="w-3.5 h-3.5 workspace-text" />
               </div>
-              <p className="text-[11px] text-zinc-500 line-clamp-2">
+              <p className="text-sm workspace-muted line-clamp-2">
                 Done-for-you pipeline &amp; meeting booking.
               </p>
             </button>
@@ -302,15 +283,15 @@ export default function OnboardingPage() {
             <button
               type="button"
               onClick={() => handleApplyTemplate("msp")}
-              className="p-3 rounded-md bg-white border border-zinc-200/80 hover:border-zinc-400 transition-all text-left cursor-pointer shadow-xs"
+              className="p-4 rounded-xl workspace-paper workspace-hover transition-all text-left cursor-pointer"
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-medium text-zinc-950">
+                <span className="text-sm font-medium workspace-ink">
                   IT &amp; MSP Services
                 </span>
-                <ShieldCheck className="w-3.5 h-3.5 text-zinc-700" />
+                <LineIcon name="shield-2-check" className="w-3.5 h-3.5 workspace-text" />
               </div>
-              <p className="text-[11px] text-zinc-500 line-clamp-2">
+              <p className="text-sm workspace-muted line-clamp-2">
                 Managed IT &amp; cloud support for SMBs.
               </p>
             </button>
@@ -318,15 +299,15 @@ export default function OnboardingPage() {
             <button
               type="button"
               onClick={() => handleApplyTemplate("saas")}
-              className="p-3 rounded-md bg-white border border-zinc-200/80 hover:border-zinc-400 transition-all text-left cursor-pointer shadow-xs"
+              className="p-4 rounded-xl workspace-paper workspace-hover transition-all text-left cursor-pointer"
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-medium text-zinc-950">
+                <span className="text-sm font-medium workspace-ink">
                   B2B AI SaaS
                 </span>
-                <Lightning className="w-3.5 h-3.5 text-zinc-700" />
+                <LineIcon name="bolt-2" className="w-3.5 h-3.5 workspace-text" />
               </div>
-              <p className="text-[11px] text-zinc-500 line-clamp-2">
+              <p className="text-sm workspace-muted line-clamp-2">
                 Outbound research automation for sales leaders.
               </p>
             </button>
@@ -334,90 +315,70 @@ export default function OnboardingPage() {
         </div>
 
         {/* The Intake Form */}
-        <div className="p-6 rounded-md bg-white border border-zinc-200/80 shadow-xs space-y-5">
-          <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="p-5 sm:p-8 rounded-xl workspace-paper space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-6">
             {/* 1. Company Name & Industry */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-normal text-zinc-700 mb-1.5">
-                  Company / Agency Name <span className="text-rose-500">*</span>
+                <label className="block text-sm font-normal workspace-text mb-1.5">
+                  Company name <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
-                  <Buildings className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <LineIcon name="buildings-1" className="w-3.5 h-3.5 workspace-muted absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     required
                     placeholder="Casa Mechanical Services"
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
-                    className="w-full bg-white border border-zinc-200 rounded-[3px] py-2 pl-8 pr-3 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 transition-all font-normal"
+                    className="w-full workspace-paper rounded-lg py-2 pl-8 pr-3 text-sm workspace-ink focus:outline-none transition-all font-normal"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-normal text-zinc-700 mb-1.5">
-                  Industry / Market Category <span className="text-rose-500">*</span>
+                <label className="block text-sm font-normal workspace-text mb-1.5">
+                  Industry <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
-                  <Briefcase className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                  <select
-                    value={industry}
-                    onChange={(e) => setIndustry(e.target.value)}
-                    className="w-full bg-white border border-zinc-200 rounded-[3px] py-2 pl-8 pr-3 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 transition-all font-normal cursor-pointer"
-                  >
-                    {SMB_INDUSTRY_CATEGORIES.map((catGroup) => (
-                      <optgroup key={catGroup.group} label={catGroup.group}>
-                        {catGroup.options.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </optgroup>
-                    ))}
-                  </select>
+                  <LineIcon name="briefcase-1" className="w-3.5 h-3.5 workspace-muted absolute left-3 top-1/2 -translate-y-1/2" />
+                  <ChoiceMenu label="Industry" value={industry} onChange={setIndustry}
+                  className="w-full pl-8"
+                  options={SMB_INDUSTRY_CATEGORIES.flatMap(({ group, options }) => options.map((value) => ({ group, value })))} />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-normal text-zinc-700 mb-1.5">
+                <label className="block text-sm font-normal workspace-text mb-1.5">
                   Target Business Scale <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
-                  <select
-                    value={companyScale}
-                    onChange={(e) => setCompanyScale(e.target.value)}
-                    className="w-full bg-white border border-zinc-200 rounded-[3px] py-2 px-3 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 transition-all font-normal cursor-pointer"
-                  >
-                    {SMB_COMPANY_SCALE_OPTIONS.map((scale) => (
-                      <option key={scale} value={scale}>
-                        {scale}
-                      </option>
-                    ))}
-                  </select>
+                  <ChoiceMenu label="Company size" value={companyScale} onChange={setCompanyScale}
+                  className="w-full"
+                  options={SMB_COMPANY_SCALE_OPTIONS.map((value) => ({ value }))} />
                 </div>
-                <p className="text-[10px] text-zinc-400 mt-1">Grounds leads to Small &amp; Mid-Market</p>
+                <p className="text-sm workspace-muted mt-1">Grounds leads to Small &amp; Mid-Market</p>
               </div>
             </div>
 
             {industry === "Other Commercial & Local Niche" && (
               <div>
-                <label className="block text-xs font-normal text-zinc-700 mb-1.5">
-                  Custom Industry / Niche Name
+                <label className="block text-sm font-normal workspace-text mb-1.5">
+                  Custom industry
                 </label>
                 <input
                   type="text"
                   placeholder="e.g. Solar Engineering & Commercial Roof Panels"
                   value={customIndustry}
                   onChange={(e) => setCustomIndustry(e.target.value)}
-                  className="w-full bg-white border border-zinc-200 rounded-[3px] py-2 px-3 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 font-normal"
+                  className="w-full workspace-paper rounded-lg py-2 px-3 text-sm workspace-ink focus:outline-none font-normal"
                 />
               </div>
             )}
 
             {/* 2. Value Proposition */}
             <div>
-              <label className="block text-xs font-normal text-zinc-700 mb-1.5">
+              <label className="block text-sm font-normal workspace-text mb-1.5">
                 Core Value Proposition & Outcome <span className="text-rose-500">*</span>
               </label>
               <textarea
@@ -426,13 +387,13 @@ export default function OnboardingPage() {
                 placeholder="We automate B2B lead research and increase cold reply rates by 3x using live growth signals."
                 value={valueProposition}
                 onChange={(e) => setValueProposition(e.target.value)}
-                className="w-full bg-white border border-zinc-200 rounded-[3px] p-2.5 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 transition-all font-normal leading-relaxed"
+                className="w-full workspace-paper rounded-lg p-2.5 text-sm workspace-ink focus:outline-none transition-all font-normal leading-relaxed"
               />
             </div>
 
-            {/* 3. Product / Service Description */}
+            {/* 3. What you offer */}
             <div>
-              <label className="block text-xs font-normal text-zinc-700 mb-1.5">
+              <label className="block text-sm font-normal workspace-text mb-1.5">
                 Product & Service Summary
               </label>
               <textarea
@@ -440,70 +401,70 @@ export default function OnboardingPage() {
                 placeholder="Autonomous AI platform that monitors hiring spikes and drafts evidence-grounded cold emails."
                 value={productDescription}
                 onChange={(e) => setProductDescription(e.target.value)}
-                className="w-full bg-white border border-zinc-200 rounded-[3px] p-2.5 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 transition-all font-normal leading-relaxed"
+                className="w-full workspace-paper rounded-lg p-2.5 text-sm workspace-ink focus:outline-none transition-all font-normal leading-relaxed"
               />
             </div>
 
             {/* 4. Target Audience, Deal Size & Territory */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-normal text-zinc-700 mb-1.5">
+                <label className="block text-sm font-normal workspace-text mb-1.5">
                   Target Decision-Makers <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
-                  <User className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <LineIcon name="target-user" className="w-3.5 h-3.5 workspace-muted absolute left-2.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     required
                     placeholder="Founders, VP Sales, CTOs"
                     value={targetAudience}
                     onChange={(e) => setTargetAudience(e.target.value)}
-                    className="w-full bg-white border border-zinc-200 rounded-[3px] py-1.5 pl-7 pr-2.5 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 font-normal"
+                    className="w-full workspace-paper rounded-lg py-1.5 pl-7 pr-2.5 text-sm workspace-ink focus:outline-none font-normal"
                   />
                 </div>
-                <p className="text-[10px] text-zinc-400 mt-1">Leads will strictly target these roles</p>
+                <p className="text-sm workspace-muted mt-1">Leads will strictly target these roles</p>
               </div>
 
               <div>
-                <label className="block text-xs font-normal text-zinc-700 mb-1.5">
-                  Target Location / Territory <span className="text-rose-500">*</span>
+                <label className="block text-sm font-normal workspace-text mb-1.5">
+                  Target region <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
-                  <MapPin className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <LineIcon name="map-marker-1" className="w-3.5 h-3.5 workspace-muted absolute left-2.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     required
                     placeholder="e.g. London, UK or Berlin, Germany or Austin, TX"
                     value={region}
                     onChange={(e) => setRegion(e.target.value)}
-                    className="w-full bg-white border border-zinc-200 rounded-[3px] py-1.5 pl-7 pr-2.5 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 font-normal"
+                    className="w-full workspace-paper rounded-lg py-1.5 pl-7 pr-2.5 text-sm workspace-ink focus:outline-none font-normal"
                   />
                 </div>
-                <p className="text-[10px] text-zinc-400 mt-1">Leads will strictly be in this location</p>
+                <p className="text-sm workspace-muted mt-1">Leads will strictly be in this location</p>
               </div>
 
               <div>
-                <label className="block text-xs font-normal text-zinc-700 mb-1.5">
+                <label className="block text-sm font-normal workspace-text mb-1.5">
                   Typical Deal Size ($)
                 </label>
                 <div className="relative">
-                  <Coins className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <LineIcon name="dollar-circle" className="w-3.5 h-3.5 workspace-muted absolute left-2.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
-                    placeholder="$10k - $50k / yr"
+                    placeholder="$10k to $50k per year"
                     value={typicalDealSize}
                     onChange={(e) => setTypicalDealSize(e.target.value)}
-                    className="w-full bg-white border border-zinc-200 rounded-[3px] py-1.5 pl-7 pr-2.5 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 font-normal"
+                    className="w-full workspace-paper rounded-lg py-1.5 pl-7 pr-2.5 text-sm workspace-ink focus:outline-none font-normal"
                   />
                 </div>
-                <p className="text-[10px] text-zinc-400 mt-1">Expected annual contract value</p>
+                <p className="text-sm workspace-muted mt-1">Expected annual contract value</p>
               </div>
             </div>
 
             {/* Submit Button */}
-            <div className="pt-3 border-t border-zinc-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 text-xs text-zinc-500">
-                <Check className="w-3.5 h-3.5 text-green-600" />
+            <div className="pt-3 border-t workspace-rule flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="flex items-center gap-1.5 text-sm workspace-muted">
+                <LineIcon name="check" className="w-3.5 h-3.5 text-green-600" />
                 <span>RAG pipeline grounds ICP & leads to your territory</span>
               </div>
 
@@ -512,7 +473,7 @@ export default function OnboardingPage() {
                 variant="primary"
                 size="md"
                 isLoading={isSubmitting || isProfileLoading}
-                rightIcon={<ArrowRight className="w-3.5 h-3.5" />}
+                rightIcon={<LineIcon name="arrow-right" className="w-3.5 h-3.5" />}
               >
                 Launch GTM Workspace
               </Button>
