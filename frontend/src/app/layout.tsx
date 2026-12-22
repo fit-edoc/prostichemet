@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
+import "./workspace.css";
+import "lineicons/dist/lineicons.css";
 import { StoreProvider } from "../store/StoreProvider";
 import { SmoothScrollProvider } from "../components/common/SmoothScrollProvider";
 
@@ -12,17 +14,17 @@ const instrumentSans = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Prospail — Research-Backed B2B Pipeline",
-  description: "Transform business descriptions into qualified B2B pipeline with source evidence, lead scoring, and human approval.",
+  title: "Prospail | B2B Lead Discovery, Cold Email and CRM",
+  description: "Find companies that match your business, draft personalized cold emails and track follow-ups in one CRM.",
   keywords: ["sales research", "lead enrichment", "ICP generator", "B2B pipeline", "cold email", "signal research"],
   icons: {
-    icon: "/logo.png",
-    shortcut: "/logo.png",
-    apple: "/logo.png",
+    icon: "/prospail.svg",
+    shortcut: "/prospail.svg",
+    apple: "/prospail.svg",
   },
   openGraph: {
-    title: "Prospail — Research-Backed B2B Pipeline",
-    description: "Transform business descriptions into qualified B2B pipeline with source evidence.",
+    title: "Prospail | B2B Lead Discovery, Cold Email and CRM",
+    description: "Find companies that match your business, draft personalized cold emails and track follow-ups in one CRM.",
     type: "website",
   },
 };

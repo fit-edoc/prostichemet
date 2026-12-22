@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CircleNotch } from "@phosphor-icons/react";
+import { LineIcon } from "../common/LineIcon";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "outline" | "ghost";
@@ -49,12 +49,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <button
         ref={ref}
+        data-variant={variant}
         disabled={disabled || isLoading}
-        className={`inline-flex items-center justify-center cursor-pointer select-none transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed ${sizeClasses} ${variantClasses} ${className}`}
+        className={`workspace-button inline-flex items-center justify-center cursor-pointer select-none transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed ${sizeClasses} ${variantClasses} ${className}`}
         {...props}
       >
         {isLoading ? (
-          <CircleNotch className="w-3.5 h-3.5 animate-spin text-current" />
+          <LineIcon name="spinner-3" className="animate-spin text-current" />
         ) : (
           leftIcon
         )}

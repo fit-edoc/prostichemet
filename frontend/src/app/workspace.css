@@ -1,0 +1,339 @@
+/* Default workspace palette */
+:root, [data-theme="light"] {
+  --work-paper: #fff;
+  --work-canvas: #f5f5f3;
+  --work-ink: #151718;
+  --work-text: #3d4547;
+  --work-muted: #60696a;
+  --work-rule: #e6e7e2;
+  --work-accent: #b9e4e8;
+  --work-accent-ink: #15363a;
+  --work-action: #141719;
+  --work-action-ink: #fff;
+}
+
+[data-theme="dark"] {
+  --work-paper: #141516;
+  --work-canvas: #0a0b0d;
+  --work-ink: #f1f3f3;
+  --work-text: #d1d7d7;
+  --work-muted: #a5b0b0;
+  --work-rule: #292d2e;
+  --work-accent: #213d41;
+  --work-accent-ink: #c0eced;
+  --work-action: #b9e4e8;
+  --work-action-ink: #112225;
+  color-scheme: dark;
+}
+
+.workspace-ui {
+  background: var(--work-canvas);
+  color: var(--work-ink);
+  font-size: 15px;
+  letter-spacing: -0.012em;
+}
+
+.workspace-paper { background: var(--work-paper); }
+.workspace-canvas { background: var(--work-canvas); }
+.workspace-ink { color: var(--work-ink); }
+.workspace-text { color: var(--work-text); }
+.workspace-muted { color: var(--work-muted); }
+.workspace-rule { border-color: var(--work-rule); }
+.workspace-accent { background: var(--work-accent); color: var(--work-accent-ink); }
+.workspace-sidebar { background: var(--work-paper); }
+
+.choice-trigger, .choice-panel [role="option"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 40px;
+  padding: .55rem .8rem;
+  border-radius: .8rem;
+  text-align: left;
+  font-size: .875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.choice-trigger {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--work-ink);
+  background: var(--work-inset, var(--work-rule));
+  box-shadow: inset 0 1px 3px rgb(18 35 36 / 8%);
+}
+.choice-trigger.pl-8 { padding-left: 2rem; }
+.choice-trigger:disabled { opacity: .6; cursor: wait; }
+.choice-trigger[aria-expanded="true"] { background: var(--work-accent); color: var(--work-accent-ink); }
+.choice-panel {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 0;
+  height: auto;
+  z-index: 1000;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--work-paper);
+  color: var(--work-ink);
+  border-radius: 1.25rem;
+  padding: .4rem;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 13%), 0 16px 48px rgb(0 0 0 / 22%);
+}
+.choice-panel::backdrop { background: rgb(12 20 24 / 8%); pointer-events: none; }
+.brand-dashboard .overview-metric { box-shadow: var(--work-lift, 0 5px 18px rgb(0 0 0 / 24%)); }
+.choice-group { padding: .8rem .8rem .35rem; font-size: .78rem; font-weight: 600; color: var(--work-muted); }
+.choice-panel [role="option"]:is(:hover, [data-active="true"]) { background: var(--work-canvas); }
+.choice-panel [role="option"][aria-selected="true"] { background: var(--work-accent); color: var(--work-accent-ink); }
+
+.workspace-nav-button, .workspace-icon-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 40px;
+  padding: .55rem .75rem;
+  border-radius: 14px;
+  color: var(--work-muted);
+  font-size: .9rem;
+  text-align: left;
+  cursor: pointer;
+}
+.workspace-icon-button { justify-content: center; min-width: 40px; padding: .5rem; }
+.workspace-nav-button:hover, .workspace-icon-button:hover {
+  background: var(--work-canvas);
+  color: var(--work-ink);
+}
+.workspace-nav-button[aria-current="page"] {
+  background: var(--work-accent);
+  color: var(--work-accent-ink);
+  font-weight: 600;
+}
+
+.workspace-ui .lni { display: inline-flex; align-items: center; justify-content: center; font-size: 1em; }
+.workspace-ui .lni::before { font-family: 'Lineicons'; }
+.workspace-ui :is(.workspace-nav-button, .workspace-icon-button, .workspace-button, .crm-actions) .lni {
+  font-size: 1.125rem;
+}
+.workspace-ui .crm-actions button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: .75rem;
+}
+.workspace-ui .crm-actions button[title="Draft Email"] {
+  background: var(--work-accent);
+  color: var(--work-accent-ink);
+}
+.workspace-ui .crm-actions button:hover { filter: brightness(.92); }
+.email-drawer {
+  position: fixed;
+  inset: 0;
+  margin: auto 12px auto auto;
+  width: min(480px, 100vw - 24px);
+  height: calc(100dvh - 24px);
+  max-height: none;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  box-shadow: 0 12px 48px rgb(0 0 0 / .18);
+}
+.email-drawer::backdrop { background: rgb(8 14 16 / .22); }
+@media (prefers-reduced-motion: no-preference) {
+  .email-drawer[open] { animation: email-slide-in 320ms cubic-bezier(.2,.8,.25,1); }
+}
+@keyframes email-slide-in {
+  from { transform: translateX(calc(100% + 12px)); }
+  to { transform: translateX(0); }
+}
+.workspace-ui .email-drawer .workspace-button { border-radius: 2rem; }
+.workspace-ui .email-drawer footer .workspace-button[data-variant="secondary"] { background: var(--work-paper); }
+.workspace-ui .email-drawer .workspace-paper,
+.dashboard-shell div.workspace-paper.rounded-md {
+  border-radius: 1.5rem;
+  box-shadow: var(--work-lift, 0 4px 14px rgb(0 0 0 / .12));
+}
+.workspace-ui .workspace-button {
+  min-height: 38px;
+  border: 0;
+  border-radius: 8px;
+  background-image: none;
+  box-shadow: none;
+  font-size: .875rem;
+}
+.workspace-ui .workspace-button[data-variant="primary"] { background-color: var(--work-action); color: var(--work-action-ink); }
+.workspace-ui .workspace-button:is([data-variant="secondary"], [data-variant="outline"], [data-variant="ghost"]) {
+  background-color: var(--work-canvas);
+  color: var(--work-ink);
+}
+.workspace-ui .workspace-button:hover:not(:disabled) { filter: brightness(.94); }
+.workspace-ui :is(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid #5d989c;
+  outline-offset: 2px;
+}
+.workspace-ui :is(input, select, textarea) { accent-color: #5d989c; }
+.workspace-ui :is(input, textarea)::placeholder { color: var(--work-muted); opacity: .85; }
+.workspace-ui [class*="divide-zinc-"] > :not(:last-child) { border-color: var(--work-rule); }
+
+.workspace-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  font-size: .81rem;
+  font-weight: 600;
+  color: #152024;
+  background: var(--avatar, #b9e4e8);
+}
+.workspace-avatar-0 { --avatar: #bcb1fa; }
+.workspace-avatar-1 { --avatar: #8bddb8; }
+.workspace-avatar-2 { --avatar: #f6c678; }
+.workspace-avatar-3 { --avatar: #faa7bb; }
+.workspace-avatar-4 { --avatar: #93cff2; }
+.workspace-avatar-5 { --avatar: #e7a5f1; }
+.workspace-avatar-6 { --avatar: #90dfdf; }
+.workspace-avatar-7 { --avatar: #f3ac85; }
+
+.workspace-sidebar, .dashboard-shell .bento-card,
+.dashboard-shell .crm-toolbar,
+.dashboard-shell .workspace-table-scroll, .dashboard-shell details.workspace-paper {
+  box-shadow: 0 2px 5px rgb(0 0 0 / .035), 0 8px 26px rgb(0 0 0 / .04);
+}
+.dashboard-shell .bento-card { min-width: 0; padding: clamp(1.15rem, 2vw, 1.75rem); }
+.dashboard-shell :is(.workspace-table-scroll, details.workspace-paper) { border-radius: 1.5rem; }
+.dashboard-shell :is(.workspace-rule, .workspace-section, table tbody tr) { border-width: 0; }
+.dashboard-shell .workspace-button { border-radius: 2rem; }
+.dashboard-shell .workspace-button[data-variant="secondary"] { background: var(--work-paper); }
+.dashboard-shell main { container-type: inline-size; }
+.activity-grid {
+  display: grid;
+  min-width: 0;
+  max-width: 100%;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.activity-cell {
+  background: var(--work-rule);
+  border-radius: 3px;
+}
+.activity-grid .activity-cell { width: 100%; height: clamp(10px, 1.75cqi, 23px); }
+.activity-cell:is(span) { aspect-ratio: 1; }
+.activity-cell[data-level="1"] { background: #b9e4e8; }
+.activity-cell[data-level="2"] { background: #74c6ce; }
+.activity-cell[data-level="3"] { background: #3599a4; }
+.activity-cell[data-level="4"] { background: #136771; }
+@container (max-width: 540px) {
+  .activity-grid { gap: 2px; }
+  .activity-cell { border-radius: 2px; min-height: 10px; }
+}
+[data-theme="dark"] .workspace-ui {
+  --work-canvas: #080808;
+  --work-paper: #171717;
+  --work-rule: #303030;
+}
+.workspace-ui .workspace-hover:hover { background-color: var(--work-canvas); color: var(--work-ink); }
+.workspace-ui :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  min-height: 40px;
+  background-color: var(--work-canvas);
+  border-color: transparent;
+}
+.workspace-ui table th { white-space: nowrap; }
+.workspace-ui table td { line-height: 1.45; }
+.workspace-ui .workspace-section { border-top: 1px solid var(--work-rule); }
+.workspace-ui .workspace-table-scroll { overflow-x: auto; }
+.workspace-ui .workspace-table-scroll table { min-width: 920px; }
+.workspace-ui .workspace-icon-button:disabled { opacity: .55; cursor: not-allowed; }
+.workspace-ui .workspace-preview {
+  background:
+    radial-gradient(ellipse at 95% 0%, color-mix(in srgb, var(--work-accent), transparent 30%), transparent 56%),
+    var(--work-canvas);
+}
+
+:root:not([data-theme="dark"]) .workspace-ui {
+  --work-muted: #525c5f;
+  --work-rule: #dfe2df;
+  --work-inset: #eceeeb;
+  --work-lift: 0 2px 5px rgb(24 32 32 / 6%), 0 8px 24px rgb(24 32 32 / 5%);
+  color-scheme: light;
+}
+
+:root:not([data-theme="dark"]) .dashboard-shell {
+  & :is(.bento-card, .crm-toolbar, .workspace-table-scroll, details.workspace-paper, div.workspace-paper.rounded-md) {
+    box-shadow: var(--work-lift);
+    border-radius: 1.5rem;
+  }
+
+  & :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+    background-color: var(--work-inset);
+    color: var(--work-ink);
+    box-shadow: inset 0 1px 3px rgb(18 35 36 / 8%);
+  }
+
+  & :is(input, textarea)::placeholder { opacity: 1; }
+  & :is(input, textarea, select):focus-visible {
+    background-color: var(--work-paper);
+    outline: 2px solid #357780;
+  }
+
+  & div.workspace-canvas :is(input, textarea, select) {
+    background-color: var(--work-paper);
+    box-shadow: 0 2px 6px rgb(18 35 36 / 10%);
+  }
+
+  & .workspace-paper .workspace-button:where(:not(.crm-danger)):is([data-variant="secondary"], [data-variant="ghost"], [data-variant="outline"]),
+  & .bento-card .workspace-canvas,
+  & .crm-actions button,
+  & table thead.workspace-canvas {
+    background-color: var(--work-inset);
+    color: var(--work-ink);
+  }
+
+  & .workspace-table-scroll tbody tr:nth-child(even) { background: var(--work-canvas); }
+  & .workspace-table-scroll tbody tr:hover { background: #e6f4f5; }
+  & .workspace-table-scroll select { border-radius: .75rem; font-weight: 600; }
+  & .crm-actions button:hover { background: var(--work-accent); }
+  & .crm-toolbar .crm-danger,
+  & .crm-actions button[title="Delete Lead"]:hover {
+    background: #fbe9e6;
+    color: #972f26;
+  }
+  & .crm-toolbar .crm-danger:hover { background: #f6d9d4; }
+  & details.workspace-paper summary { padding-block: .35rem; }
+  & details.workspace-paper form label { font-size: .9rem; font-weight: 500; }
+  & details.workspace-paper form :is(input, textarea, select) {
+    display: block;
+    margin-top: .4rem;
+    font-weight: 400;
+  }
+}
+
+.alpine-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #bfdfea;
+}
+.alpine-frame::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  background: url("/alpine-lake.jpg") center 48% / cover;
+  filter: blur(7px) saturate(1.85);
+}
+.brand-login { color-scheme: light; line-height: 1.25; }
+.brand-dashboard { font-synthesis: none; line-height: 1.25; }
+.brand-dashboard :is(h1, h2, h3, h4, button, p, a, label, span, th) { font-weight: 400; }
+.brand-dashboard .workspace-nav-button { min-height: 46px; font-size: 15px; }
+.brand-dashboard .workspace-nav-button[aria-current="page"] { font-weight: 400; }
+.brand-dashboard .dashboard-shell main > div { max-width: 80rem; margin-inline: auto; }
+.brand-dashboard .dashboard-shell > header h1 { letter-spacing: -.045em; font-size: 1.85rem; }
+.brand-dashboard .workspace-button[data-variant="primary"] {
+  box-shadow: inset 0 2px 2px #ffffff38, inset 0 -3px 4px #0002, 0 4px 12px #0002;
+}
+[data-theme="dark"] .brand-dashboard .alpine-frame::before { filter: blur(7px) brightness(.56); }

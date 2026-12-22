@@ -22,6 +22,7 @@ const uiSlice = createSlice({
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       if (typeof document !== 'undefined') {
         document.documentElement.setAttribute('data-theme', state.theme);
+        localStorage.setItem('prospail-theme', state.theme);
       }
     },
     setTheme: (state, action: PayloadAction<'light' | 'dark'>) => {
