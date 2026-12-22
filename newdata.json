@@ -1,0 +1,339 @@
+{
+  "testedAt": "2026-12-17T17:42:21.363Z",
+  "profile": {
+    "companyName": "MeraProfit",
+    "websiteUrl": "https://www.meraprofit.com/",
+    "region": "India",
+    "valueProposition": "Bookkeeping, taxation, company formation and business compliance services."
+  },
+  "mode": "public",
+  "storage": "JSON export",
+  "crmWrites": 0,
+  "runs": [
+    {
+      "industries": [
+        "Logistics",
+        "Manufacturing"
+      ],
+      "research": {
+        "status": "partial",
+        "provider": "public",
+        "candidates": 7,
+        "qualifiedCompanies": 1,
+        "mailboxVerified": 0,
+        "counts": {
+          "proposed": 7,
+          "crawlAttempted": 7,
+          "crawled": 4,
+          "passed": 1,
+          "selectedForSave": 1,
+          "saved": 1
+        },
+        "rejected": {
+          "crawl_unavailable": 3,
+          "territory_unconfirmed": 2,
+          "company_unconfirmed": 1
+        },
+        "cache_hit": false,
+        "segments": [
+          {
+            "key": "995be80a59ff65d3dcbe5198de0d560e3f013a19c9f3a91d5ca9e7433ee6b443",
+            "name": "Logistics",
+            "proposed": 5,
+            "crawled": 2,
+            "passed": 1,
+            "saved": 1,
+            "rejected": {
+              "crawl_unavailable": 3,
+              "territory_unconfirmed": 1
+            }
+          },
+          {
+            "key": "c16080b6a85e72d95ac261e398c46541a30064113550ec4b7ce5416d2e928966",
+            "name": "Manufacturing",
+            "proposed": 2,
+            "crawled": 2,
+            "passed": 0,
+            "saved": 0,
+            "rejected": {
+              "territory_unconfirmed": 1,
+              "company_unconfirmed": 1
+            }
+          }
+        ],
+        "requests_used": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "crawls": [
+        {
+          "url": "https://www.shipyaari.com/",
+          "status": "skipped",
+          "reason": "public_fetch_failed",
+          "company": null,
+          "location": null
+        },
+        {
+          "url": "http://www.golorry.com/",
+          "status": "skipped",
+          "reason": "unsupported_response",
+          "company": null,
+          "location": null
+        },
+        {
+          "url": "https://www.wareiq.com/",
+          "status": "skipped",
+          "reason": "robots_forbidden",
+          "company": null,
+          "location": null
+        },
+        {
+          "url": "https://www.ithinklogistics.com/",
+          "status": "fetched",
+          "reason": null,
+          "company": "iThinkLogistics",
+          "location": "Mumbai, Maharashtra, IN"
+        },
+        {
+          "url": "https://www.shiprocket.in/",
+          "status": "fetched",
+          "reason": null,
+          "company": "Shiprocket",
+          "location": null
+        },
+        {
+          "url": "https://www.zetwerk.com/",
+          "status": "fetched",
+          "reason": null,
+          "company": "Zetwerk",
+          "location": null
+        },
+        {
+          "url": "https://karkhana.io/",
+          "status": "fetched",
+          "reason": null,
+          "company": "Karkhana",
+          "location": "Bengaluru, Karnataka, IN"
+        }
+      ]
+    },
+    {
+      "industries": [
+        "Software",
+        "Fintech"
+      ],
+      "research": {
+        "status": "empty",
+        "provider": "public",
+        "candidates": 4,
+        "qualifiedCompanies": 0,
+        "mailboxVerified": 0,
+        "counts": {
+          "proposed": 4,
+          "crawlAttempted": 4,
+          "crawled": 3,
+          "passed": 0,
+          "selectedForSave": 0,
+          "saved": 0
+        },
+        "rejected": {
+          "crawl_unavailable": 1,
+          "company_unconfirmed": 1,
+          "territory_unconfirmed": 2
+        },
+        "cache_hit": false,
+        "segments": [
+          {
+            "key": "403495278ea9488873ef679643caa385d806ca361118881b60c241fd8949747f",
+            "name": "Software",
+            "proposed": 2,
+            "crawled": 2,
+            "passed": 0,
+            "saved": 0,
+            "rejected": {
+              "territory_unconfirmed": 2
+            }
+          },
+          {
+            "key": "1b82dbd99be506b09d5baf5b3605b94ef0afbfc2503a24e859d4f2e37ac2beab",
+            "name": "Fintech",
+            "proposed": 2,
+            "crawled": 1,
+            "passed": 0,
+            "saved": 0,
+            "rejected": {
+              "crawl_unavailable": 1,
+              "company_unconfirmed": 1
+            }
+          }
+        ],
+        "requests_used": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "crawls": [
+        {
+          "url": "https://razorpay.com/",
+          "status": "skipped",
+          "reason": "public_fetch_failed",
+          "company": null,
+          "location": null
+        },
+        {
+          "url": "https://www.cashfree.com/",
+          "status": "fetched",
+          "reason": null,
+          "company": "Cashfree",
+          "location": "Bengaluru, Karnataka, IN"
+        },
+        {
+          "url": "https://www.suprsend.com/",
+          "status": "fetched",
+          "reason": null,
+          "company": "SuprSend",
+          "location": "Lewes, Delaware, United States"
+        },
+        {
+          "url": "https://www.zoho.com/",
+          "status": "fetched",
+          "reason": null,
+          "company": "Zoho",
+          "location": null
+        }
+      ]
+    },
+    {
+      "industries": [
+        "Ecommerce",
+        "Healthcare"
+      ],
+      "research": {
+        "status": "empty",
+        "provider": "public",
+        "candidates": 3,
+        "qualifiedCompanies": 0,
+        "mailboxVerified": 0,
+        "counts": {
+          "proposed": 3,
+          "crawlAttempted": 3,
+          "crawled": 2,
+          "passed": 0,
+          "selectedForSave": 0,
+          "saved": 0
+        },
+        "rejected": {
+          "crawl_unavailable": 1,
+          "company_unconfirmed": 1,
+          "territory_unconfirmed": 1
+        },
+        "cache_hit": false,
+        "segments": [
+          {
+            "key": "24aeecb1880c0192e4f1d74c7216078ac8a5e6d382af5b48a31556ef443d36e5",
+            "name": "Ecommerce",
+            "proposed": 2,
+            "crawled": 1,
+            "passed": 0,
+            "saved": 0,
+            "rejected": {
+              "crawl_unavailable": 1,
+              "territory_unconfirmed": 1
+            }
+          },
+          {
+            "key": "947f69dc911820c60ef71b92fd2721aa31d9cdce38daf21f197d57768f991500",
+            "name": "Healthcare",
+            "proposed": 1,
+            "crawled": 1,
+            "passed": 0,
+            "saved": 0,
+            "rejected": {
+              "company_unconfirmed": 1
+            }
+          }
+        ],
+        "requests_used": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "crawls": [
+        {
+          "url": "https://www.meesho.com/",
+          "status": "skipped",
+          "reason": "robots_forbidden",
+          "company": null,
+          "location": null
+        },
+        {
+          "url": "https://www.1mg.com/",
+          "status": "fetched",
+          "reason": null,
+          "company": "1mg",
+          "location": "Gurugram, Haryana, IN"
+        },
+        {
+          "url": "https://www.nykaa.com/",
+          "status": "fetched",
+          "reason": null,
+          "company": "Nykaa",
+          "location": null
+        }
+      ]
+    }
+  ],
+  "leads": [
+    {
+      "companyName": "iThinkLogistics",
+      "websiteLink": "https://www.ithinklogistics.com/",
+      "domain": "ithinklogistics.com",
+      "location": "Mumbai, Maharashtra, IN",
+      "industry": "Logistics",
+      "contactName": null,
+      "contactTitle": null,
+      "contactEmail": null,
+      "emailVerified": null,
+      "crawledAt": "2026-12-17T17:42:28.405Z",
+      "contentHash": "a91b027aa2767ac4f56fe8f2f7affb5964d980c0a370076e2bbb41a96b5dd613",
+      "signals": [],
+      "signalDetails": [],
+      "evidence": {
+        "discovery": {
+          "url": "https://www.ithinklogistics.com/about"
+        },
+        "company": {
+          "url": "https://www.ithinklogistics.com/",
+          "name": "iThinkLogistics"
+        },
+        "territory": {
+          "url": "https://www.ithinklogistics.com/",
+          "location": "Mumbai, Maharashtra, IN"
+        },
+        "industry": {
+          "url": "https://www.ithinklogistics.com/",
+          "quote": "Let us look after your logistics Sell, ship, and track with ease by choosing multiple courier partners"
+        },
+        "role": null,
+        "contact": null,
+        "verification": {
+          "mailbox": "unavailable"
+        }
+      },
+      "fitScore": 58,
+      "fitReasons": [
+        "Industry matched (+30)",
+        "Region matched (+20)",
+        "Homepage similarity: 32% (+8)"
+      ],
+      "segmentKey": "995be80a59ff65d3dcbe5198de0d560e3f013a19c9f3a91d5ca9e7433ee6b443",
+      "score": 58,
+      "source": "public"
+    }
+  ],
+  "totals": {
+    "proposed": 14,
+    "crawled": 9,
+    "passed": 1,
+    "saved": 1
+  },
+  "aiRequests": 0
+}

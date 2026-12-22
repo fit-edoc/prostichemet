@@ -1,75 +1,38 @@
-"use client";
-
-import * as React from "react";
+import { WorkspaceLink } from "../landing/WorkspaceLink";
+import { Mesh } from "../landing/Mesh";
 import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/ssr";
 import { PixelLogo } from "./PixelLogo";
 
 export function Footer() {
   return (
-    <footer className="w-full border-t border-white/[0.06] py-16 md:py-24 px-[3%] bg-[#0A0B0D]">
-      <div className="max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-start md:items-end justify-between gap-12">
-        {/* LEFT: Navigation Links & Legal */}
-        <div className="flex flex-col gap-8">
-          {/* Main Navigation Links */}
-          <div className="flex flex-wrap items-center gap-6 sm:gap-8 text-sm text-[#EDEFF0]/75 font-normal">
-            <a
-              href="#pipeline"
-              className="hover:text-[#FFFFFF] transition-colors focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
-            >
-              Pipeline
-            </a>
-            <a
-              href="#dashboard"
-              className="hover:text-[#FFFFFF] transition-colors focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
-            >
-              System
-            </a>
-            <a
-              href="#faq"
-              className="hover:text-[#FFFFFF] transition-colors focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
-            >
-              Inquiries
-            </a>
-            <Link
-              href="/login"
-              className="hover:text-[#FFFFFF] transition-colors focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
-            >
-              Sign in
-            </Link>
-          </div>
-
-          {/* Copyright & Legal Links */}
-          <div className="flex flex-wrap items-center gap-6 text-xs text-[#EDEFF0]/50 font-normal">
-            <span>© 2026 Prospail. All rights reserved.</span>
-            <Link
-              href="/terms"
-              className="hover:text-[#FFFFFF] transition-colors focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
-            >
-              Terms
-            </Link>
-            <Link
-              href="/privacy"
-              className="hover:text-[#FFFFFF] transition-colors focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
-            >
-              Privacy
-            </Link>
-          </div>
+    <footer id="cta" className="mx-auto max-w-6xl overflow-hidden px-4">
+      <div className="home-closing relative isolate -mb-3 overflow-hidden rounded-[32px] bg-[#d8f4fa] px-6 py-8 sm:px-12">
+        <Mesh />
+        <div className="flex flex-col items-center gap-7 py-14 text-center sm:py-20">
+          <h2 className="text-4xl tracking-[-.05em] sm:text-6xl">
+            Who could use<br />what you sell?
+          </h2>
+          <WorkspaceLink className="home-button">
+            <ArrowRight weight="bold" size={17} />
+          </WorkspaceLink>
         </div>
-
-        {/* RIGHT: Large Logo with Product Name */}
-        <div className="flex flex-col items-start md:items-end gap-3 text-left md:text-right">
-          <Link
-            href="/"
-            className="flex items-center gap-4 group focus-visible:ring-2 focus-visible:ring-[#B9E4E8] focus-visible:outline-none rounded"
-          >
-            <PixelLogo size={52} roundedRadius={12} />
-            <span className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-[#FFFFFF]">
-              Prospail
-            </span>
+        <div className="flex flex-wrap items-center justify-between gap-6 text-sm text-[#192329]">
+          <Link href="/" className="flex items-center gap-2 text-xl text-black">
+            <PixelLogo size={32} />Prospail
           </Link>
-          <p className="text-xs sm:text-sm text-[#EDEFF0]/60 font-normal max-w-xs">
-            Autonomous pipeline with human approval.
-          </p>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-3">
+            <a href="#dashboard">Preview</a>
+            <a href="#pipeline">Pipeline</a>
+            <a href="#scoring">Scoring</a>
+            <a href="#faq">FAQ</a>
+            <WorkspaceLink />
+          </nav>
+          <div className="flex flex-wrap gap-4">
+            <Link href="/terms">Terms</Link>
+            <Link href="/privacy">Privacy</Link>
+            <span>© {new Date().getFullYear()} Prospail</span>
+          </div>
         </div>
       </div>
     </footer>

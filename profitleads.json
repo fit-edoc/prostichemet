@@ -1,0 +1,125 @@
+{
+  "testedAt": "2026-12-10T16:56:50.758Z",
+  "companyUrl": "https://www.meraprofit.com/",
+  "companyProfile": {
+    "companyName": "MeraProfit",
+    "region": "India; IN",
+    "valueProposition": "Company formation, bookkeeping, tax filing and compliance services for Indian businesses.",
+    "sourceUrl": "https://www.meraprofit.com/about-us"
+  },
+  "icp": {
+    "id": 4201,
+    "title": "Indian logistics businesses",
+    "targetIndustries": [
+      "Logistics"
+    ],
+    "targetRoles": [
+      "Founder",
+      "CFO"
+    ]
+  },
+  "discoveryMode": "public_domain_seeds",
+  "storage": "profitleads.json only",
+  "crmWrites": 0,
+  "assumptions": [
+    "Indian logistics is the test ICP segment.",
+    "The test explicitly accepts IN as an Indian country code.",
+    "Google sign-in, database lookups, CRM writes, live RAG retrieval and the AI discovery provider are outside this isolated run."
+  ],
+  "checks": {
+    "companySite": {
+      "status": "fetched",
+      "title": "MeraProfit"
+    },
+    "frontendClientToBackend": "passed",
+    "missingIcpHandling": "passed",
+    "liveDiscoveryProviderProbe": {
+      "status": "blocked",
+      "gemini": {
+        "httpStatus": 429,
+        "code": "RESEARCH_QUOTA_EXCEEDED"
+      },
+      "openai": {
+        "httpStatus": 429,
+        "code": "RESEARCH_QUOTA_EXCEEDED"
+      },
+      "input": "Public MeraProfit business description only"
+    },
+    "backendTests": {
+      "status": "passed",
+      "count": 11
+    },
+    "frontendTypeCheck": "passed",
+    "browserUi": "not exercised"
+  },
+  "leads": [
+    {
+      "companyName": "iThinkLogistics",
+      "websiteLink": "https://www.ithinklogistics.com/",
+      "domain": "ithinklogistics.com",
+      "location": "Mumbai, Maharashtra, IN",
+      "industry": "Logistics",
+      "contactName": null,
+      "contactTitle": null,
+      "contactEmail": null,
+      "emailVerified": null,
+      "crawledAt": "2026-12-10T16:57:04.239Z",
+      "contentHash": "b5814d53a9daada995f34b286d78479cbfdca36b814033cee11dad472117004a",
+      "signals": [],
+      "signalDetails": [],
+      "evidence": {
+        "company": {
+          "url": "https://www.ithinklogistics.com/",
+          "name": "iThinkLogistics"
+        },
+        "territory": {
+          "url": "https://www.ithinklogistics.com/",
+          "location": "Mumbai, Maharashtra, IN"
+        },
+        "industry": {
+          "url": "https://www.ithinklogistics.com/",
+          "quote": "iThink Logistics shipping solutions are designed to help"
+        },
+        "role": null,
+        "contact": null,
+        "verification": {
+          "mailbox": "unavailable"
+        }
+      },
+      "source": "public_domain_seeds"
+    }
+  ],
+  "crawls": [
+    {
+      "url": "https://www.shipyaari.com/",
+      "status": "skipped",
+      "reason": "public_fetch_failed"
+    },
+    {
+      "url": "https://www.ithinklogistics.com/",
+      "status": "fetched",
+      "extractedCompany": "iThinkLogistics",
+      "extractedLocation": "Mumbai, Maharashtra, IN"
+    }
+  ],
+  "run": {
+    "status": "partial",
+    "provider": "public_domain_seeds",
+    "candidates": 2,
+    "qualifiedCompanies": 1,
+    "mailboxVerified": 0,
+    "counts": {
+      "proposed": 2,
+      "crawlAttempted": 2,
+      "crawled": 1,
+      "passed": 1,
+      "selectedForSave": 1,
+      "saved": 1
+    },
+    "rejected": {
+      "crawl_unavailable": 1
+    }
+  },
+  "exportedLeadCount": 1,
+  "note": "Saved in the research counters refers to the in-memory export sink in this test. No CRM or research-run rows were created."
+}

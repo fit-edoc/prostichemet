@@ -1,0 +1,892 @@
+{
+  "business": "MeraProfit",
+  "country": "India",
+  "asOf": "2026-12-17T18:01:45.564Z",
+  "publicationWindow": {
+    "from": "2026-11-18",
+    "to": "2026-12-17",
+    "inclusive": true
+  },
+  "llmRequests": 0,
+  "inputTokens": 0,
+  "outputTokens": 0,
+  "crmWrites": 0,
+  "publicSourceDataRequests": 4,
+  "sources": [
+    {
+      "source": "World Bank Procurement Notices",
+      "fetched": 60,
+      "recent": 33,
+      "retained": 30,
+      "clearNeed": 0,
+      "reachable": 22,
+      "errors": [],
+      "uniqueFetched": 59,
+      "httpStatuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "source": "TED Search API",
+      "fetched": 0,
+      "recent": 0,
+      "retained": 0,
+      "clearNeed": 0,
+      "reachable": 0,
+      "errors": [],
+      "httpStatuses": [
+        200
+      ]
+    },
+    {
+      "source": "Greenhouse / Razorpay",
+      "fetched": 25,
+      "recent": 14,
+      "retained": 13,
+      "clearNeed": 0,
+      "reachable": 0,
+      "errors": [],
+      "recentInIndia": 13,
+      "httpStatuses": [
+        200
+      ]
+    },
+    {
+      "source": "GDELT DOC API",
+      "fetched": 0,
+      "recent": 0,
+      "retained": 0,
+      "clearNeed": 0,
+      "reachable": 0,
+      "errors": [
+        "robots.txt: curl (28), connection timed out after 12015 milliseconds (HTTP 000). No data query sent."
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "OP00487823",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487823",
+      "date": "2026-12-16",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Consultancy Services for “Construction Supervision and Quality Assurance of Works and Review of Design & Drawing” For the Construction of Additional Spillway of Hirakud Dam, on Left of Gandhi Hillock, Burla, Odisha, India",
+      "companyOrPerson": "Odisha WRD",
+      "buyerProject": "Second Dam Rehabilitation and Improvement Project",
+      "noticeType": "Request for Expression of Interest",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "rao_ksrinivas@yahoo.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00482532",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00482532",
+      "date": "2026-11-19",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Proposal for Appointment of Chartered Accountancy Firm for Package 2 Assignment under Direct Selection",
+      "companyOrPerson": null,
+      "buyerProject": "State of Maharashtra's Agribusiness and Rural Transformation Project",
+      "noticeType": "Contract Award",
+      "contactRoute": null,
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Internal audit contract already awarded by direct selection. No open request to respond to.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00482326",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00482326",
+      "date": "2026-11-18",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "WHO STEP-wise approach to NCD risk factor surveillance (STEPS) Survey for NCD (round 1)",
+      "companyOrPerson": "Department of Health and Family Welfare, West Bengal",
+      "buyerProject": "West Bengal Health System Reform Program Operation",
+      "noticeType": "Request for Expression of Interest",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "wb.healthcare.reforms@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00482342",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00482342",
+      "date": "2026-11-18",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Knowledge Attitude and Practice (KAP) Assessment – linked to Social and Behavior Change Communication (SBCC)",
+      "companyOrPerson": "Department of Health and Family Welfare, West Bengal",
+      "buyerProject": "West Bengal Health System Reform Program Operation",
+      "noticeType": "Request for Expression of Interest",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "wb.healthcare.reforms@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487842",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487842",
+      "date": "2026-12-16",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Excavation of Keliapathar 21 WDS, Keliapathar 403 WDS & Keliapathar 582 WDS Scheme under Ranibandh block in the district of Bankura under WBADMI Project Phase-II",
+      "companyOrPerson": "SPMU, WBADMIP",
+      "buyerProject": "West Bengal Accelerated Development of Minor Irrigation Project - Phase II",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "wbadmipbankura@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487871",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487871",
+      "date": "2026-12-16",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Excavation of Shushunigeria 96 WDS, Shushunigeria 204/432 WDS, Shushunigeria 203 WDS & Shushunigeria 265 WDS Scheme under Ranibandh block in the district of Bankura under WBADMI Project Phase-II",
+      "companyOrPerson": "SPMU, WBADMIP",
+      "buyerProject": "West Bengal Accelerated Development of Minor Irrigation Project - Phase II",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "pdwbadmip@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487867",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487867",
+      "date": "2026-12-16",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Excavation of Chilagara 189 WDS, Chilagara 685 WDS, Rajakata 1654 WDS, Rajakata 960 WDS, Rajakata 316 WDS, Rajakata 1955 WDS & Rajakata 55 WDS Scheme under Ranibandh block in the district of Bankura under WBADMI Project Phase-II",
+      "companyOrPerson": "SPMU, WBADMIP",
+      "buyerProject": "West Bengal Accelerated Development of Minor Irrigation Project - Phase II",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "pdwbadmip@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487834",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487834",
+      "date": "2026-12-16",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Excavation of Garpahar 220 WDS, Garpahar 248 WDS, Ghatushol 157 WDS, Kuchaipal 392 WDS & Raspal 953 WDS Scheme under Raipur block in the district of Bankura under WBADMI Project Phase-II",
+      "companyOrPerson": "DPMU - Bankura",
+      "buyerProject": "West Bengal Accelerated Development of Minor Irrigation Project - Phase II",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "pdwbadmip@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487813",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487813",
+      "date": "2026-12-16",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "UJS Didihat- Munsyari Water supply Scheme (Hokara, Rumidor Didihat)",
+      "companyOrPerson": null,
+      "buyerProject": "Uttarakhand Disaster Preparedness and Resilience Project",
+      "noticeType": "Contract Award",
+      "contactRoute": null,
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487839",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487839",
+      "date": "2026-12-16",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Excavation of Benkakocha 574 WDS, Benkakocha 197 WDS, Bethuala 271WDS, Bethuala 326/896 WDS, Budhkhila 840 WDS, Budhkhila 196/1054 WDS & Budhkhila 867 WDS Scheme under Ranibandh block in the district of Bankura under WBADMI Project Phase-II",
+      "companyOrPerson": "SPMU, WBADMIP",
+      "buyerProject": "West Bengal Accelerated Development of Minor Irrigation Project - Phase II",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "pdwbadmip@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487846",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487846",
+      "date": "2026-12-16",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Excavation of Komo 315 WDS, Komo 2402 WDS & Chilagara 563 WDS Scheme under Ranibandh block in the district of Bankura under WBADMI Project Phase-II",
+      "companyOrPerson": "SPMU, WBADMIP",
+      "buyerProject": "West Bengal Accelerated Development of Minor Irrigation Project - Phase II",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "wbadmipbankura@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487571",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487571",
+      "date": "2026-12-15",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Purchase of Computers for 36 Sub Division OSC in 15 Districts",
+      "companyOrPerson": "Commissionerate for Welfare of the Differently Abled.",
+      "buyerProject": "RIGHTS: Inclusion, Accessibility and Opportunities for Persons with Disabilities in Tamil Nadu",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "tnpwdrights@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487586",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487586",
+      "date": "2026-12-15",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Construction of Fire Fighting Tank for RRF",
+      "companyOrPerson": "ULB KOZ KOYILANDY",
+      "buyerProject": "Kerala Solid Waste Management Project",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "piukswmp.koyilandy@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487521",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487521",
+      "date": "2026-12-15",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Consulting Services for: Selection of Project Management Consultant in DoT under World Bank supported ‘Maharashtra Strengthening Institutional Capabilities in Districts for Enabling Growth - MahaSTRIDE Operation’",
+      "companyOrPerson": "Directorate of Tourism",
+      "buyerProject": "Maharashtra Strengthening Institutional Capabilities in Districts for Enabling Growth Operation",
+      "noticeType": "Request for Expression of Interest",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "jointdirector@maharashtratourism.gov.in"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487581",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487581",
+      "date": "2026-12-15",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Engagement of a Cloud Service Provider for Management, Maintenance and Operational Support of the Social Protection Delivery System (SPDS) Cloud Infrastructure.",
+      "companyOrPerson": "Commissionerate for Welfare of the Differently Abled.",
+      "buyerProject": "RIGHTS: Inclusion, Accessibility and Opportunities for Persons with Disabilities in Tamil Nadu",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "tnpwdrights@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487591",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487591",
+      "date": "2026-12-15",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Construction of Fire fighting tank for MCF",
+      "companyOrPerson": "ULB KOZ KOYILANDY",
+      "buyerProject": "Kerala Solid Waste Management Project",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "piukswmp.koyilandy@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487596",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487596",
+      "date": "2026-12-15",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Fire Fighting System for RRF",
+      "companyOrPerson": "ULB KOZ KOYILANDY",
+      "buyerProject": "Kerala Solid Waste Management Project",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "piukswmp.koyilandy@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487493",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487493",
+      "date": "2026-12-15",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Procurement of 4W Truck for primary trasportation of NBDW material",
+      "companyOrPerson": "ULB EKM MUVATTUPUZHA",
+      "buyerProject": "Kerala Solid Waste Management Project",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "piukswmp.muvattupuzha@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487484",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487484",
+      "date": "2026-12-15",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Procurement of 3W auto for primary transportation of NBDW material.",
+      "companyOrPerson": "ULB EKM MUVATTUPUZHA",
+      "buyerProject": "Kerala Solid Waste Management Project",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "piukswmp.muvattupuzha@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487396",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487396",
+      "date": "2026-12-14",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Construction of MCF at Melayivalappu – Extension Work, Ward 28, Nallur, Feroke Municipality",
+      "companyOrPerson": "ULB KOZ FEROKE",
+      "buyerProject": "Kerala Solid Waste Management Project",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "avinash4civil@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00487394",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487394",
+      "date": "2026-12-14",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Renovation of office-cum-storage facility at Melayivalappu MCF, Ward 28, Nallur, Feroke Municipality",
+      "companyOrPerson": "ULB KOZ FEROKE",
+      "buyerProject": "Kerala Solid Waste Management Project",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "piukswmp.feroke@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00479206",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479206",
+      "date": "2026-12-11",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Rehabilitation of Approach Road and Improvement of Basic Facilities at Janauri Dam (Package -2), District Hoshiarpur, Punjab under Dam Rehabilitation and Improvement Project (DRIP-II).",
+      "companyOrPerson": "Punjab Water Resources Division",
+      "buyerProject": "Second Dam Rehabilitation and Improvement Project",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "pdspmu@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00486934",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486934",
+      "date": "2026-12-11",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "UJS North- Restoration of Damaged Purkul Water Supply Scheme Due to natural calamity on dated 16-09-2025 in Rajpur Road under north division",
+      "companyOrPerson": null,
+      "buyerProject": "Uttarakhand Disaster Preparedness and Resilience Project",
+      "noticeType": "Contract Award",
+      "contactRoute": null,
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00486911",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486911",
+      "date": "2026-12-11",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "UJS NORTH- REPAIRING, REALIGNMENT OF NEW LINE DAMAGED AT SHIKHAR FALL, MASSI FALL AND DIFFERENT PLACES OF RAJPUR ZONE DUE TO NATURAL CALAMITY ON 16-09-2025, UNDER NORTH DIVISION. DEHRADUN",
+      "companyOrPerson": null,
+      "buyerProject": "Uttarakhand Disaster Preparedness and Resilience Project",
+      "noticeType": "Contract Award",
+      "contactRoute": null,
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00486992",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486992",
+      "date": "2026-12-11",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "UJS MD-Sahaspur Water Supply Scheme (Bhagwanpur Maldung Part-5 Bhauwala Swajal Part-5, Bhitarli, Gujrara Karanapur, Harnaul Rikholi, Vidholi, Vikasnagar Badwa, Vikasnagar Dhalani)",
+      "companyOrPerson": null,
+      "buyerProject": "Uttarakhand Disaster Preparedness and Resilience Project",
+      "noticeType": "Contract Award",
+      "contactRoute": null,
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00400595",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00400595",
+      "date": "2026-12-11",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Rehabilitation, Improvement, and Basic Facilities at Dholbaha Dam, District Hoshiarpur, Punjab under Dam Rehabilitation and Improvement Project (DRIP).",
+      "companyOrPerson": "Punjab Water Resources Division",
+      "buyerProject": "Second Dam Rehabilitation and Improvement Project",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "pdspmu@gmail.com"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00486724",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486724",
+      "date": "2026-12-10",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "UJS MD- Badowala Maldung (Part-5) Water Supply Scheme",
+      "companyOrPerson": null,
+      "buyerProject": "Uttarakhand Disaster Preparedness and Resilience Project",
+      "noticeType": "Contract Award",
+      "contactRoute": null,
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00486649",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486649",
+      "date": "2026-12-10",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Engagement of the National Cooperative Development Corporation (NCDC) under the Strengthening of Fisheries Cooperatives, covering 2349 Nos. cooperatives.",
+      "companyOrPerson": null,
+      "buyerProject": "Fisheries Sector Prosperity Project",
+      "noticeType": "Contract Award",
+      "contactRoute": null,
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00486670",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486670",
+      "date": "2026-12-10",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "Engagement of the Small Farmers Agri-Business Consortium (SFAC) under the Strengthening of Fisheries Cooperatives, covering 1651 Nos cooperatives",
+      "companyOrPerson": null,
+      "buyerProject": "Fisheries Sector Prosperity Project",
+      "noticeType": "Contract Award",
+      "contactRoute": null,
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "OP00486442",
+      "source": "World Bank Procurement Notices",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486442",
+      "date": "2026-12-09",
+      "dateType": "source publication date",
+      "country": "India",
+      "text": "ACTIVITY 117 (BANGANA) Link Road to Village Kotla Harizan Basti from U.A.M. Road (SH: Providing & Laying 25mm Thick Bituminous Concrete in Km 0/000 to 0/780)",
+      "companyOrPerson": "Public Works Deptt.",
+      "buyerProject": "Resilient Action for Development and Disaster Recovery Himachal Pradesh",
+      "noticeType": "Invitation for Bids",
+      "contactRoute": {
+        "type": "procurement contact email",
+        "value": "eeworks-shi-hp@gov.in"
+      },
+      "clearNeed": false,
+      "reachable": true,
+      "reviewReason": "Notice does not establish an open need for MeraProfit services.",
+      "wouldContact": null
+    },
+    {
+      "id": "4754926005",
+      "source": "Greenhouse / Razorpay",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4754926005",
+      "date": "2026-11-18",
+      "dateType": "first published date",
+      "country": "India",
+      "location": "Bengaluru",
+      "text": "Communication Designer",
+      "companyOrPerson": "Razorpay Software Private Limited",
+      "contactRoute": {
+        "type": "job application only",
+        "value": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4754926005"
+      },
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Other active role. No relevant buying signal.",
+      "wouldContact": null
+    },
+    {
+      "id": "4765352005",
+      "source": "Greenhouse / Razorpay",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4765352005",
+      "date": "2026-12-17",
+      "dateType": "first published date",
+      "country": "India",
+      "location": "Bengaluru",
+      "text": "Executive, Finance",
+      "companyOrPerson": "Razorpay Software Private Limited",
+      "contactRoute": {
+        "type": "job application only",
+        "value": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4765352005"
+      },
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Relevant hiring signal. No invitation to engage an external provider.",
+      "wouldContact": null
+    },
+    {
+      "id": "4761661005",
+      "source": "Greenhouse / Razorpay",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4761661005",
+      "date": "2026-12-08",
+      "dateType": "first published date",
+      "country": "India",
+      "location": "Bengaluru",
+      "text": "Executive, Group Compliance",
+      "companyOrPerson": "Razorpay Software Private Limited",
+      "contactRoute": {
+        "type": "job application only",
+        "value": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4761661005"
+      },
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Relevant hiring signal. No invitation to engage an external provider.",
+      "wouldContact": null
+    },
+    {
+      "id": "4764674005",
+      "source": "Greenhouse / Razorpay",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4764674005",
+      "date": "2026-12-15",
+      "dateType": "first published date",
+      "country": "India",
+      "location": "Bengaluru",
+      "text": "Lead Software Development Engineer",
+      "companyOrPerson": "Razorpay Software Private Limited",
+      "contactRoute": {
+        "type": "job application only",
+        "value": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4764674005"
+      },
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Other active role. No relevant buying signal.",
+      "wouldContact": null
+    },
+    {
+      "id": "4751749005",
+      "source": "Greenhouse / Razorpay",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4751749005",
+      "date": "2026-12-17",
+      "dateType": "first published date",
+      "country": "India",
+      "location": "Mumbai",
+      "text": "Manager, Banking Alliances",
+      "companyOrPerson": "Razorpay Software Private Limited",
+      "contactRoute": {
+        "type": "job application only",
+        "value": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4751749005"
+      },
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Other active role. No relevant buying signal.",
+      "wouldContact": null
+    },
+    {
+      "id": "4762435005",
+      "source": "Greenhouse / Razorpay",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4762435005",
+      "date": "2026-12-10",
+      "dateType": "first published date",
+      "country": "India",
+      "location": "Bengaluru",
+      "text": "Product Manager I ",
+      "companyOrPerson": "Razorpay Software Private Limited",
+      "contactRoute": {
+        "type": "job application only",
+        "value": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4762435005"
+      },
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Other active role. No relevant buying signal.",
+      "wouldContact": null
+    },
+    {
+      "id": "4759463005",
+      "source": "Greenhouse / Razorpay",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759463005",
+      "date": "2026-12-10",
+      "dateType": "first published date",
+      "country": "India",
+      "location": "Bengaluru",
+      "text": "Product Manager II",
+      "companyOrPerson": "Razorpay Software Private Limited",
+      "contactRoute": {
+        "type": "job application only",
+        "value": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759463005"
+      },
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Other active role. No relevant buying signal.",
+      "wouldContact": null
+    },
+    {
+      "id": "4759465005",
+      "source": "Greenhouse / Razorpay",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759465005",
+      "date": "2026-12-16",
+      "dateType": "first published date",
+      "country": "India",
+      "location": "Bengaluru",
+      "text": "Product Manager II ",
+      "companyOrPerson": "Razorpay Software Private Limited",
+      "contactRoute": {
+        "type": "job application only",
+        "value": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759465005"
+      },
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Other active role. No relevant buying signal.",
+      "wouldContact": null
+    },
+    {
+      "id": "4750360005",
+      "source": "Greenhouse / Razorpay",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4750360005",
+      "date": "2026-11-25",
+      "dateType": "first published date",
+      "country": "India",
+      "location": "Bengaluru",
+      "text": "Product Manager II - AI ",
+      "companyOrPerson": "Razorpay Software Private Limited",
+      "contactRoute": {
+        "type": "job application only",
+        "value": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4750360005"
+      },
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Other active role. No relevant buying signal.",
+      "wouldContact": null
+    },
+    {
+      "id": "4759906005",
+      "source": "Greenhouse / Razorpay",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759906005",
+      "date": "2026-12-07",
+      "dateType": "first published date",
+      "country": "India",
+      "location": "Bengaluru",
+      "text": "Senior Associate, Emerging Business",
+      "companyOrPerson": "Razorpay Software Private Limited",
+      "contactRoute": {
+        "type": "job application only",
+        "value": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759906005"
+      },
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Other active role. No relevant buying signal.",
+      "wouldContact": null
+    },
+    {
+      "id": "4759912005",
+      "source": "Greenhouse / Razorpay",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759912005",
+      "date": "2026-12-04",
+      "dateType": "first published date",
+      "country": "India",
+      "location": "Bengaluru",
+      "text": "Senior Associate, Emerging Business",
+      "companyOrPerson": "Razorpay Software Private Limited",
+      "contactRoute": {
+        "type": "job application only",
+        "value": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759912005"
+      },
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Other active role. No relevant buying signal.",
+      "wouldContact": null
+    },
+    {
+      "id": "4762396005",
+      "source": "Greenhouse / Razorpay",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4762396005",
+      "date": "2026-12-10",
+      "dateType": "first published date",
+      "country": "India",
+      "location": "Bengaluru",
+      "text": "Senior Executive, Finance",
+      "companyOrPerson": "Razorpay Software Private Limited",
+      "contactRoute": {
+        "type": "job application only",
+        "value": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4762396005"
+      },
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Relevant hiring signal. No invitation to engage an external provider.",
+      "wouldContact": null
+    },
+    {
+      "id": "4762418005",
+      "source": "Greenhouse / Razorpay",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4762418005",
+      "date": "2026-12-15",
+      "dateType": "first published date",
+      "country": "India",
+      "location": "Bengaluru",
+      "text": "Senior Product Marketing Manager",
+      "companyOrPerson": "Razorpay Software Private Limited",
+      "contactRoute": {
+        "type": "job application only",
+        "value": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4762418005"
+      },
+      "clearNeed": false,
+      "reachable": false,
+      "reviewReason": "Other active role. No relevant buying signal.",
+      "wouldContact": null
+    }
+  ]
+}

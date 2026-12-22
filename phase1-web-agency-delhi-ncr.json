@@ -1,0 +1,71 @@
+{
+  "business": "Web agency",
+  "territory": "Delhi NCR",
+  "publicationWindow": {
+    "from": "2026-11-18",
+    "to": "2026-12-17"
+  },
+  "serviceScope": [
+    "website design",
+    "website development",
+    "website redesign",
+    "website maintenance",
+    "web portals"
+  ],
+  "publicDataRequests": 3,
+  "robotsChecks": 2,
+  "llmRequests": 0,
+  "inputTokens": 0,
+  "outputTokens": 0,
+  "crmWrites": 0,
+  "screening": "Looked for Delhi NCR references in recent notice descriptions, project names, notice text and procurement contact addresses. No inferred locations. The broader query can match notices that merely mention a website.",
+  "sources": [
+    {
+      "source": "World Bank Procurement Notices",
+      "documentation": "https://datacatalog.worldbank.org/search/dataset/0037795/world-bank-procurement-notices",
+      "robotsStatus": 404,
+      "dataStatuses": [
+        200,
+        200
+      ],
+      "queries": [
+        {
+          "query": "\"website development\" OR \"website design\" OR \"website maintenance\" OR \"web portal\" OR \"website redesign\"",
+          "fetched": 30,
+          "recent": 0,
+          "newest": "2025-10-21"
+        },
+        {
+          "query": "website",
+          "fetched": 30,
+          "recent": 30,
+          "newest": "2026-12-16"
+        }
+      ],
+      "fetched": 60,
+      "uniqueFetched": 60,
+      "recent": 30,
+      "recentInTerritory": 0,
+      "clearNeed": 0,
+      "reachable": 0,
+      "errors": []
+    },
+    {
+      "source": "EU TED Search API",
+      "documentation": "https://docs.ted.europa.eu/api/latest/search.html",
+      "robotsStatus": 404,
+      "dataStatuses": [
+        200
+      ],
+      "query": "place-of-performance = IND AND classification-cpv IN (72413000 72415000) AND publication-date >= 20261118",
+      "fetched": 0,
+      "recent": 0,
+      "recentInTerritory": 0,
+      "clearNeed": 0,
+      "reachable": 0,
+      "errors": []
+    }
+  ],
+  "coverage": "Procurement-only follow-up using the two previously reviewed automated sources. Local tender portals, forums, hiring boards, registration and funding sources were not queried in this run.",
+  "items": []
+}
