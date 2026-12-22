@@ -26,7 +26,7 @@ class RAGService {
    */
   async seedDefaultKnowledge() {
     try {
-      const existing = await db.select().from(knowledgeBase).limit(1);
+      const existing = await db.select().from(knowledgeBase).where(isNull(knowledgeBase.workspaceId)).limit(1);
       if (existing.length > 0) return; // Already seeded
 
       const defaultDocs = [
@@ -108,13 +108,13 @@ Buying Signals:
   async retrieveContext(queryText, workspaceId = null, limit = 4) {
     await this.seedDefaultKnowledge();
 
+    const conditions = workspaceId
+      ? or(isNull(knowledgeBase.workspaceId), eq(knowledgeBase.workspaceId, workspaceId))
+      : isNull(knowledgeBase.workspaceId);
     try {
       const queryEmbedding = await llmProvider.embed(queryText);
 
       // Fetch global docs and workspace-specific docs (including scraped websites)
-      const conditions = workspaceId 
-        ? or(isNull(knowledgeBase.workspaceId), eq(knowledgeBase.workspaceId, workspaceId))
-        : isNull(knowledgeBase.workspaceId);
 
       const docs = await db.select().from(knowledgeBase).where(conditions);
 
@@ -132,7 +132,7 @@ Buying Signals:
       return scoredDocs.slice(0, limit);
     } catch (err) {
       try {
-        return await db.select().from(knowledgeBase).limit(limit);
+        return await db.select().from(knowledgeBase).where(conditions).limit(limit);
       } catch (fallbackErr) {
         return [];
       }

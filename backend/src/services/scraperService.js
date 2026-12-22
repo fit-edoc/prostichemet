@@ -3,7 +3,6 @@
  * Fetches target company websites, extracts clean textual content,
  * structured metadata, buying signals, and location intelligence.
  */
-const llmProvider = require('./llm');
 
 class ScraperService {
   /**
@@ -143,64 +142,23 @@ class ScraperService {
   }
 
   /**
-   * Uses Gemini AI (or heuristic parsing) to extract structured company intelligence
+   * Uses the site metadata to extract structured company intelligence
    * from scraped web content to auto-fill onboarding & business profile forms
    */
   async extractCompanyProfileFromScrapedData(scrapedData) {
-    const combinedContent = `
-URL: ${scrapedData.url}
-Page Title: ${scrapedData.title}
-Meta Description: ${scrapedData.description}
-Key Headings: ${scrapedData.headings?.join(' | ')}
-Detected Location Clues: ${scrapedData.locationClues?.join(', ')}
-Website Excerpt: ${scrapedData.bodyText?.slice(0, 3000)}
-    `;
-
-    const prompt = `
-Analyze the following scraped website data and extract structured B2B company intelligence.
-Return STRICTLY valid JSON with these exact keys:
-{
-  "companyName": "Exact Brand / Company Name",
-  "industry": "Specific Industry Vertical (e.g., B2B SaaS, Cybersecurity, AI Agency, FinTech)",
-  "valueProposition": "A punchy, 1-2 sentence core value proposition explaining the outcome they deliver",
-  "productDescription": "A concise 2-sentence summary of what their product or service actually does",
-  "targetAudience": "Target decision-makers / ideal customer persona (e.g., Founders, VP of Sales, CTOs, Agency Owners)",
-  "region": "Estimated location / headquarters / primary target market (e.g., London, UK; San Francisco, CA; North America & Global)",
-  "typicalDealSize": "Estimated deal size (e.g., $10k - $50k / yr, $5,000 / mo)",
-  "keyOfferings": ["Feature or Service 1", "Feature or Service 2", "Feature or Service 3"],
-  "evidenceQuotes": ["Authentic claim or metric found on the site"]
-}
-
-Scraped Data:
-${combinedContent}
-    `;
-
-    try {
-      const aiResponse = await llmProvider.generate({
-        prompt,
-        system: "You are an expert market researcher and data enrichment specialist. Return pure, valid JSON.",
-      });
-
-      if (aiResponse && aiResponse.companyName) {
-        return aiResponse;
-      }
-    } catch (e) {
-      console.warn('[ScraperService] LLM extraction error, using rule-based parsing:', e.message);
-    }
-
-    // Heuristic Rule-Based Fallback
     const domain = scrapedData.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
     const rawBrand = domain.split('.')[0].replace(/[-_]/g, ' ');
     const brandName = rawBrand.charAt(0).toUpperCase() + rawBrand.slice(1);
 
     return {
-      companyName: scrapedData.title.split(/[-|:]/)[0].trim() || brandName,
-      industry: "B2B Technology & Services",
+      siteSummary: (scrapedData.bodyText || scrapedData.description || '').slice(0, 600),
+      companyName: (scrapedData.title || '').split(/[-|:]/)[0].trim() || brandName,
+      industry: "",
       valueProposition: scrapedData.description || `Helping forward-thinking teams scale faster with ${brandName}.`,
       productDescription: scrapedData.headings?.slice(0, 3).join('. ') || `${brandName} provides specialized solutions for growing organizations.`,
-      targetAudience: "Founders, Directors, and Team Leaders",
-      region: scrapedData.locationClues?.[0] || "North America & Global",
-      typicalDealSize: "$10,000 - $50,000 / yr",
+      targetAudience: "",
+      region: scrapedData.locationClues?.[0] || "",
+      typicalDealSize: "",
       keyOfferings: scrapedData.headings?.slice(0, 3) || ["Platform Automation", "Integrations", "Analytics"],
       evidenceQuotes: [scrapedData.description || `Empowering modern companies worldwide.`]
     };

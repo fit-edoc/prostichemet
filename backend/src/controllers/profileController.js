@@ -13,6 +13,8 @@ const profileSchema = z.object({
   typicalCustomer: z.string().optional(),
   typicalDealSize: z.string().optional(),
   region: z.string().optional(),
+  websiteUrl: z.url().max(2048).nullable().optional(),
+  siteSummary: z.string().max(600).optional(),
 });
 
 const createProfile = async (req, res, next) => {
@@ -26,6 +28,8 @@ const createProfile = async (req, res, next) => {
       typicalCustomer,
       typicalDealSize,
       region,
+      websiteUrl,
+      siteSummary,
     } = req.body;
 
     const [newProfile] = await db
@@ -40,6 +44,8 @@ const createProfile = async (req, res, next) => {
         typicalCustomer,
         typicalDealSize,
         region,
+        websiteUrl,
+        siteSummary,
       })
       .returning();
 
@@ -93,6 +99,8 @@ const updateProfile = async (req, res, next) => {
       typicalCustomer,
       typicalDealSize,
       region,
+      websiteUrl,
+      siteSummary,
     } = req.body;
 
     const [updatedProfile] = await db
@@ -106,6 +114,8 @@ const updateProfile = async (req, res, next) => {
         typicalCustomer,
         typicalDealSize,
         region,
+        websiteUrl,
+        siteSummary,
         updatedAt: new Date(),
       })
       .where(and(eq(businessProfiles.id, profileId), eq(businessProfiles.workspaceId, req.workspaceId)))
