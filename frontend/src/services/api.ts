@@ -1,5 +1,5 @@
 import { apiClient } from './apiClient';
-import { User, Workspace, BusinessProfile, ICPProfile, ProspectLead, ColdEmail, KnowledgeDocument, ScrapedCompanyProfile } from '../types';
+import { User, Workspace, BusinessProfile, ICPProfile, ProspectLead, ColdEmail, KnowledgeDocument, ScrapedCompanyProfile, ManualIntakeResult } from '../types';
 
 export const authApi = {
   loginWithGoogle: (data: { idToken?: string; email?: string; name?: string; avatarUrl?: string; googleId?: string }) =>
@@ -35,7 +35,7 @@ export const icpApi = {
   getIcps: () => apiClient.get<ICPProfile[]>('/icps'),
   getIcpById: (id: number) => apiClient.get<ICPProfile>(`/icps/${id}`),
   generateIcp: (businessProfileId: number, autoDiscoverLeads = true, leadCount = 5) =>
-    apiClient.post<{ icp: ICPProfile; discoveredLeads: ProspectLead[] }>('/icps/generate', {
+    apiClient.post<{ icp: ICPProfile; discoveredLeads: ProspectLead[]; discoveryDeferred?: boolean }>('/icps/generate', {
       businessProfileId,
       autoDiscoverLeads,
       leadCount,
@@ -43,6 +43,7 @@ export const icpApi = {
 };
 
 export const researchApi = {
+  getUsage: () => apiClient.get<{ used: number; limit: number; remaining: number; tokensToday: number; discoveryMode?: "public" | "ai" }>('/usage'),
   runResearch: (icpId: number, leadCount = 5) =>
     apiClient.post<{
       leadsDiscovered: number;
@@ -55,6 +56,10 @@ export const researchApi = {
 };
 
 export const crmApi = {
+  recordFeedback: (leadId: number, action: 'opened' | 'contacted' | 'replied' | 'won' | 'lost' | 'bad_fit') =>
+    apiClient.post<{ action: string }>(`/crm/prospect/${leadId}/feedback`, { action }),
+  intake: (data: { icpId: number; text?: string; csv?: string; company?: string; email?: string; url?: string; save: boolean }) =>
+    apiClient.post<ManualIntakeResult>('/crm/intake', data),
   getAllLeads: () => apiClient.get<ProspectLead[]>('/crm/leads'),
   getLeadsByIcp: (icpId: number) => apiClient.get<ProspectLead[]>(`/crm/icp/${icpId}`),
   updateLeadStatus: (id: number, status: ProspectLead['status']) =>

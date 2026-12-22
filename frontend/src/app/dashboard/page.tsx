@@ -3,13 +3,14 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "../../hooks/useRedux";
+import { geist } from "../brandFont";
 import { logout, fetchCurrentUser } from "../../store/slices/authSlice";
 import { signOut } from "next-auth/react";
 import { fetchProfiles, createBusinessProfile, updateBusinessProfile } from "../../store/slices/profileSlice";
 import { generateIcpWithRAG, fetchIcps } from "../../store/slices/icpSlice";
 import { fetchAllLeads, updateLeadStatus, generateLeadColdEmail, runCustomResearch, deleteLead, deleteAllLeads } from "../../store/slices/crmSlice";
 import { fetchKnowledge, scrapeAndIngest, deleteKnowledge } from "../../store/slices/ragSlice";
-import { ragApi } from "../../services/api";
+import { crmApi, ragApi, researchApi } from "../../services/api";
 import { ProspectLead } from "../../types";
 import {
   DashboardTab,
@@ -31,9 +32,27 @@ export default function DashboardPage() {
   // Redux state
   const { workspace, token } = useAppSelector((state) => state.auth);
   const { profiles, activeProfile, isLoading: isProfileLoading } = useAppSelector((state) => state.profile);
-  const { icps, activeIcp, isGenerating: isIcpGenerating } = useAppSelector((state) => state.icp);
-  const { leads, isResearching, isGeneratingEmail, activeColdEmail } = useAppSelector((state) => state.crm);
+  const { icps, activeIcp, isGenerating: isIcpGenerating, isLoading: isIcpLoading, hasLoaded: hasLoadedIcps, error: icpError } = useAppSelector((state) => state.icp);
+  const { leads: storedLeads, isResearching, isGeneratingEmail, activeColdEmail } = useAppSelector((state) => state.crm);
   const { knowledgeDocs, isLoadingKnowledge, isIngesting: isRagIngesting, successMessage: ragSuccessMessage } = useAppSelector((state) => state.rag);
+
+  const leads = React.useMemo(() => [...storedLeads].sort((a, b) =>
+    (b.fitScore ?? b.score ?? 0) - (a.fitScore ?? a.score ?? 0)), [storedLeads]);
+  const [researchUsage, setResearchUsage] = React.useState<Awaited<ReturnType<typeof researchApi.getUsage>>>();
+  const refreshUsage = React.useCallback(() => {
+    void researchApi.getUsage().then(setResearchUsage).catch(() => {});
+  }, []);
+  React.useEffect(() => {
+    refreshUsage();
+    window.addEventListener("focus", refreshUsage);
+    const timer = window.setInterval(refreshUsage, 60_000);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", refreshUsage);
+    };
+  }, [refreshUsage, token, isResearching, isIcpGenerating, isGeneratingEmail]);
+  const researchBudgetText = researchUsage?.discoveryMode === "public" ? "Public company sources" : researchUsage ? `${researchUsage.remaining} of ${researchUsage.limit} requests left today` : undefined;
+  const researchBudgetExhausted = researchUsage?.discoveryMode !== "public" && researchUsage?.remaining === 0;
 
   // Active Tab
   const [activeTab, setActiveTab] = React.useState<DashboardTab>("overview");
@@ -54,6 +73,7 @@ export default function DashboardPage() {
 
   // Web Scraping in Profile Form
   const [companyWebsiteUrl, setCompanyWebsiteUrl] = React.useState("");
+  const [siteSummary, setSiteSummary] = React.useState("");
   const [isScrapingProfile, setIsScrapingProfile] = React.useState(false);
   const [scrapeProfileNotice, setScrapeProfileNotice] = React.useState<string | null>(null);
 
@@ -68,6 +88,7 @@ export default function DashboardPage() {
   const [emailDrawerOpen, setEmailDrawerOpen] = React.useState(false);
   const [selectedFramework, setSelectedFramework] = React.useState("PAS");
   const [leadSearch, setLeadSearch] = React.useState("");
+  const [showCrmExample, setShowCrmExample] = React.useState(false);
   const [researchNotice, setResearchNotice] = React.useState("");
 
   // Guard data initialization on mount
@@ -79,7 +100,7 @@ export default function DashboardPage() {
         ? localStorage.getItem("prospail_token") || localStorage.getItem("postrichly_token") || localStorage.getItem("postrichment_token")
         : token;
     if (!savedToken && !token) {
-      router.push("/login");
+      router.replace("/login?signedOut=1");
       return;
     }
 
@@ -98,6 +119,8 @@ export default function DashboardPage() {
     if (profiles && profiles.length > 0) {
       const p = activeProfile || profiles[0];
       setCompanyName(p.companyName || "");
+      setCompanyWebsiteUrl(p.websiteUrl || "");
+      setSiteSummary(p.siteSummary || "");
       setIndustry(p.industry || "");
       setValueProposition(p.valueProposition || "");
       setProductDescription(p.productDescription || "");
@@ -107,6 +130,12 @@ export default function DashboardPage() {
       if (p.region) setRegion(p.region);
     }
   }, [profiles, activeProfile]);
+
+  const websiteFields = {
+    websiteUrl: companyWebsiteUrl.trim() ? (/^https?:\/\//i.test(companyWebsiteUrl.trim())
+      ? companyWebsiteUrl.trim() : `https://${companyWebsiteUrl.trim()}`) : null,
+    siteSummary,
+  };
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -118,6 +147,7 @@ export default function DashboardPage() {
           id: existing.id,
           profile: {
             companyName,
+            ...websiteFields,
             industry,
             valueProposition,
             productDescription,
@@ -131,6 +161,7 @@ export default function DashboardPage() {
     } else {
       await dispatch(
         createBusinessProfile({
+          ...websiteFields,
           companyName,
           industry,
           valueProposition,
@@ -150,13 +181,14 @@ export default function DashboardPage() {
     e.preventDefault();
     const existing = activeProfile || (profiles.length > 0 ? profiles[0] : null);
 
-    let profileId = existing?.id;
+    let profileId: number | undefined;
     if (existing && existing.id) {
       const updateAction = await dispatch(
         updateBusinessProfile({
           id: existing.id,
           profile: {
             companyName,
+            ...websiteFields,
             industry,
             valueProposition,
             productDescription,
@@ -173,6 +205,7 @@ export default function DashboardPage() {
     } else {
       const createAction = await dispatch(
         createBusinessProfile({
+          ...websiteFields,
           companyName,
           industry,
           valueProposition,
@@ -199,7 +232,7 @@ export default function DashboardPage() {
 
       if (generateIcpWithRAG.fulfilled.match(icpAction)) {
         await dispatch(fetchAllLeads());
-        setActiveTab("pipeline");
+        setActiveTab(icpAction.payload.discoveryDeferred ? "research" : "pipeline");
       }
     }
   };
@@ -215,6 +248,7 @@ export default function DashboardPage() {
         const payload = resAction.payload;
         if (payload?.extractedData) {
           const ext = payload.extractedData;
+          setSiteSummary(ext.siteSummary || "");
           if (ext.companyName) setCompanyName(ext.companyName);
           if (ext.industry) setIndustry(ext.industry);
           if (ext.valueProposition) setValueProposition(ext.valueProposition);
@@ -263,7 +297,11 @@ export default function DashboardPage() {
   };
 
   const handleGenerateIcp = async () => {
-    const profileId = activeProfile?.id || (profiles.length > 0 ? profiles[0].id : 1);
+    const profileId = profiles.find((profile) => profile.id === activeProfile?.id)?.id ?? profiles[0]?.id;
+    if (!profileId) {
+      setActiveTab("profile");
+      return;
+    }
     const action = await dispatch(
       generateIcpWithRAG({
         profileId: profileId,
@@ -274,26 +312,52 @@ export default function DashboardPage() {
 
     if (generateIcpWithRAG.fulfilled.match(action)) {
       dispatch(fetchAllLeads());
-      setActiveTab("pipeline");
+      setActiveTab(action.payload.discoveryDeferred ? "research" : "pipeline");
     }
   };
 
+  const researchIcp = icps.find((icp) => icp.id === activeIcp?.id) ?? icps[0];
+  const researchProfile = profiles.find((profile) => profile.id === researchIcp?.businessProfileId);
+  const openResearchSetup = () => setActiveTab(profiles.length ? "icp" : "profile");
   const handleRunResearch = async () => {
     setResearchNotice("");
-    const icpId = activeIcp?.id || (icps.length > 0 ? icps[0].id : 1);
-    const action = await dispatch(runCustomResearch({ icpId, leadCount: 5 }));
+    if (isIcpLoading || isProfileLoading || !hasLoadedIcps) {
+      setActiveTab("research");
+      return;
+    }
+    if (icpError && !researchIcp) {
+      setActiveTab("research");
+      await dispatch(fetchIcps({ refresh: true }));
+      return;
+    }
+    if (!researchIcp) {
+      openResearchSetup();
+      return;
+    }
+    if (researchBudgetExhausted) return;
+    const action = await dispatch(runCustomResearch({ icpId: researchIcp.id, leadCount: 5 }));
+    refreshUsage();
     if (runCustomResearch.fulfilled.match(action)) {
       const counts = action.payload.research?.counts;
       setResearchNotice(counts
-        ? `Proposed ${counts.proposed} ? Crawled ${counts.crawled} ? Passed ${counts.passed} ? Saved to CRM ${counts.saved}`
+        ? `Proposed ${counts.proposed}, crawled ${counts.crawled}, qualified ${counts.passed}, saved to CRM ${counts.saved}`
         : `Saved to CRM ${action.payload.leadsDiscovered}`);
       dispatch(fetchAllLeads());
+    } else if (action.payload === "ICP profile not found in your workspace") {
+      setActiveTab("research");
+      const refreshed = await dispatch(fetchIcps({ refresh: true }));
+      setResearchNotice(fetchIcps.fulfilled.match(refreshed)
+        ? refreshed.payload.length
+          ? "The workspace ICPs have been refreshed. Try Find Leads again."
+          : "Create an ICP in this workspace before running research."
+        : "Could not refresh the workspace ICPs. Try again.");
     } else {
       setResearchNotice(typeof action.payload === "string" ? action.payload : "Research could not complete. Try again.");
     }
   };
 
   const handleOpenEmailDrawer = async (lead: ProspectLead) => {
+    void crmApi.recordFeedback(lead.id, "opened").catch(() => {});
     setSelectedLeadForEmail(lead);
     setEmailDrawerOpen(true);
     await dispatch(
@@ -304,53 +368,44 @@ export default function DashboardPage() {
     );
   };
 
-  const handleLogout = async () => {
+  const handleLogout = () => {
     dispatch(logout());
-    try {
-      await signOut({ redirect: false });
-    } catch {
-      // ignore
-    }
-    router.push("/login");
+    router.replace("/login?signedOut=1");
+    void signOut({ redirect: false, redirectTo: "/login?signedOut=1" }).catch((error) => {
+      console.warn("Sign-out session cleanup failed:", error);
+    });
   };
 
   return (
-    <div className="h-screen w-full bg-[#F4F6F7] text-[#0A0B0D] flex flex-col md:flex-row overflow-hidden selection:bg-[#B9E4E8] selection:text-[#0A0B0D] font-sans">
+    <div className={`${geist.className} brand-dashboard workspace-ui h-dvh w-full flex flex-col md:flex-row overflow-hidden selection:bg-[#B9E4E8] selection:text-[#0A0B0D]`}>
       {/* 1. Sidebar Navigation */}
       <DashboardSidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-        profilesCount={profiles.length}
-        icpsCount={icps.length}
-        leadsCount={leads.length}
-        knowledgeDocsCount={knowledgeDocs.length}
-        companyName={profiles.length > 0 ? profiles[0].companyName : undefined}
         onLogout={handleLogout}
       />
 
       {/* 2. Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#FAFAFA]">
+      <div className="dashboard-shell flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
         {/* Top Header Bar */}
         <DashboardHeader
           activeTab={activeTab}
           workspaceName={workspace?.name}
-          onRunResearch={handleRunResearch}
-          isResearching={isResearching}
-          onGenerateIcp={handleGenerateIcp}
-          isIcpGenerating={isIcpGenerating}
         />
 
         {/* Dashboard Main View Container */}
-        <main className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 space-y-6 pb-20">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden px-4 pt-3 sm:px-7 lg:px-9 space-y-8 pb-20">
           {/* TAB 1: OVERVIEW */}
           {activeTab === "overview" && (
             <DashboardOverviewTab
               leads={leads}
               profiles={profiles}
               icps={icps}
-              onOpenEmailDrawer={handleOpenEmailDrawer}
-              onDeleteLead={(id) => dispatch(deleteLead(id))}
-              onNavigateToPipeline={() => setActiveTab("pipeline")}
+              onNavigateToResearch={() => setActiveTab("research")}
+              onNavigateToPipeline={() => {
+                setShowCrmExample(false);
+                setActiveTab("pipeline");
+              }}
             />
           )}
 
@@ -374,7 +429,10 @@ export default function DashboardPage() {
               region={region}
               setRegion={setRegion}
               companyWebsiteUrl={companyWebsiteUrl}
-              setCompanyWebsiteUrl={setCompanyWebsiteUrl}
+              setCompanyWebsiteUrl={(value) => {
+                setCompanyWebsiteUrl(value);
+                setSiteSummary("");
+              }}
               isScrapingProfile={isScrapingProfile}
               isRagIngesting={isRagIngesting}
               scrapeProfileNotice={scrapeProfileNotice}
@@ -398,17 +456,23 @@ export default function DashboardPage() {
           {/* TAB 4: CRM PIPELINE & TABLE */}
           {activeTab === "pipeline" && (
             <CrmPipelineTab
+              showExample={showCrmExample}
+              intakeIcp={researchIcp}
+              onIntakeComplete={() => { void dispatch(fetchAllLeads()); refreshUsage(); }}
+              onShowExample={setShowCrmExample}
               leads={leads}
               leadSearch={leadSearch}
               setLeadSearch={setLeadSearch}
               isResearching={isResearching}
               onRunResearch={handleRunResearch}
+              researchBudgetText={researchBudgetText}
+              researchBudgetExhausted={researchBudgetExhausted}
               activeProfile={activeProfile}
               profiles={profiles}
               region={region}
               targetAudience={targetAudience}
               onNavigateToProfile={() => setActiveTab("profile")}
-              onUpdateLeadStatus={(id, status) => dispatch(updateLeadStatus({ id, status }))}
+              onUpdateLeadStatus={(id, status) => dispatch(updateLeadStatus({ id, status })).unwrap()}
               onDeleteLead={(id) => dispatch(deleteLead(id))}
               onDeleteAllLeads={() => dispatch(deleteAllLeads())}
               onOpenEmailDrawer={handleOpenEmailDrawer}
@@ -419,10 +483,15 @@ export default function DashboardPage() {
           {activeTab === "research" && (
             <SignalResearchTab
               researchNotice={researchNotice}
-              icps={icps}
-              profiles={profiles}
+              activeIcp={researchIcp}
+              targetAudience={researchProfile?.targetAudience}
+              isLoading={isIcpLoading || isProfileLoading}
+              loadFailed={Boolean(icpError && !researchIcp)}
+              hasBusinessProfile={profiles.length > 0}
               isResearching={isResearching}
               onRunResearch={handleRunResearch}
+              researchBudgetText={researchBudgetText}
+              researchBudgetExhausted={researchBudgetExhausted}
             />
           )}
 
@@ -453,6 +522,8 @@ export default function DashboardPage() {
 
       {/* 3. Sliding Email Generation Drawer */}
       <ColdEmailDrawer
+        key={emailDrawerOpen ? selectedLeadForEmail?.id : "closed"}
+        onOutcome={() => void dispatch(fetchAllLeads())}
         isOpen={emailDrawerOpen}
         onClose={() => setEmailDrawerOpen(false)}
         lead={selectedLeadForEmail}

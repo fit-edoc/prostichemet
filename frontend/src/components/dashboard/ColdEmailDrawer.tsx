@@ -1,15 +1,11 @@
-"use client";
+﻿"use client";
 
-import * as React from "react";
+import { useEffect, useRef, useState } from "react";
+import { crmApi } from "../../services/api";
+import type { ProspectLead } from "../../types";
+import { LineIcon } from "../common/LineIcon";
 import { Button } from "../ui/Button";
-import {
-  X,
-  CircleNotch,
-  Check,
-  Copy,
-} from "@phosphor-icons/react";
-import { ProspectLead } from "../../types";
-import { getLeadAvatar } from "./dashboardUtils";
+import { getAvatarColor, getCompanyInitials } from "./dashboardUtils";
 
 interface ColdEmailDrawerProps {
   isOpen: boolean;
@@ -19,192 +15,150 @@ interface ColdEmailDrawerProps {
   onSelectFramework: (framework: string) => void;
   isGeneratingEmail: boolean;
   activeColdEmail: { subject: string; body: string } | null;
+  onOutcome: () => void;
 }
 
+const frameworks = [
+  { value: "PAS", label: "Problem, agitation, solution" },
+  { value: "Observation-Insight-Value", label: "Observation, insight, value" },
+];
+
 export function ColdEmailDrawer({
-  isOpen,
-  onClose,
-  lead,
-  selectedFramework,
-  onSelectFramework,
-  isGeneratingEmail,
-  activeColdEmail,
+  isOpen, onClose, lead, selectedFramework, onSelectFramework,
+  isGeneratingEmail, activeColdEmail, onOutcome,
 }: ColdEmailDrawerProps) {
-  const [copiedEmail, setCopiedEmail] = React.useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [feedback, setFeedback] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [copyMessage, setCopyMessage] = useState("");
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element || !isOpen) return;
+    element.showModal();
+    return () => element.close();
+  }, [isOpen, lead?.id]);
 
   if (!isOpen || !lead) return null;
 
-  const handleCopyEmail = () => {
-    if (activeColdEmail) {
-      const fullText = `Subject: ${activeColdEmail.subject}\n\n${activeColdEmail.body}`;
-      navigator.clipboard.writeText(fullText);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
+  async function recordOutcome(action: "won" | "lost") {
+    if (!lead || saving) return;
+    setSaving(true);
+    try {
+      await crmApi.recordFeedback(lead.id, action);
+      setFeedback("Marked as " + action + ".");
+      onOutcome();
+    } catch {
+      setFeedback("Could not save the outcome. Try again.");
+    } finally {
+      setSaving(false);
     }
-  };
+  }
+
+  async function copyEmail() {
+    if (!activeColdEmail) return;
+    try {
+      await navigator.clipboard.writeText(["Subject: " + activeColdEmail.subject, activeColdEmail.body].join("\n\n"));
+      setCopyMessage("Copied");
+    } catch {
+      setCopyMessage("Copy failed");
+    }
+  }
+
+  const mailStatus = lead.domainHasMx === true ? "Domain can receive mail"
+    : lead.domainHasMx === false ? "No MX record" : "Domain unchecked";
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/30 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="w-full max-w-md bg-white h-full border-l border-zinc-200 shadow-xl p-5 flex flex-col justify-between overflow-y-auto text-zinc-900 font-normal tracking-tight">
-        <div className="space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-zinc-100">
-            <div>
-              <h3 className="text-sm font-medium tracking-tight text-zinc-950">
-                Grounded Outreach Synthesis
-              </h3>
-              <p className="text-[11px] text-zinc-500 mt-0.5">
-                Prospect: {lead.companyName}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={onClose}
-              className="w-7 h-7 rounded-[3px] border border-zinc-200 bg-white hover:bg-zinc-50 flex items-center justify-center text-zinc-500 hover:text-zinc-950 transition-colors cursor-pointer"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
+    <dialog ref={dialog} aria-labelledby="email-heading" onCancel={onClose}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+      className="email-drawer workspace-accent rounded-3xl">
+      <div className="flex h-full flex-col">
+        <header className="flex items-center gap-3 px-5 py-4">
+          <span className="workspace-paper workspace-ink grid size-11 place-items-center rounded-2xl text-xl">
+            <LineIcon name="envelope-1" />
+          </span>
+          <h2 id="email-heading" className="flex-1 text-xl font-semibold tracking-tight">Cold email</h2>
+          <button type="button" aria-label="Close email" onClick={onClose} className="workspace-icon-button workspace-paper">
+            <LineIcon name="xmark" />
+          </button>
+        </header>
 
-          {/* Dossier Card with Real Avatar & Multi-color Badges */}
-          <div className="p-3.5 rounded-md bg-zinc-50/80 border border-zinc-200/80 space-y-3">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-2.5">
-                <img
-                  src={getLeadAvatar(lead.id || 0)}
-                  alt={lead.contactName || lead.companyName}
-                  className="w-8 h-8 rounded-full object-cover border border-zinc-200/80 shadow-xs"
-                />
-                <div>
-                  <h4 className="text-xs font-medium text-zinc-950 tracking-tight">
-                    {lead.contactName || (lead.source === "scraper" ? "Sales team" : "Decision Maker")}
-                  </h4>
-                  <p className="text-[11px] text-zinc-500">
-                    {lead.contactTitle || (lead.source === "scraper" ? "Company contact" : "Head of Revenue")} · {lead.companyName}
-                  </p>
-                </div>
-              </div>
-              <span className="bg-green-700/10 text-green-600 rounded-[2px] border-0 py-[2px] px-2 text-[10px] font-normal tracking-tight">
-                {lead.score || 85}% Fit
+        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 pb-4">
+          <section className="workspace-paper space-y-4 rounded-3xl p-5">
+            <div className="flex items-center gap-3">
+              <span className={getAvatarColor(lead.id || lead.companyName)}>
+                {getCompanyInitials(lead.contactName || lead.companyName)}
               </span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-zinc-200/60">
-              <div>
-                <span className="text-[10px] text-zinc-400 block mb-0.5 uppercase">
-                  Email
-                </span>
-                {lead.contactEmail ? (
-                  <span className="text-xs text-zinc-800 truncate block">
-                    {lead.contactEmail}
-                  </span>
-                ) : (
-                  <span className="text-xs text-zinc-400 italic">Unlisted</span>
-                )}
+              <div className="min-w-0 flex-1">
+                <h3 className="font-semibold break-words">{lead.contactName || lead.companyName}</h3>
+                <p className="workspace-muted text-sm">{[lead.contactTitle, lead.contactName && lead.companyName].filter(Boolean).join(" · ")}</p>
               </div>
-              <div>
-                <span className="text-[10px] text-zinc-400 block mb-0.5 uppercase">
-                  Mail Domain
-                </span>
-                {lead.domainHasMx === true ? (
-                  <span className="bg-emerald-700/10 text-emerald-700 rounded-[2px] border-0 py-[2px] px-1.5 text-[10px]">
-                    Domain can receive mail
-                  </span>
-                ) : lead.domainHasMx === false ? (
-                  <span className="bg-amber-700/10 text-amber-700 rounded-[2px] border-0 py-[2px] px-1.5 text-[10px]">
-                    No MX record
-                  </span>
-                ) : (
-                  <span className="bg-zinc-100 text-zinc-600 rounded-[2px] border-0 py-[2px] px-1.5 text-[10px]">
-                    {lead.contactEmail ? "MX unchecked" : "No email"}
-                  </span>
-                )}
+              <span className="text-sm tabular-nums">{lead.fitScore ?? lead.score ?? 0}/100</span>
+            </div>
+            <div className="workspace-canvas flex items-center gap-3 rounded-2xl p-3 text-sm">
+              <LineIcon name="envelope-1" />
+              <div className="min-w-0">
+                <p className="break-all">{lead.contactEmail || "No email listed"}</p>
+                {lead.contactEmail && <p className="workspace-muted">{mailStatus}</p>}
               </div>
             </div>
-          </div>
+            {!!lead.fitReasons?.length && <details className="workspace-text text-sm">
+              <summary className="cursor-pointer font-medium">Score breakdown</summary>
+              <ul className="mt-2 space-y-1">{lead.fitReasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>
+            </details>}
+          </section>
 
-          {/* Framework Selector */}
-          <div className="space-y-1.5">
-            <label className="block text-xs text-zinc-500 uppercase tracking-tight">
-              Outreach Framework
-            </label>
+          <section className="workspace-paper rounded-3xl p-5">
+            <h3 className="mb-3 font-semibold">Email framework</h3>
             <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => onSelectFramework("PAS")}
-                className={`py-2 px-3 rounded-[3px] border text-xs text-left cursor-pointer transition-all ${
-                  selectedFramework === "PAS"
-                    ? "bg-zinc-950 text-white font-normal border-zinc-950"
-                    : "bg-white border-zinc-200 text-zinc-700 hover:text-zinc-950"
-                }`}
-              >
-                PAS (Problem-Agitate-Solve)
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onSelectFramework("Observation-Insight-Value")}
-                className={`py-2 px-3 rounded-[3px] border text-xs text-left cursor-pointer transition-all ${
-                  selectedFramework === "Observation-Insight-Value"
-                    ? "bg-zinc-950 text-white font-normal border-zinc-950"
-                    : "bg-white border-zinc-200 text-zinc-700 hover:text-zinc-950"
-                }`}
-              >
-                Observation-Insight-Value
-              </button>
+              {frameworks.map(({ value, label }) => (
+                <button key={value} type="button" aria-pressed={selectedFramework === value}
+                  disabled={isGeneratingEmail}
+                  onClick={() => {
+                    if (selectedFramework === value) return;
+                    setCopyMessage("");
+                    onSelectFramework(value);
+                  }}
+                  className={`rounded-2xl p-3 text-left text-sm cursor-pointer disabled:cursor-wait ${selectedFramework === value ? "workspace-accent" : "workspace-canvas workspace-text"}`}>
+                  <span className="mb-1 flex items-center justify-between font-semibold">
+                    {value === "PAS" ? "PAS" : "OIV"}
+                    {selectedFramework === value && <LineIcon name="check" />}
+                  </span>
+                  {label}
+                </button>
+              ))}
             </div>
-          </div>
+          </section>
 
-          {/* Generated Email Content */}
-          {isGeneratingEmail ? (
-            <div className="p-8 text-center space-y-2">
-              <CircleNotch className="w-6 h-6 text-zinc-950 animate-spin mx-auto" />
-              <p className="text-xs text-zinc-500">
-                Grounding evidence quotes and drafting copy...
+          <section aria-live="polite" className="workspace-paper rounded-3xl p-5">
+            {isGeneratingEmail ? (
+              <p className="workspace-muted flex items-center justify-center gap-2 py-8">
+                <LineIcon name="spinner-3" className="animate-spin" /> Drafting email…
               </p>
+            ) : activeColdEmail ? <>
+              <h3 className="workspace-muted mb-1 text-sm">Subject</h3>
+              <p className="font-semibold break-words">{activeColdEmail.subject}</p>
+              <p className="workspace-text mt-5 whitespace-pre-wrap break-words leading-relaxed">{activeColdEmail.body}</p>
+            </> : <p className="workspace-muted">The email draft is unavailable.</p>}
+          </section>
+
+          <section className="workspace-paper rounded-3xl p-5">
+            <h3 className="mb-3 font-semibold">Outcome</h3>
+            <div className="flex flex-wrap gap-2">
+              <Button disabled={saving} variant="secondary" leftIcon={<LineIcon name="check-circle-1" />} onClick={() => recordOutcome("won")}>Mark won</Button>
+              <Button disabled={saving} variant="secondary" leftIcon={<LineIcon name="xmark-circle" />} onClick={() => recordOutcome("lost")}>Mark lost</Button>
             </div>
-          ) : activeColdEmail ? (
-            <div className="space-y-2.5 text-xs">
-              <div className="p-3 rounded-md bg-zinc-50 border border-zinc-200/70">
-                <span className="text-[10px] text-zinc-400 uppercase block mb-1">
-                  Subject
-                </span>
-                <p className="text-xs font-medium text-zinc-950">
-                  {activeColdEmail.subject}
-                </p>
-              </div>
-
-              <div className="p-3.5 rounded-md bg-zinc-50 border border-zinc-200/70">
-                <span className="text-[10px] text-zinc-400 uppercase block mb-1">
-                  Draft Body
-                </span>
-                <p className="text-xs text-zinc-800 whitespace-pre-line leading-relaxed">
-                  {activeColdEmail.body}
-                </p>
-              </div>
-            </div>
-          ) : null}
+            {feedback && <p role="status" className="mt-3 text-sm">{feedback}</p>}
+          </section>
         </div>
-
-        {/* Bottom Actions */}
-        <div className="pt-3 border-t border-zinc-100 flex items-center justify-between gap-2.5">
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={handleCopyEmail}
-            leftIcon={copiedEmail ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
-          >
-            {copiedEmail ? "Copied!" : "Copy Email"}
+        <footer className="flex items-center justify-between gap-3 p-4">
+          <Button variant="secondary" onClick={copyEmail} disabled={isGeneratingEmail || !activeColdEmail}
+            leftIcon={<LineIcon name={copyMessage === "Copied" ? "check" : "file-multiple"} />}>
+            {copyMessage || "Copy email"}
           </Button>
-
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={onClose}
-          >
-            Done
-          </Button>
-        </div>
+          <Button onClick={onClose}>Done</Button>
+        </footer>
       </div>
-    </div>
+    </dialog>
   );
 }

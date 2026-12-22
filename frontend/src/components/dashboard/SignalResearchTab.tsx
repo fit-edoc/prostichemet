@@ -1,95 +1,61 @@
 "use client";
 
-import * as React from "react";
+import { LineIcon } from "../common/LineIcon";
 import { Button } from "../ui/Button";
-import { MagnifyingGlassIcon, CheckIcon } from "@heroicons/react/24/outline";
-import { IcpProfile, BusinessProfile } from "../../types";
+import type { IcpProfile } from "../../types";
 
 interface SignalResearchTabProps {
-  icps: IcpProfile[];
-  profiles: BusinessProfile[];
+  activeIcp?: IcpProfile;
+  targetAudience?: string | null;
+  isLoading: boolean;
+  loadFailed: boolean;
+  hasBusinessProfile: boolean;
   isResearching: boolean;
   researchNotice: string;
   onRunResearch: () => void;
+  researchBudgetText?: string;
+  researchBudgetExhausted?: boolean;
 }
 
 export function SignalResearchTab({
-  icps,
-  profiles,
-  isResearching,
-  researchNotice,
-  onRunResearch,
+  activeIcp, targetAudience, isLoading, loadFailed, hasBusinessProfile, isResearching,
+  researchNotice, onRunResearch, researchBudgetText, researchBudgetExhausted,
 }: SignalResearchTabProps) {
+  const profileTitle = isLoading ? "Loading target profiles" : loadFailed
+    ? "Could not load target profiles" : activeIcp?.title || "No target profile yet";
+
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="mx-auto max-w-5xl space-y-8">
       <div>
-        <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-zinc-950">
-          Signal Research
-        </h2>
-        <p className="text-xs text-zinc-500 mt-1 font-normal tracking-tight">
-          Discover qualified accounts matching your active ICP.
-        </p>
+        <h2 className="text-3xl font-semibold tracking-tight">Lead research</h2>
+        <p className="workspace-muted mt-2">Find companies and check their official websites against your target profile.</p>
       </div>
-
-      <div className="p-5 rounded-md bg-white shadow-xs space-y-4">
-        <div className="space-y-2">
-          <span className="text-xs text-zinc-500 font-medium block">
-            Active ICP
-          </span>
-          <div className="p-3 rounded-md bg-[#FAFAFA] flex items-center justify-between">
-            <div>
-              <p className="text-xs font-medium text-zinc-950 tracking-tight">
-                {icps.length > 0 ? icps[0].title : "Default B2B Tech ICP"}
-              </p>
-              <p className="text-[11px] text-zinc-500 mt-0.5 font-normal tracking-tight">
-                {profiles.length > 0 ? profiles[0].targetAudience : "B2B Decision Makers"}
-              </p>
-            </div>
-            <span className="bg-zinc-100 text-zinc-700 rounded-md py-0.5 px-2 text-[10px] font-medium">
-              Ready
-            </span>
+      <section className="workspace-preview rounded-xl p-5 sm:p-7">
+        <div className="flex flex-wrap items-start justify-between gap-5">
+          <div>
+            <p className="workspace-muted text-sm">Target profile</p>
+            <h3 className="mt-1 text-xl font-semibold">{profileTitle}</h3>
+            {activeIcp && targetAudience && <p className="workspace-text mt-2">{targetAudience}</p>}
           </div>
-        </div>
-
-        <div className="space-y-2 pt-2 border-t border-zinc-100">
-          <span className="text-xs text-zinc-500 font-medium block">
-            Signals Tracked
-          </span>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-700 font-normal">
-            <div className="p-2.5 rounded-md bg-[#FAFAFA] flex items-center gap-2">
-              <CheckIcon className="w-3.5 h-3.5 text-zinc-700 shrink-0" />
-              <span>Funding Rounds</span>
-            </div>
-            <div className="p-2.5 rounded-md bg-[#FAFAFA] flex items-center gap-2">
-              <CheckIcon className="w-3.5 h-3.5 text-zinc-700 shrink-0" />
-              <span>Leadership Hires</span>
-            </div>
-            <div className="p-2.5 rounded-md bg-[#FAFAFA] flex items-center gap-2">
-              <CheckIcon className="w-3.5 h-3.5 text-zinc-700 shrink-0" />
-              <span>Tech &amp; Outbound Stack</span>
-            </div>
-            <div className="p-2.5 rounded-md bg-[#FAFAFA] flex items-center gap-2">
-              <CheckIcon className="w-3.5 h-3.5 text-zinc-700 shrink-0" />
-              <span>Hiring Expansion</span>
-            </div>
-          </div>
-        </div>
-
-        {researchNotice && (
-          <p role="status" className="text-xs text-zinc-600">{researchNotice}</p>
-        )}
-        <div className="pt-2 flex justify-end">
           <Button
-            variant="primary"
-            size="sm"
             onClick={onRunResearch}
-            isLoading={isResearching}
-            leftIcon={<MagnifyingGlassIcon className="w-3.5 h-3.5" />}
+            disabled={Boolean(activeIcp && researchBudgetExhausted)}
+            isLoading={isResearching || isLoading}
+            leftIcon={<LineIcon name="search-1" />}
           >
-            Find Leads
+            {loadFailed ? "Retry loading profiles" : activeIcp ? "Find Leads" : hasBusinessProfile ? "Create a target profile" : "Set up your company"}
           </Button>
         </div>
-      </div>
+        {researchBudgetText && <p className="workspace-muted mt-4 text-sm">{researchBudgetText}</p>}
+        {researchBudgetExhausted && <p className="workspace-text mt-1 text-sm">Live research is paused. You can still review saved leads and the CRM example.</p>}
+      </section>
+
+      <section className="workspace-section pt-6">
+        <h3 className="text-xl font-semibold">Latest run</h3>
+        <p role="status" className="workspace-muted mt-3 leading-relaxed">
+          {isResearching ? "Finding companies and checking sources." : researchNotice || "Run research to see how many companies were proposed, crawled, qualified, and saved."}
+        </p>
+      </section>
     </div>
   );
 }

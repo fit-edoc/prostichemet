@@ -28,6 +28,8 @@ export interface BusinessProfile {
   typicalDealSize?: string | null;
   region?: string | null;
   createdAt?: string;
+  websiteUrl?: string | null;
+  siteSummary?: string | null;
 }
 
 export interface ICPProfile {
@@ -46,12 +48,27 @@ export interface ICPProfile {
 export type IcpProfile = ICPProfile;
 
 export interface LeadEvidence {
+  manual?: ManualNeed & { sourceUrl: string | null };
+  industry?: { url: string; quote: string };
   trigger?: string;
   painPointMatch?: string;
   matched_criteria?: string[];
   reason?: string;
   companyLinkedin?: string | null;
   quotes?: Array<{ criterion?: string; quote: string; source_url?: string }>;
+}
+
+export interface ManualNeed {
+  service: string;
+  evidence: string;
+  date: string | null;
+  location: string;
+  budget: string | null;
+}
+
+export interface ManualIntakeResult {
+  items: Array<{ row: number; status: string; need?: ManualNeed; score?: number; reasons?: string[]; message?: string }>;
+  usage: { requests_used: number; input_tokens: number; output_tokens: number };
 }
 
 export interface ProspectLead {
@@ -70,7 +87,7 @@ export interface ProspectLead {
   contactLinkedin?: string | null;
   evidence?: LeadEvidence | null;
   signals?: string[] | null;
-  status: 'New' | 'Contacted' | 'Qualified' | 'Meeting Booked' | 'Replied' | 'Unresponsive';
+  status: 'New' | 'Contacted' | 'Qualified' | 'Meeting Booked' | 'Replied' | 'Unresponsive' | 'Won' | 'Bad Fit';
   score: number;
   source?: 'gemini' | 'scraper' | string | null;
   domain?: string | null;
@@ -83,6 +100,8 @@ export interface ProspectLead {
   freshnessStatus?: string | null;
   signalDetails?: Array<{ type: string; text: string; source_url: string; detected_at: string; expires_at: string }> | null;
   createdAt?: string;
+  fitScore?: number | null;
+  fitReasons?: string[] | null;
 }
 
 export interface ColdEmail {
@@ -129,5 +148,6 @@ export interface ScrapedCompanyProfile {
   typicalDealSize?: string;
   keyOfferings?: string[];
   evidenceQuotes?: string[];
+  siteSummary?: string;
 }
 

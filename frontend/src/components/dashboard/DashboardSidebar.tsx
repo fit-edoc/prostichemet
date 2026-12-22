@@ -1,147 +1,55 @@
 "use client";
 
-import * as React from "react";
 import Link from "next/link";
+import { useState } from "react";
 import { PixelLogo } from "../common/PixelLogo";
-import {
-  Squares2X2Icon,
-  BuildingOffice2Icon,
-  ViewfinderCircleIcon,
-  UsersIcon,
-  CpuChipIcon,
-  CircleStackIcon,
-  ArrowRightStartOnRectangleIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-} from "@heroicons/react/24/outline";
+import { LineIcon } from "../common/LineIcon";
 
 export type DashboardTab = "overview" | "profile" | "icp" | "pipeline" | "research" | "rag";
+
+const navigation: { id: DashboardTab; label: string; icon: string }[] = [
+  { id: "overview", label: "Overview", icon: "bar-chart-4" },
+  { id: "pipeline", label: "CRM", icon: "briefcase-1" },
+  { id: "research", label: "Research", icon: "search-1" },
+  { id: "profile", label: "Company", icon: "buildings-1" },
+  { id: "icp", label: "Target profiles", icon: "target-user" },
+  { id: "rag", label: "Knowledge", icon: "books-2" },
+];
 
 interface DashboardSidebarProps {
   activeTab: DashboardTab;
   setActiveTab: (tab: DashboardTab) => void;
-  profilesCount: number;
-  icpsCount: number;
-  leadsCount: number;
-  knowledgeDocsCount: number;
-  companyName?: string;
   onLogout: () => void;
 }
 
-export function DashboardSidebar({
-  activeTab,
-  setActiveTab,
-  profilesCount,
-  icpsCount,
-  leadsCount,
-  knowledgeDocsCount,
-  companyName,
-  onLogout,
-}: DashboardSidebarProps) {
-  const [collapsed, setCollapsed] = React.useState(false);
-
-  const navItems: Array<{
-    id: DashboardTab;
-    label: string;
-    icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-    count?: number | string;
-  }> = [
-    { id: "overview", label: "Overview", icon: Squares2X2Icon },
-    { id: "pipeline", label: "Leads", icon: UsersIcon, count: leadsCount > 0 ? leadsCount : undefined },
-    { id: "profile", label: "Company", icon: BuildingOffice2Icon, count: profilesCount > 0 ? profilesCount : undefined },
-    { id: "icp", label: "ICP", icon: ViewfinderCircleIcon, count: icpsCount > 0 ? `v${icpsCount}` : undefined },
-    { id: "research", label: "Research", icon: CpuChipIcon },
-    { id: "rag", label: "Knowledge", icon: CircleStackIcon, count: knowledgeDocsCount > 0 ? knowledgeDocsCount : undefined },
-  ];
+export function DashboardSidebar({ activeTab, setActiveTab, onLogout }: DashboardSidebarProps) {
+  const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <aside
-      className={`w-full ${
-        collapsed ? "md:w-16" : "md:w-56"
-      } bg-[#FAFAFA] border-b md:border-b-0 md:border-r border-zinc-200/70 flex flex-col justify-between shrink-0 z-30 select-none transition-all duration-200`}
-    >
-      <div>
-        <div className="h-14 px-3.5 border-b border-zinc-200/70 flex items-center justify-between gap-2">
-          <Link href="/" className="flex items-center gap-2.5 min-w-0">
-            <PixelLogo size={22} />
-            {!collapsed && (
-              <span className="text-sm font-medium tracking-tight text-zinc-950 truncate">
-                Prospail
-              </span>
-            )}
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => setCollapsed((prev) => !prev)}
-            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="hidden md:inline-flex items-center justify-center w-7 h-7 rounded-md bg-white text-zinc-600 hover:text-zinc-950 shadow-xs transition-colors cursor-pointer shrink-0"
-          >
-            {collapsed ? (
-              <ChevronRightIcon className="w-4 h-4" />
-            ) : (
-              <ChevronLeftIcon className="w-4 h-4" />
-            )}
-          </button>
-        </div>
-
-        <nav className="p-2.5 space-y-1 text-xs">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveTab(item.id)}
-                title={collapsed ? item.label : undefined}
-                className={`w-full flex items-center ${
-                  collapsed ? "justify-center px-2" : "justify-between px-2.5"
-                } py-2 rounded-md transition-all text-left cursor-pointer ${
-                  isActive
-                    ? "bg-white text-zinc-950 font-medium shadow-xs"
-                    : "text-zinc-600 font-medium hover:bg-zinc-200/50 hover:text-zinc-950"
-                }`}
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <Icon className="w-4 h-4 shrink-0" />
-                  {!collapsed && <span className="truncate">{item.label}</span>}
-                </div>
-                {!collapsed && item.count !== undefined && (
-                  <span
-                    className={`text-[11px] px-1.5 py-0.5 rounded-md font-medium leading-none ${
-                      isActive ? "bg-zinc-100 text-zinc-900" : "bg-zinc-200/70 text-zinc-700"
-                    }`}
-                  >
-                    {item.count}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </nav>
+    <aside className={`workspace-sidebar shrink-0 rounded-3xl m-3 md:mr-0 md:flex md:flex-col md:overflow-y-auto ${collapsed ? "md:w-[80px]" : "md:w-[224px]"}`}>
+      <div className={`flex min-h-16 items-center justify-between px-4 ${collapsed ? "md:flex-col md:pt-4" : "md:px-5"}`}>
+        <Link href="/" aria-label="Prospail home" className="flex items-center gap-2.5 font-semibold">
+          <PixelLogo size={23} />
+          {!collapsed && <span className="text-lg">Prospail</span>}
+        </Link>
+        <button type="button" className="workspace-icon-button hidden md:inline-flex" onClick={() => setCollapsed(!collapsed)}
+          aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}>
+          <LineIcon name={collapsed ? "arrow-right" : "chevron-left"} />
+        </button>
       </div>
-
-      <div className="p-2.5 border-t border-zinc-200/70 space-y-2 text-xs">
-        {!collapsed && (
-          <div className="px-2.5 py-2 rounded-md bg-white shadow-xs">
-            <p className="text-xs text-zinc-900 font-medium truncate">
-              {companyName || "Workspace"}
-            </p>
-          </div>
-        )}
-
-        <button
-          type="button"
-          onClick={onLogout}
-          title={collapsed ? "Sign Out" : undefined}
-          className={`w-full flex items-center ${
-            collapsed ? "justify-center px-2" : "justify-start gap-2 px-2.5"
-          } py-2 rounded-md text-xs text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200/50 transition-colors cursor-pointer font-medium`}
-        >
-          <ArrowRightStartOnRectangleIcon className="w-4 h-4 shrink-0" />
-          {!collapsed && <span>Sign Out</span>}
+      <nav aria-label="Workspace" className="flex gap-1 overflow-x-auto px-3 pb-2 md:flex-col md:overflow-visible md:px-3.5 md:py-5">
+        {navigation.map(({ id, label, icon }) => (
+          <button key={id} type="button" onClick={() => setActiveTab(id)} aria-current={activeTab === id ? "page" : undefined}
+            title={label} className={`workspace-nav-button shrink-0 ${collapsed ? "md:justify-center" : ""}`}>
+            <LineIcon name={icon} />
+            <span className={collapsed ? "md:sr-only" : ""}>{label}</span>
+          </button>
+        ))}
+      </nav>
+      <div className="mt-auto hidden p-3.5 md:block">
+        <button type="button" onClick={onLogout} title="Sign out" className={`workspace-nav-button w-full ${collapsed ? "justify-center" : ""}`}>
+          <LineIcon name="exit" />
+          <span className={collapsed ? "sr-only" : ""}>Sign out</span>
         </button>
       </div>
     </aside>

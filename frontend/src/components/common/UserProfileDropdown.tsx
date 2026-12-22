@@ -1,25 +1,20 @@
 "use client";
 
+import { LineIcon } from "./LineIcon";
+
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { useAppDispatch, useAppSelector } from "../../hooks/useRedux";
 import { logout } from "../../store/slices/authSlice";
+import { getAvatarColor, getCompanyInitials } from "../dashboard/dashboardUtils";
 import { toggleTheme } from "../../store/slices/uiSlice";
-import {
-  User,
-  SignOut,
-  Sun,
-  Moon,
-  CaretDown,
-  ShieldCheck,
-} from "@phosphor-icons/react";
 
 export function UserProfileDropdown() {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { user, workspace, token } = useAppSelector((state) => state.auth);
+  const { user, token } = useAppSelector((state) => state.auth);
   const { theme } = useAppSelector((state) => state.ui);
 
   const [mounted, setMounted] = React.useState(false);
@@ -40,22 +35,16 @@ export function UserProfileDropdown() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleLogout = async () => {
+  const handleLogout = () => {
     setIsOpen(false);
     dispatch(logout());
-    try {
-      await signOut({ redirect: false });
-    } catch {
-      // ignore
-    }
-    router.push("/login");
+    router.replace("/login?signedOut=1");
+    void signOut({ redirect: false, redirectTo: "/login?signedOut=1" }).catch((error) => {
+      console.warn("Sign-out session cleanup failed:", error);
+    });
   };
 
-  const handleThemeToggle = () => {
-    dispatch(toggleTheme());
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", nextTheme);
-  };
+  const handleThemeToggle = () => dispatch(toggleTheme());
 
   if (!mounted || (!user && !token)) return null;
 
@@ -64,77 +53,71 @@ export function UserProfileDropdown() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 p-1 pr-2.5 rounded-full bg-neutral-800/90 border border-neutral-700/80 hover:border-neutral-600 shadow-xs transition-all cursor-pointer select-none"
+        className="flex items-center gap-2 p-1 pr-2.5 rounded-full workspace-canvas workspace-hover transition-all cursor-pointer select-none"
         aria-expanded={isOpen}
+        aria-label="Account menu"
       >
-        <img
-          src={user?.avatarUrl || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80"}
-          alt={user?.name || "User"}
-          className="w-6 h-6 rounded-full object-cover"
-        />
+        <span className={getAvatarColor(user?.email || "Account")}>
+          {getCompanyInitials(user?.name || user?.email || "Account")}
+        </span>
         <div className="hidden sm:flex flex-col text-left">
-          <span className="text-xs font-normal tracking-tight text-white leading-tight truncate max-w-[120px]">
+          <span className="text-sm font-normal tracking-tight workspace-ink leading-tight truncate max-w-[120px]">
             {user?.name || (user?.email ? user.email.split("@")[0] : "Account")}
           </span>
         </div>
-        <CaretDown
-          className={`w-3 h-3 text-neutral-400 transition-transform duration-150 ${
+        <LineIcon name="chevron-down"
+          className={`w-3 h-3 workspace-muted transition-transform duration-150 ${
             isOpen ? "rotate-180" : ""
           }`}
         />
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-56 rounded-xl bg-neutral-900/95 border border-neutral-800 shadow-2xl py-1.5 z-50 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-100 text-xs font-normal tracking-tight text-white">
-          <div className="px-3.5 py-2 border-b border-neutral-800">
-            <p className="text-white font-medium tracking-tight truncate">
+        <div className="absolute right-0 mt-2 w-56 rounded-xl workspace-paper shadow-lg py-1.5 z-50 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-100 text-sm font-normal tracking-tight workspace-ink">
+          <div className="px-3.5 py-2 border-b workspace-rule">
+            <p className="workspace-ink font-medium tracking-tight truncate">
               {user?.name || "Active Session"}
             </p>
-            <p className="text-[11px] text-neutral-400 truncate mt-0.5">
+            <p className="text-sm workspace-muted truncate mt-0.5">
               {user?.email || "Signed in"}
             </p>
-            <div className="mt-2">
-              <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-[2px] py-[2px] px-2 text-[10px] font-normal tracking-tight inline-flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3" />
-                <span>{workspace?.name || "Enterprise Cluster"}</span>
-              </span>
-            </div>
+
           </div>
 
           <div className="py-1">
             <Link
               href="/dashboard"
               onClick={() => setIsOpen(false)}
-              className="flex items-center gap-2.5 px-3.5 py-2 text-neutral-300 hover:text-white hover:bg-neutral-800/70 transition-colors"
+              className="flex items-center gap-2.5 px-3.5 py-2 workspace-text workspace-hover transition-colors"
             >
-              <User className="w-3.5 h-3.5 text-neutral-400" />
-              <span>Signal Research Console</span>
+              <LineIcon name="target-user" className="w-3.5 h-3.5 workspace-muted" />
+              <span>Dashboard</span>
             </Link>
 
             <button
               type="button"
               onClick={handleThemeToggle}
-              className="w-full flex items-center justify-between px-3.5 py-2 text-neutral-300 hover:text-white hover:bg-neutral-800/70 transition-colors cursor-pointer text-left"
+              className="w-full flex items-center justify-between px-3.5 py-2 workspace-text workspace-hover transition-colors cursor-pointer text-left"
             >
               <div className="flex items-center gap-2.5">
                 {theme === "dark" ? (
-                  <Sun className="w-3.5 h-3.5 text-neutral-400" />
+                  <LineIcon name="sun-1" className="w-3.5 h-3.5 workspace-muted" />
                 ) : (
-                  <Moon className="w-3.5 h-3.5 text-neutral-400" />
+                  <LineIcon name="moon-half-right-5" className="w-3.5 h-3.5 workspace-muted" />
                 )}
-                <span>Interface Theme</span>
+                <span>Theme</span>
               </div>
-              <span className="text-[10px] text-neutral-500 capitalize">{theme}</span>
+              <span className="text-sm workspace-muted capitalize">{theme}</span>
             </button>
           </div>
 
-          <div className="border-t border-neutral-800 pt-1">
+          <div className="border-t workspace-rule pt-1">
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full flex items-center gap-2.5 px-3.5 py-2 text-rose-400 hover:bg-rose-950/30 transition-colors cursor-pointer text-left"
+              className="w-full flex items-center gap-2.5 px-3.5 py-2 workspace-text workspace-hover transition-colors cursor-pointer text-left"
             >
-              <SignOut className="w-3.5 h-3.5 text-rose-400" />
+              <LineIcon name="exit" className="w-3.5 h-3.5 workspace-muted" />
               <span>Log out</span>
             </button>
           </div>

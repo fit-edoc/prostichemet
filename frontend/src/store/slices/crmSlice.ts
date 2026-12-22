@@ -9,6 +9,7 @@ interface CRMState {
   isLoading: boolean;
   hasLoaded: boolean;
   isGeneratingEmail: boolean;
+  draftRequestId?: string;
   isResearching: boolean;
   filterStatus: string;
   error: string | null;
@@ -148,14 +149,18 @@ const crmSlice = createSlice({
         }
       })
       // generateLeadColdEmail
-      .addCase(generateLeadColdEmail.pending, (state) => {
+      .addCase(generateLeadColdEmail.pending, (state, action) => {
+        state.draftRequestId = action.meta.requestId;
+        state.activeColdEmail = null;
         state.isGeneratingEmail = true;
       })
       .addCase(generateLeadColdEmail.fulfilled, (state, action) => {
+        if (state.draftRequestId !== action.meta.requestId) return;
         state.isGeneratingEmail = false;
         state.activeColdEmail = action.payload;
       })
       .addCase(generateLeadColdEmail.rejected, (state, action) => {
+        if (state.draftRequestId !== action.meta.requestId) return;
         state.isGeneratingEmail = false;
         state.error = action.payload as string;
       })

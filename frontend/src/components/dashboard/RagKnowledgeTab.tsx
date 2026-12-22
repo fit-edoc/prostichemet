@@ -1,15 +1,9 @@
 "use client";
 
+import { LineIcon } from "../common/LineIcon";
+
 import * as React from "react";
 import { Button } from "../ui/Button";
-import {
-  Globe,
-  Check,
-  MagnifyingGlass,
-  ArrowCounterClockwise,
-  Trash,
-} from "@phosphor-icons/react";
-import { GlobeAltIcon } from "@heroicons/react/24/outline";
 import { KnowledgeDocument, BusinessProfile } from "../../types";
 
 interface RagKnowledgeTabProps {
@@ -57,42 +51,36 @@ export function RagKnowledgeTab({
   return (
     <div className="space-y-6">
       <div>
-        <div className="flex items-center gap-2 mb-1">
-          <span className="bg-blue-700/10 text-blue-600 rounded-[2px] py-[2px] px-2 text-[10px] font-normal tracking-tight">
-            Vector Intelligence Hub
-          </span>
-          <span className="text-xs text-zinc-400">Grounding Engine</span>
-        </div>
-        <h2 className="text-xl sm:text-2xl font-normal tracking-tight text-zinc-950">
-          Web Scraping & RAG Knowledge Engine
+        <h2 className="text-xl sm:text-2xl font-normal tracking-tight workspace-ink">
+          Workspace knowledge
         </h2>
-        <p className="text-xs text-zinc-500 mt-1 font-normal tracking-tight max-w-2xl leading-relaxed">
-          Crawl company landing pages, competitor intelligence, and market directories. Web pages are automatically cleaned, chunked, and embedded into semantic vectors to ground autonomous prospect discovery and hyper-personalized emails.
+        <p className="text-sm workspace-muted mt-1 font-normal tracking-tight max-w-2xl leading-relaxed">
+          Add reference pages for target profiles and outreach. Search the stored documents to see which context the workspace can retrieve.
         </p>
       </div>
 
       {/* 1. Live Scraping Tool Card */}
-      <div className="p-5 rounded-md bg-white border border-zinc-200/80 shadow-xs space-y-4">
+      <div className="p-5 rounded-md workspace-paper space-y-4">
         <div>
-          <h3 className="text-xs font-medium text-zinc-950 uppercase tracking-tight flex items-center gap-1.5">
-            <Globe className="w-3.5 h-3.5 text-blue-600" />
-            <span>Scrape & Vector-Index Any Website</span>
+          <h3 className="text-sm font-medium workspace-ink uppercase tracking-tight flex items-center gap-1.5">
+            <LineIcon name="globe-1" className="w-3.5 h-3.5 workspace-text" />
+            <span>Add a reference website</span>
           </h3>
-          <p className="text-xs text-zinc-500 mt-0.5">
-            Enter any company, competitor, or customer website to extract core value props, location clues, offerings, and buying triggers.
+          <p className="text-sm workspace-muted mt-0.5">
+            Save a public page so its content can be retrieved when the app needs relevant context.
           </p>
         </div>
 
         <form onSubmit={onScrapeAndIngestUrl} className="flex flex-col sm:flex-row gap-2">
           <div className="relative flex-1">
-            <Globe className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <LineIcon name="globe-1" className="w-3.5 h-3.5 workspace-muted absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="url"
               required
               placeholder="https://acme-systems.io or competitor domain"
               value={scrapeUrlInput}
               onChange={(e) => setScrapeUrlInput(e.target.value)}
-              className="w-full bg-zinc-50 border border-zinc-200 rounded-[3px] py-2 pl-8 pr-3 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 font-normal"
+              className="w-full workspace-canvas rounded-lg py-2 pl-8 pr-3 text-sm workspace-ink focus:outline-none font-normal"
             />
           </div>
           <Button
@@ -100,15 +88,15 @@ export function RagKnowledgeTab({
             variant="primary"
             size="sm"
             isLoading={isRagIngesting}
-            leftIcon={<GlobeAltIcon className="w-3.5 h-3.5" />}
+            leftIcon={<LineIcon name="globe-1" className="w-3.5 h-3.5" />}
           >
-            Scrape & Ingest to RAG
+            Import page
           </Button>
         </form>
 
         {ragSuccessMessage && (
-          <div className="p-2.5 rounded bg-blue-50/70 border border-blue-100 text-xs text-blue-800 flex items-center gap-2">
-            <Check className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+          <div className="p-2.5 rounded workspace-canvas text-sm workspace-text flex items-center gap-2">
+            <LineIcon name="check" className="w-3.5 h-3.5 workspace-text shrink-0" />
             <span>{ragSuccessMessage}</span>
           </div>
         )}
@@ -116,55 +104,52 @@ export function RagKnowledgeTab({
 
       {/* 2. RAG Metrics & Semantic Vector Overview */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-3.5 rounded bg-white border border-zinc-200/80 shadow-2xs space-y-1">
-          <span className="text-[10px] text-zinc-400 uppercase tracking-tight block">Total RAG Vectors</span>
-          <p className="text-lg font-medium text-zinc-950 tracking-tight">{knowledgeDocs.length}</p>
-          <span className="text-[10px] text-zinc-500">Indexed Knowledge Nodes</span>
-        </div>
+        <div className="p-3.5 rounded workspace-paper space-y-1">
+          <span className="text-sm workspace-muted uppercase tracking-tight block">Stored documents</span>
+          <p className="text-lg font-medium workspace-ink tracking-tight">{knowledgeDocs.length}</p>
+          </div>
 
-        <div className="p-3.5 rounded bg-white border border-zinc-200/80 shadow-2xs space-y-1">
-          <span className="text-[10px] text-zinc-400 uppercase tracking-tight block">Scraped Web Docs</span>
-          <p className="text-lg font-medium text-blue-600 tracking-tight">
+        <div className="p-3.5 rounded workspace-paper space-y-1">
+          <span className="text-sm workspace-muted uppercase tracking-tight block">Scraped Web Docs</span>
+          <p className="text-lg font-medium workspace-text tracking-tight">
             {knowledgeDocs.filter((d) => d.category === "scraped_web").length}
           </p>
-          <span className="text-[10px] text-zinc-500">Live Crawled Domains</span>
-        </div>
+          </div>
 
-        <div className="p-3.5 rounded bg-white border border-zinc-200/80 shadow-2xs space-y-1">
-          <span className="text-[10px] text-zinc-400 uppercase tracking-tight block">Sales Frameworks</span>
+        <div className="p-3.5 rounded workspace-paper space-y-1">
+          <span className="text-sm workspace-muted uppercase tracking-tight block">Sales Frameworks</span>
           <p className="text-lg font-medium text-purple-600 tracking-tight">
             {knowledgeDocs.filter((d) => d.category === "framework").length}
           </p>
-          <span className="text-[10px] text-zinc-500">PAS & Observation Nodes</span>
-        </div>
+          </div>
 
-        <div className="p-3.5 rounded bg-white border border-zinc-200/80 shadow-2xs space-y-1">
-          <span className="text-[10px] text-zinc-400 uppercase tracking-tight block">Territory Grounding</span>
-          <p className="text-xs font-medium text-green-700 tracking-tight truncate mt-1">
+        <div className="p-3.5 rounded workspace-paper space-y-1">
+          <span className="text-sm workspace-muted uppercase tracking-tight block">Territory Grounding</span>
+          <p className="text-sm font-medium text-green-700 tracking-tight truncate mt-1">
             {currentTerritory}
           </p>
-          <span className="text-[10px] text-zinc-500">Active Territory Filter</span>
+          <span className="text-sm workspace-muted">Active Territory Filter</span>
         </div>
       </div>
 
       {/* 3. Live RAG Semantic Search Tester */}
-      <div className="p-4 rounded-md bg-white border border-zinc-200/80 shadow-xs space-y-3">
+      <div className="p-4 rounded-md workspace-paper space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-medium text-zinc-900 tracking-tight">
+          <span className="text-sm font-medium workspace-ink tracking-tight">
             Test RAG Semantic Retrieval (Cosine Similarity)
           </span>
-          <span className="text-[10px] text-zinc-400">128-dim Vector Matcher</span>
+          <span className="text-sm workspace-muted">128-dim Vector Matcher</span>
         </div>
 
         <form onSubmit={onTestRagSearch} className="flex gap-2">
           <div className="relative flex-1">
-            <MagnifyingGlass className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <LineIcon name="search-1" className="w-3.5 h-3.5 workspace-muted absolute left-2.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="e.g. Series A hiring London or PAS framework or SaaS objections..."
               value={ragSearchQuery}
               onChange={(e) => setRagSearchQuery(e.target.value)}
-              className="w-full bg-zinc-50 border border-zinc-200 rounded-[3px] py-1.5 pl-8 pr-2.5 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 font-normal"
+              className="w-full workspace-canvas rounded-lg py-1.5 pl-8 pr-2.5 text-sm workspace-ink focus:outline-none font-normal"
             />
           </div>
           <Button
@@ -173,25 +158,25 @@ export function RagKnowledgeTab({
             size="sm"
             isLoading={isTestingQuery}
           >
-            Query Vectors
+            Search knowledge
           </Button>
         </form>
 
         {ragSearchResults && (
-          <div className="p-3 rounded bg-zinc-50 border border-zinc-200/80 space-y-2 mt-2">
-            <span className="text-[10px] text-zinc-400 uppercase tracking-tight block">
+          <div className="p-3 rounded workspace-canvas space-y-2 mt-2">
+            <span className="text-sm workspace-muted uppercase tracking-tight block">
               Top Retrieved Context Passages ({ragSearchResults.length} matches):
             </span>
             <div className="space-y-2">
               {ragSearchResults.map((doc: any, i: number) => (
-                <div key={i} className="p-2.5 rounded bg-white border border-zinc-200 text-xs space-y-1">
+                <div key={i} className="p-2.5 rounded workspace-paper text-sm space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="font-medium text-zinc-900">{doc.title}</span>
-                    <span className="text-[10px] bg-green-50 text-green-700 px-1.5 py-0.5 rounded font-mono">
+                    <span className="font-medium workspace-ink">{doc.title}</span>
+                    <span className="text-sm bg-green-50 text-green-700 px-1.5 py-0.5 rounded font-mono">
                       Similarity: {(Number(doc.similarity || 0.85) * 100).toFixed(1)}%
                     </span>
                   </div>
-                  <p className="text-zinc-600 text-[11px] line-clamp-3 leading-relaxed">
+                  <p className="workspace-text text-sm line-clamp-3 leading-relaxed">
                     {doc.content}
                   </p>
                 </div>
@@ -202,13 +187,13 @@ export function RagKnowledgeTab({
       </div>
 
       {/* 4. Active Ingested Knowledge Base Table */}
-      <div className="bg-white border border-zinc-200/80 rounded-md overflow-hidden shadow-xs space-y-0">
-        <div className="p-4 border-b border-zinc-200/80 flex items-center justify-between">
+      <div className="workspace-paper rounded-md overflow-hidden space-y-0">
+        <div className="p-4 border-b workspace-rule flex items-center justify-between">
           <div>
-            <h3 className="text-xs font-medium text-zinc-950 tracking-tight">
+            <h3 className="text-sm font-medium workspace-ink tracking-tight">
               Ingested RAG Knowledge Documents ({knowledgeDocs.length})
             </h3>
-            <p className="text-[11px] text-zinc-400 mt-0.5">
+            <p className="text-sm workspace-muted mt-0.5">
               Grounding corpus utilized by Research Agent and Email Copywriter
             </p>
           </div>
@@ -217,17 +202,17 @@ export function RagKnowledgeTab({
             size="sm"
             onClick={onRefreshKnowledge}
             isLoading={isLoadingKnowledge}
-            leftIcon={<ArrowCounterClockwise className="w-3 h-3" />}
+            leftIcon={<LineIcon name="refresh-circle-1-clockwise" className="w-3 h-3" />}
           >
             Refresh Corpus
           </Button>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs font-normal tracking-tight border-collapse">
-            <thead className="bg-zinc-50/70 border-b border-zinc-200/80 text-zinc-500 uppercase text-[10px]">
+          <table className="w-full text-left text-sm font-normal tracking-tight border-collapse">
+            <thead className="workspace-canvas border-b workspace-rule workspace-muted uppercase text-sm">
               <tr>
-                <th className="py-3 px-4 font-normal">Source Document / Title</th>
+                <th className="py-3 px-4 font-normal">Source document</th>
                 <th className="py-3 px-4 font-normal">Category</th>
                 <th className="py-3 px-4 font-normal">Content Excerpt</th>
                 <th className="py-3 px-4 font-normal">Ingested Date</th>
@@ -237,7 +222,7 @@ export function RagKnowledgeTab({
             <tbody className="divide-y divide-zinc-100">
               {knowledgeDocs.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-xs text-zinc-400">
+                  <td colSpan={5} className="py-8 text-center text-sm workspace-muted">
                     No knowledge documents loaded yet. Click &quot;Refresh Corpus&quot; or scrape a website above.
                   </td>
                 </tr>
@@ -247,17 +232,17 @@ export function RagKnowledgeTab({
                   const isFramework = doc.category === "framework";
 
                   return (
-                    <tr key={doc.id} className="hover:bg-zinc-50/60 transition-colors">
+                    <tr key={doc.id} className="workspace-hover transition-colors">
                       <td className="py-3 px-4 whitespace-nowrap">
-                        <div className="font-medium text-zinc-950">{doc.title}</div>
+                        <div className="font-medium workspace-ink">{doc.title}</div>
                         {doc.metadata?.url && (
                           <a
                             href={doc.metadata.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-[10px] text-blue-600 hover:underline flex items-center gap-1 mt-0.5"
+                            className="text-sm workspace-text hover:underline flex items-center gap-1 mt-0.5"
                           >
-                            <Globe className="w-2.5 h-2.5" />
+                            <LineIcon name="globe-1" className="w-2.5 h-2.5" />
                             <span>{doc.metadata.url.replace(/^https?:\/\//, "").split("/")[0]}</span>
                           </a>
                         )}
@@ -265,12 +250,12 @@ export function RagKnowledgeTab({
 
                       <td className="py-3 px-4 whitespace-nowrap">
                         <span
-                          className={`rounded-[2px] border-0 py-[2px] px-2 text-[10px] font-normal tracking-tight inline-block ${
+                          className={`rounded-[2px] border-0 py-[2px] px-2 text-sm font-normal tracking-tight inline-block ${
                             isScraped
-                              ? "bg-blue-700/10 text-blue-600"
+                              ? "workspace-canvas workspace-text"
                               : isFramework
                               ? "bg-purple-700/10 text-purple-600"
-                              : "bg-zinc-700/10 text-zinc-700"
+                              : "bg-zinc-700/10 workspace-text"
                           }`}
                         >
                           {isScraped ? "Scraped Web" : isFramework ? "Copywriting Framework" : "Market Intelligence"}
@@ -278,12 +263,12 @@ export function RagKnowledgeTab({
                       </td>
 
                       <td className="py-3 px-4 max-w-sm">
-                        <p className="text-zinc-600 text-[11px] line-clamp-2 leading-relaxed">
+                        <p className="workspace-text text-sm line-clamp-2 leading-relaxed">
                           {doc.content}
                         </p>
                       </td>
 
-                      <td className="py-3 px-4 whitespace-nowrap text-[11px] text-zinc-400">
+                      <td className="py-3 px-4 whitespace-nowrap text-sm workspace-muted">
                         {doc.createdAt ? new Date(doc.createdAt).toLocaleDateString() : "Built-in Core"}
                       </td>
 
@@ -292,13 +277,13 @@ export function RagKnowledgeTab({
                           <button
                             type="button"
                             onClick={() => onDeleteKnowledgeDoc(doc.id)}
-                            className="p-1 text-zinc-400 hover:text-rose-600 transition-colors cursor-pointer"
+                            className="p-1 workspace-muted hover:text-rose-600 transition-colors cursor-pointer"
                             title="Delete Document"
                           >
-                            <Trash className="w-3.5 h-3.5" />
+                            <LineIcon name="trash-3" className="w-3.5 h-3.5" />
                           </button>
                         ) : (
-                          <span className="text-[10px] text-zinc-300">Protected</span>
+                          <span className="text-sm workspace-muted">Protected</span>
                         )}
                       </td>
                     </tr>

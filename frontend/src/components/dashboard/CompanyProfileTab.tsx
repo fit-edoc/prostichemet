@@ -1,15 +1,10 @@
 "use client";
 
+import { ChoiceMenu } from "../ui/ChoiceMenu";
+import { LineIcon } from "../common/LineIcon";
+
 import * as React from "react";
 import { Button } from "../ui/Button";
-import {
-  Database,
-  Globe,
-  Check,
-  MapPin,
-  User,
-} from "@phosphor-icons/react";
-import { ArrowRightIcon, GlobeAltIcon } from "@heroicons/react/24/outline";
 import { SMB_INDUSTRY_CATEGORIES, SMB_COMPANY_SCALE_OPTIONS } from "./dashboardUtils";
 
 interface CompanyProfileTabProps {
@@ -72,37 +67,37 @@ export function CompanyProfileTab({
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <h2 className="text-xl sm:text-2xl font-normal tracking-tight text-zinc-950">
+        <h2 className="text-xl sm:text-2xl font-normal tracking-tight workspace-ink">
           Company & Product Profile
         </h2>
-        <p className="text-xs text-zinc-500 mt-1 font-normal tracking-tight">
+        <p className="text-sm workspace-muted mt-1 font-normal tracking-tight">
           Define your company offerings, target geographic territory, and ideal decision-makers to ground the autonomous RAG discovery pipeline.
         </p>
       </div>
 
       {/* Scraping RAG Fast-Filler */}
-      <div className="p-4 rounded-md bg-white border border-blue-200/80 shadow-xs space-y-2">
+      <div className="p-4 rounded-md workspace-paper space-y-2">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-900">
-            <Database className="w-3.5 h-3.5 text-blue-600" />
+          <div className="flex items-center gap-1.5 text-sm font-medium workspace-ink">
+            <LineIcon name="database-2" className="w-3.5 h-3.5 workspace-text" />
             <span>Scrape Company Website into RAG</span>
           </div>
-          <span className="text-[10px] bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded">
+          <span className="text-sm workspace-canvas workspace-text px-1.5 py-0.5 rounded">
             Auto-Fill & Vector Ground
           </span>
         </div>
-        <p className="text-[11px] text-zinc-500 leading-normal">
+        <p className="text-sm workspace-muted leading-normal">
           Enter your company domain to live-scrape value propositions, offerings, and location signals, automatically populating the form and indexing vector chunks into RAG.
         </p>
         <div className="flex flex-col sm:flex-row gap-2 pt-1">
           <div className="relative flex-1">
-            <Globe className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <LineIcon name="globe-1" className="w-3.5 h-3.5 workspace-muted absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="url"
               placeholder="https://yourcompany.com"
               value={companyWebsiteUrl}
               onChange={(e) => setCompanyWebsiteUrl(e.target.value)}
-              className="w-full bg-zinc-50 border border-zinc-200 rounded-[3px] py-1.5 pl-8 pr-3 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 font-normal"
+              className="w-full workspace-canvas rounded-lg py-1.5 pl-8 pr-3 text-sm workspace-ink focus:outline-none font-normal"
             />
           </div>
           <Button
@@ -111,25 +106,25 @@ export function CompanyProfileTab({
             size="sm"
             onClick={onScrapeAndUpdateProfile}
             isLoading={isScrapingProfile || isRagIngesting}
-            leftIcon={<GlobeAltIcon className="w-3.5 h-3.5 text-zinc-700" />}
+            leftIcon={<LineIcon name="globe-1" className="w-3.5 h-3.5 workspace-text" />}
           >
             Scrape & Sync RAG
           </Button>
         </div>
         {scrapeProfileNotice && (
-          <div className="p-2 rounded bg-blue-50/70 border border-blue-100 text-[11px] text-blue-800 flex items-center gap-1.5">
-            <Check className="w-3 h-3 text-blue-600 shrink-0" />
+          <div className="p-2 rounded workspace-canvas text-sm workspace-text flex items-center gap-1.5">
+            <LineIcon name="check" className="w-3 h-3 workspace-text shrink-0" />
             <span>{scrapeProfileNotice}</span>
           </div>
         )}
       </div>
 
       {/* Company Profile Form */}
-      <div className="p-6 rounded-md bg-white border border-zinc-200/80 shadow-xs space-y-4">
+      <div className="p-6 rounded-md workspace-paper space-y-4">
         <form onSubmit={onSaveProfile} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-normal tracking-tight text-zinc-700 mb-1.5">
+              <label className="block text-sm font-normal tracking-tight workspace-text mb-1.5">
                 Company Name <span className="text-rose-500">*</span>
               </label>
               <input
@@ -137,43 +132,30 @@ export function CompanyProfileTab({
                 required
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
-                className="w-full bg-white border border-zinc-200 rounded-[3px] p-2.5 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 transition-all font-normal tracking-tight"
+                className="w-full workspace-paper rounded-lg p-2.5 text-sm workspace-ink focus:outline-none transition-all font-normal tracking-tight"
               />
             </div>
             <div>
-              <label className="block text-xs font-normal tracking-tight text-zinc-700 mb-1.5">
-                Industry / Category <span className="text-rose-500">*</span>
+              <label className="block text-sm font-normal tracking-tight workspace-text mb-1.5">
+                Industry <span className="text-rose-500">*</span>
               </label>
               <div className="space-y-1.5">
-                <select
-                  value={industry}
-                  onChange={(e) => setIndustry(e.target.value)}
-                  className="w-full bg-white border border-zinc-200 rounded-[3px] p-2 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 transition-all font-normal tracking-tight cursor-pointer"
-                >
-                  {SMB_INDUSTRY_CATEGORIES.map((catGroup) => (
-                    <optgroup key={catGroup.group} label={catGroup.group}>
-                      {catGroup.options.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </optgroup>
-                  ))}
-                  <option value="Custom">Custom Niche...</option>
-                </select>
+                <ChoiceMenu label="Industry" value={industry} onChange={setIndustry}
+                  className="w-full"
+                  options={[...SMB_INDUSTRY_CATEGORIES.flatMap(({ group, options }) => options.map((value) => ({ group, value }))), { value: "Custom", label: "Custom niche" }]} />
                 <input
                   type="text"
-                  placeholder="Or refine custom industry / niche..."
+                  placeholder="Or refine custom industry..."
                   value={industry}
                   onChange={(e) => setIndustry(e.target.value)}
-                  className="w-full bg-white border border-zinc-200 rounded-[3px] py-1.5 px-2.5 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 transition-all font-normal tracking-tight"
+                  className="w-full workspace-paper rounded-lg py-1.5 px-2.5 text-sm workspace-ink focus:outline-none transition-all font-normal tracking-tight"
                 />
               </div>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-normal tracking-tight text-zinc-700 mb-1.5">
+            <label className="block text-sm font-normal tracking-tight workspace-text mb-1.5">
               Core Value Proposition & Outcome <span className="text-rose-500">*</span>
             </label>
             <textarea
@@ -181,60 +163,60 @@ export function CompanyProfileTab({
               required
               value={valueProposition}
               onChange={(e) => setValueProposition(e.target.value)}
-              className="w-full bg-white border border-zinc-200 rounded-[3px] p-2.5 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 transition-all font-normal tracking-tight leading-relaxed"
+              className="w-full workspace-paper rounded-lg p-2.5 text-sm workspace-ink focus:outline-none transition-all font-normal tracking-tight leading-relaxed"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-normal tracking-tight text-zinc-700 mb-1.5">
-              Product / Service Description
+            <label className="block text-sm font-normal tracking-tight workspace-text mb-1.5">
+              What you offer
             </label>
             <textarea
               rows={2}
               value={productDescription}
               onChange={(e) => setProductDescription(e.target.value)}
-              className="w-full bg-white border border-zinc-200 rounded-[3px] p-2.5 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 transition-all font-normal tracking-tight leading-relaxed"
+              className="w-full workspace-paper rounded-lg p-2.5 text-sm workspace-ink focus:outline-none transition-all font-normal tracking-tight leading-relaxed"
             />
           </div>
 
           {/* Territory & Target Audience - Key RAG Inputs */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-3.5 rounded bg-zinc-50/70 border border-zinc-200/60">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-3.5 rounded workspace-canvas">
             <div>
-              <label className="block text-xs font-medium tracking-tight text-zinc-800 mb-1">
-                Target Location / Territory <span className="text-rose-500">*</span>
+              <label className="block text-sm font-medium tracking-tight workspace-ink mb-1">
+                Target region <span className="text-rose-500">*</span>
               </label>
               <div className="relative">
-                <MapPin className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <LineIcon name="map-marker-1" className="w-3.5 h-3.5 workspace-muted absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   required
                   placeholder="e.g. London, UK or Berlin, Germany or Austin, TX or India"
                   value={region}
                   onChange={(e) => setRegion(e.target.value)}
-                  className="w-full bg-white border border-zinc-200 rounded-[3px] py-2 pl-8 pr-2.5 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 font-normal"
+                  className="w-full workspace-paper rounded-lg py-2 pl-8 pr-2.5 text-sm workspace-ink focus:outline-none font-normal"
                 />
               </div>
-              <p className="text-[10px] text-zinc-500 mt-1">
+              <p className="text-sm workspace-muted mt-1">
                 All generated leads will be strictly located in this territory.
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-medium tracking-tight text-zinc-800 mb-1">
+              <label className="block text-sm font-medium tracking-tight workspace-ink mb-1">
                 Target Decision-Makers & Audience <span className="text-rose-500">*</span>
               </label>
               <div className="relative">
-                <User className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <LineIcon name="target-user" className="w-3.5 h-3.5 workspace-muted absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   required
                   placeholder="e.g. Founders, VP of Sales, CTOs, Agency Owners"
                   value={targetAudience}
                   onChange={(e) => setTargetAudience(e.target.value)}
-                  className="w-full bg-white border border-zinc-200 rounded-[3px] py-2 pl-8 pr-2.5 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 font-normal"
+                  className="w-full workspace-paper rounded-lg py-2 pl-8 pr-2.5 text-sm workspace-ink focus:outline-none font-normal"
                 />
               </div>
-              <p className="text-[10px] text-zinc-500 mt-1">
+              <p className="text-sm workspace-muted mt-1">
                 Contact names and job titles will strictly target this persona.
               </p>
             </div>
@@ -242,47 +224,38 @@ export function CompanyProfileTab({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-normal tracking-tight text-zinc-700 mb-1.5">
-                Target Business Scale / Customer Profile
+              <label className="block text-sm font-normal tracking-tight workspace-text mb-1.5">
+                Target company size
               </label>
               <div className="space-y-1.5">
-                <select
-                  value={typicalCustomer}
-                  onChange={(e) => setTypicalCustomer(e.target.value)}
-                  className="w-full bg-white border border-zinc-200 rounded-[3px] p-2 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 transition-all font-normal tracking-tight cursor-pointer"
-                >
-                  {SMB_COMPANY_SCALE_OPTIONS.map((scale) => (
-                    <option key={scale} value={scale}>
-                      {scale}
-                    </option>
-                  ))}
-                  <option value="Custom">Custom Scale...</option>
-                </select>
+                <ChoiceMenu label="Company size" value={typicalCustomer} onChange={setTypicalCustomer}
+                  className="w-full"
+                  options={[...SMB_COMPANY_SCALE_OPTIONS.map((value) => ({ value })), { value: "Custom", label: "Custom scale" }]} />
                 <input
                   type="text"
                   placeholder="Or describe target customer size..."
                   value={typicalCustomer}
                   onChange={(e) => setTypicalCustomer(e.target.value)}
-                  className="w-full bg-white border border-zinc-200 rounded-[3px] py-1.5 px-2.5 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 transition-all font-normal tracking-tight"
+                  className="w-full workspace-paper rounded-lg py-1.5 px-2.5 text-sm workspace-ink focus:outline-none transition-all font-normal tracking-tight"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-normal tracking-tight text-zinc-700 mb-1.5">
+              <label className="block text-sm font-normal tracking-tight workspace-text mb-1.5">
                 Typical Deal Size ($)
               </label>
               <input
                 type="text"
                 value={typicalDealSize}
                 onChange={(e) => setTypicalDealSize(e.target.value)}
-                className="w-full bg-white border border-zinc-200 rounded-[3px] p-2.5 text-xs text-zinc-900 focus:outline-none focus:border-zinc-950 transition-all font-normal tracking-tight"
+                className="w-full workspace-paper rounded-lg p-2.5 text-sm workspace-ink focus:outline-none transition-all font-normal tracking-tight"
               />
             </div>
           </div>
 
-          <div className="pt-3 border-t border-zinc-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span className="text-[11px] text-zinc-500">
-              Territory: <strong className="text-zinc-800">{region}</strong>
+          <div className="pt-3 border-t workspace-rule flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span className="text-sm workspace-muted">
+              Territory: <strong className="workspace-ink">{region}</strong>
             </span>
 
             <div className="flex items-center gap-2">
@@ -301,7 +274,7 @@ export function CompanyProfileTab({
                 size="sm"
                 onClick={onSaveAndDiscoverLeads}
                 isLoading={isProfileLoading || isIcpGenerating}
-                rightIcon={<ArrowRightIcon className="w-3.5 h-3.5" />}
+                rightIcon={<LineIcon name="arrow-right" className="w-3.5 h-3.5" />}
               >
                 Save & Discover Territory Leads
               </Button>
