@@ -156,13 +156,12 @@ test('research runs the public crawler and extracts evidence before publishing',
   assert.equal(leads[0].contactEmail, null);
 });
 
-test('Gemini quota failure falls back to OpenAI web search and uses the same crawler gate', async () => {
+test('OpenAI preference uses web search and the same crawler gate', async () => {
   const { createLeadDiscovery } = require('../src/services/leadDiscovery');
   const discover = createLeadDiscovery({
-    env: { GEMINI_API_KEY: 'fixture-gemini', OPENAI_API_KEY: 'fixture-openai' },
-    searchWithGemini: async () => {
-      throw Object.assign(new Error('Quota exhausted'), { code: 'RESEARCH_QUOTA_EXCEEDED' });
-    },
+    env: { GEMINI_API_KEY: 'fixture-gemini', OPENAI_API_KEY: 'fixture-openai', LEAD_DISCOVERY_PROVIDER: 'openai' },
+    budget: { run: (fn) => fn() },
+    searchWithGemini: async () => assert.fail('Only the chosen provider should run'),
     fetchResponse: async (url, options) => {
       assert.equal(url, 'https://api.openai.com/v1/responses');
       assert.equal(options.headers.Authorization, 'Bearer fixture-openai');
@@ -204,11 +203,12 @@ test('discovery skips missing keys, respects provider order and stops on a valid
   const order = [];
   const both = createLeadDiscovery({
     env: { GEMINI_API_KEY: 'fixture', OPENAI_API_KEY: 'fixture', LEAD_DISCOVERY_PROVIDER: 'openai' },
+    budget: { run: (fn) => fn() },
     searchWithGemini: async () => { order.push('gemini'); return { data: [] }; },
     fetchResponse: async () => { order.push('openai'); return new Response(null, { status: 503 }); },
   });
-  assert.equal((await both(request)).provider, 'gemini');
-  assert.deepEqual(order, ['openai', 'gemini']);
+  await assert.rejects(both(request), { code: 'RESEARCH_UNAVAILABLE' });
+  assert.deepEqual(order, ['openai']);
 
   const geminiFirst = createLeadDiscovery({
     env: { GEMINI_API_KEY: 'fixture', OPENAI_API_KEY: 'fixture' },
@@ -221,12 +221,87 @@ test('discovery skips missing keys, respects provider order and stops on a valid
 test('OpenAI-only setup surfaces quota errors and requires a completed web search', async () => {
   const { createLeadDiscovery } = require('../src/services/leadDiscovery');
   const env = { OPENAI_API_KEY: 'fixture' };
+  const budget = { run: (fn) => fn() };
   const request = { prompt: 'Find candidates', system: 'Return JSON' };
-  await assert.rejects(createLeadDiscovery({ env, fetchResponse: async () => new Response(null, { status: 429 }) })(request), {
+  await assert.rejects(createLeadDiscovery({ env, budget, fetchResponse: async () => new Response(null, { status: 429 }) })(request), {
     code: 'RESEARCH_QUOTA_EXCEEDED', statusCode: 429,
   });
   await assert.rejects(createLeadDiscovery({
-    env, fetchResponse: async () => Response.json({ status: 'completed', output: [] }),
+    env, budget, fetchResponse: async () => Response.json({ status: 'completed', output: [] }),
   })(request), { code: 'RESEARCH_RESPONSE_INVALID' });
   await assert.rejects(createLeadDiscovery({ env: {} })(request), { code: 'RESEARCH_UNAVAILABLE' });
+});
+
+test('normalized evidence ranks a genuine company while excluding the workspace domain before crawling', async () => {
+  const self = { ...candidate, websiteLink: 'https://sales.workspace-example.com/' };
+  const actual = { ...candidate, companyName: 'SampleCompany Pvt Ltd', industryQuote: '“LOGISTICS   services for regional carriers”' };
+  const crawled = [];
+  let calls = 0;
+  let cachedResult;
+  const agent = createResearchAgent({
+    discover: async () => { calls++; return { data: [self, actual], provider: 'gemini' }; },
+    cache: async (_key, _ttl, load) => {
+      if (cachedResult) return { value: cachedResult, cacheHit: true };
+      cachedResult = await load();
+      return { value: cachedResult, cacheHit: false };
+    },
+    crawl: async (url) => {
+      crawled.push(url);
+      return { page: { ...page, hqLocation: 'Mumbai, Maharashtra, IN' } };
+    },
+    save: async (_workspace, _icp, rows) => rows,
+    log: async () => {},
+  });
+  const spec = { ...input, businessProfile: { region: 'India', websiteUrl: 'https://www.workspace-example.com/', industry: 'Logistics' } };
+  const first = await agent.conductResearch(spec);
+  const second = await agent.conductResearch(spec);
+  assert.equal(calls, 1);
+  assert.deepEqual(crawled, [actual.websiteLink, actual.websiteLink]);
+  assert.equal(first.research.rejected.self_domain, 1);
+  assert.equal(second.research.cache_hit, true);
+  assert.equal(second.research.requests_used, 0);
+  assert.ok(first.leads[0].fitScore >= 50 && first.leads[0].fitScore <= 100);
+  assert.ok(first.leads[0].fitReasons.length > 0);
+});
+
+test('public discovery verifies imported domains without using the AI provider', async () => {
+  const { createResearchAgent } = require('../src/services/researchAgent');
+  const visited = [];
+  const agent = createResearchAgent({
+    publicDiscovery: true,
+    discover: async () => assert.fail('Public discovery must not call the AI provider'),
+    loadSegments: async () => ({
+      segments: [{ name: 'India logistics', industry: 'Transport & Logistics', region: 'India' }],
+      exclusions: ['wareiq.com', 'golorry.com', 'shipyaari.com', 'shiprocket.in'],
+    }),
+    crawl: async (url) => {
+      visited.push(url);
+      return { page: { ...page, companyName: 'iThink Logistics', url, rootDomain: 'ithinklogistics.com',
+        hqLocation: 'Mumbai, Maharashtra, India',
+        sections: [{ url, cleanText: 'We provide logistics and shipping services across India.' }] } };
+    },
+    save: async (_workspace, _icp, leads) => leads,
+    log: async () => {},
+  });
+  const { leads, research } = await agent.conductResearch({
+    ...input, businessProfile: { region: 'India' },
+  });
+  assert.deepEqual(visited, ['https://www.ithinklogistics.com/']);
+  assert.equal(research.requests_used, 0);
+  assert.equal(leads[0].evidence.discovery.url, 'https://www.ithinklogistics.com/about');
+  assert.equal(leads[0].evidence.industry.url, visited[0]);
+});
+
+test('public catalog discovers SaaS and financial technology companies without mixing in unrelated sectors', () => {
+  const { discoverPublicProspects } = require('../src/services/publicDiscovery');
+  const result = discoverPublicProspects([
+    { industry: 'B2B SaaS' },
+    { industry: 'Financial Technology' },
+  ], ['zoho.com']);
+  assert.deepEqual(result.data.map(({ companyName, segment }) => [companyName, segment]), [
+    ['SuprSend', 0],
+    ['Razorpay', 1],
+    ['Cashfree Payments', 1],
+  ]);
+  assert.ok(result.data.every(({ sourceUrl }) => sourceUrl.startsWith('https://')));
 });

@@ -9,7 +9,9 @@
     "db:push": "drizzle-kit push",
     "db:generate": "drizzle-kit generate",
     "crawler:migrate": "node src/crawler/migrate.js",
-    "test": "node --test tests/researchVerification.test.js tests/crawlerFixtures.test.js tests/leadScoring.test.js"
+    "test": "node --test tests/researchVerification.test.js tests/crawlerFixtures.test.js tests/leadScoring.test.js tests/llmBudget.test.js tests/manualIntake.test.js",
+    "research:dry": "node --test tests/researchVerification.test.js tests/llmBudget.test.js",
+    "test:live": "node tests/researchLive.js"
   },
   "keywords": [],
   "author": "",
