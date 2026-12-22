@@ -9,7 +9,7 @@
     "db:push": "drizzle-kit push",
     "db:generate": "drizzle-kit generate",
     "crawler:migrate": "node src/crawler/migrate.js",
-    "test": "node --test tests/researchVerification.test.js tests/crawlerFixtures.test.js tests/leadScoring.test.js tests/llmBudget.test.js tests/manualIntake.test.js",
+    "test": "node --test tests/researchVerification.test.js tests/crawlerFixtures.test.js tests/leadScoring.test.js tests/llmBudget.test.js tests/manualIntake.test.js tests/opportunities.test.js tests/assistant.test.js",
     "research:dry": "node --test tests/researchVerification.test.js tests/llmBudget.test.js",
     "test:live": "node tests/researchLive.js"
   },
@@ -37,6 +37,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "drizzle-kit": "^0.31.10"
   }
 }

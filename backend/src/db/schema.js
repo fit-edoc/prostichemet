@@ -233,7 +233,17 @@ const leadFeedback = pgTable('lead_feedback', {
   check('lead_feedback_outcome_check', sql`${table.action} IN ('opened', 'contacted', 'replied', 'won', 'lost', 'bad_fit')`),
 ]);
 
+const rawOpportunities = pgTable('raw_opportunities', {
+  id: serial('id').primaryKey(),
+  workspaceId: integer('workspace_id').references(() => workspaces.id, { onDelete: 'cascade' }).notNull(),
+  source: text('source').notNull(),
+  contentHash: text('content_hash').notNull(),
+  payload: jsonb('payload').notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+}, (table) => [uniqueIndex('opportunity_content_unique').on(table.workspaceId, table.contentHash)]);
+
 module.exports = {
+  rawOpportunities,
   llmUsage,
   llmCache,
   leadFeedback,

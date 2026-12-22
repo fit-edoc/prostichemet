@@ -13,11 +13,16 @@ const intakeSchema = z.object({
   icpId: z.number().int().positive(),
   text: z.string().max(2500).optional(),
   csv: z.string().max(20000).optional(),
+  action: z.enum(['check', 'stage', 'browse']).default('check'),
   save: z.boolean().default(false),
   company: rowSchema.shape.company,
   email: rowSchema.shape.email,
   url: rowSchema.shape.url,
-}).refine(({ text, csv }) => Boolean(text?.trim()) !== Boolean(csv?.trim()), 'Provide one post or one CSV.');
+}).refine(({ text, csv, action, save }) => {
+  if (save && action !== 'check') return false;
+  if (action === 'browse') return !text && !csv;
+  return Boolean(text?.trim()) !== Boolean(csv?.trim());
+}, 'Choose a single input and a valid action.');
 
 function parseRows({ text, csv, company, email, url }) {
   if (!csv?.trim()) return [rowSchema.parse({ text: clean(text), company, email, url })];

@@ -164,6 +164,7 @@ app.get('/ready', async (_req, res) => {
         AND to_regclass('ai_runs') IS NOT NULL
         AND to_regclass('llm_usage') IS NOT NULL
         AND to_regclass('llm_cache') IS NOT NULL
+        AND to_regclass('raw_opportunities') IS NOT NULL
         AND to_regclass('crm_manual_content_unique') IS NOT NULL
         AND to_regclass('lead_feedback') IS NOT NULL AS ready
     `;

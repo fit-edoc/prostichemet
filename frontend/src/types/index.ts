@@ -67,7 +67,7 @@ export interface ManualNeed {
 }
 
 export interface ManualIntakeResult {
-  items: Array<{ row: number; status: string; need?: ManualNeed; score?: number; reasons?: string[]; message?: string }>;
+  items: Array<{ row: number; status: string; payload?: { text: string; company: string; url: string; email: string }; need?: ManualNeed; score?: number; reasons?: string[]; message?: string }>;
   usage: { requests_used: number; input_tokens: number; output_tokens: number };
 }
 

@@ -43,6 +43,8 @@ export const icpApi = {
 };
 
 export const researchApi = {
+  chat: (data: { question: string; icpId?: number; history: { question: string; answer: string }[] }) =>
+    apiClient.post<{ answer: string }>('/research/chat', data),
   getUsage: () => apiClient.get<{ used: number; limit: number; remaining: number; tokensToday: number; discoveryMode?: "public" | "ai" }>('/usage'),
   runResearch: (icpId: number, leadCount = 5) =>
     apiClient.post<{
@@ -58,7 +60,7 @@ export const researchApi = {
 export const crmApi = {
   recordFeedback: (leadId: number, action: 'opened' | 'contacted' | 'replied' | 'won' | 'lost' | 'bad_fit') =>
     apiClient.post<{ action: string }>(`/crm/prospect/${leadId}/feedback`, { action }),
-  intake: (data: { icpId: number; text?: string; csv?: string; company?: string; email?: string; url?: string; save: boolean }) =>
+  intake: (data: { icpId: number; action?: "stage" | "browse" | "check"; text?: string; csv?: string; company?: string; email?: string; url?: string; save: boolean }) =>
     apiClient.post<ManualIntakeResult>('/crm/intake', data),
   getAllLeads: () => apiClient.get<ProspectLead[]>('/crm/leads'),
   getLeadsByIcp: (icpId: number) => apiClient.get<ProspectLead[]>(`/crm/icp/${icpId}`),

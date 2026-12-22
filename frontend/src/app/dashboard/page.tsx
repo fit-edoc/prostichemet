@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { AssistantChat } from "../../components/dashboard/AssistantChat";
 import { useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "../../hooks/useRedux";
 import { geist } from "../brandFont";
@@ -519,6 +520,11 @@ export default function DashboardPage() {
           )}
         </main>
       </div>
+
+      {workspace && token && !emailDrawerOpen && (
+        <AssistantChat key={workspace.id + ":" + researchIcp?.id} icp={researchIcp}
+          remaining={researchUsage?.remaining} refreshUsage={refreshUsage} />
+      )}
 
       {/* 3. Sliding Email Generation Drawer */}
       <ColdEmailDrawer

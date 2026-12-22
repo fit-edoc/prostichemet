@@ -29,7 +29,8 @@ const client = connectionString
 
 const db = drizzle(client);
 
-async function initDatabase() {
+const defaultConnection = client;
+async function initDatabase(client = defaultConnection) {
   try {
     await client`
       CREATE TABLE IF NOT EXISTS users (
@@ -178,6 +179,7 @@ async function initDatabase() {
     await client.begin(async (tx) => {
       await tx`SELECT pg_advisory_xact_lock(738243)`;
       await tx.unsafe(readFileSync(join(__dirname, 'migrations/0003_manual_intake.sql'), 'utf8'));
+      await tx.unsafe(readFileSync(join(__dirname, 'migrations/0004_opportunities.sql'), 'utf8'));
     });
 
     console.log("✅ Database tables verified and initialized successfully.");
