@@ -111,47 +111,25 @@ function chunkDomainPage(page, maxChunks = 8) {
   return chunks.slice(0, maxChunks);
 }
 
-function parseRetryDelayMs(err, defaultMs) {
-  const msg = err?.message || '';
-  const m = msg.match(/"retryDelay"\s*:\s*"(\d+)s"|retry in (\d+(?:\.\d+)?)s/i);
-  if (m) {
-    const secs = parseFloat(m[1] || m[2]);
-    if (!Number.isNaN(secs) && secs > 0) {
-      return Math.min(65000, Math.ceil(secs * 1000) + 1500);
-    }
-  }
-  return defaultMs;
-}
-
-async function callGeminiEmbedBatch(texts, taskType = 'RETRIEVAL_DOCUMENT', attempt = 1) {
+async function callGeminiEmbedBatch(texts, taskType = 'RETRIEVAL_DOCUMENT') {
   if (!llmProvider.ai) {
     throw new Error('GEMINI_API_KEY is required for Gemini embeddings');
   }
   if (!Array.isArray(texts) || texts.length === 0) return [];
 
-  try {
-    const res = await llmProvider.ai.models.embedContent({
-      model: EMBEDDING_MODEL,
-      contents: texts,
-      config: {
-        outputDimensionality: EMBEDDING_DIMENSIONS,
-        taskType,
-      },
-    });
-    const list = (res.embeddings || []).map((e) => e?.values);
-    if (list.length !== texts.length || list.some((v) => !Array.isArray(v) || v.length !== EMBEDDING_DIMENSIONS)) {
-      throw new Error(`Unexpected batch embedding response: got ${list.length}/${texts.length}`);
-    }
-    return list;
-  } catch (err) {
-    const msg = err?.message || '';
-    if (attempt < 6 && (msg.includes('429') || msg.includes('503') || msg.includes('RESOURCE_EXHAUSTED'))) {
-      const waitMs = parseRetryDelayMs(err, 1500 * Math.pow(2, attempt - 1));
-      await new Promise((r) => setTimeout(r, waitMs));
-      return callGeminiEmbedBatch(texts, taskType, attempt + 1);
-    }
-    throw err;
+  const res = await llmProvider.ai.models.embedContent({
+    model: EMBEDDING_MODEL,
+    contents: texts,
+    config: {
+      outputDimensionality: EMBEDDING_DIMENSIONS,
+      taskType,
+    },
+  });
+  const list = (res.embeddings || []).map((e) => e?.values);
+  if (list.length !== texts.length || list.some((v) => !Array.isArray(v) || v.length !== EMBEDDING_DIMENSIONS)) {
+    throw new Error(`Unexpected batch embedding response: got ${list.length}/${texts.length}`);
   }
+  return list;
 }
 
 async function callGeminiEmbed(text, taskType = 'RETRIEVAL_DOCUMENT') {

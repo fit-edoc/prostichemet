@@ -25,7 +25,7 @@ function parseRawJson(rawText) {
   return JSON.parse(txt);
 }
 
-async function callGeminiScorerOnce({ prompt, system, maxOutputTokens = 512, attempt = 1 }) {
+async function callGeminiScorerOnce({ prompt, system, maxOutputTokens = 512 }) {
   if (!llmProvider.ai) {
     throw new Error('GEMINI_API_KEY is required for ICP scoring');
   }
@@ -69,14 +69,7 @@ async function callGeminiScorerOnce({ prompt, system, maxOutputTokens = 512, att
     };
   } catch (err) {
     const msg = err?.message || '';
-    if (attempt < 6 && (msg.includes('429') || msg.includes('503') || msg.includes('UNAVAILABLE') || msg.includes('RESOURCE_EXHAUSTED'))) {
-      const m = msg.match(/"retryDelay"\s*:\s*"(\d+)s"|retry in (\d+(?:\.\d+)?)s/i);
-      const waitMs = m
-        ? Math.min(65000, Math.ceil(parseFloat(m[1] || m[2]) * 1000) + 1500)
-        : 1500 * Math.pow(2, attempt - 1);
-      await new Promise((r) => setTimeout(r, waitMs));
-      return callGeminiScorerOnce({ prompt, system, maxOutputTokens, attempt: attempt + 1 });
-    }
+    if (require('../services/llmBudget').isQuotaError(err)) throw err;
     return { rawObj: null, modelUsed: FALLBACK_LLM_MODEL, tokensUsed: null, parseError: msg };
   }
 }

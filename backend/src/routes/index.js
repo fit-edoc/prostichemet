@@ -1,5 +1,18 @@
 const express = require('express');
 const router = express.Router();
+const { requireAuth } = require('../middleware/auth');
+const { guard } = require('../services/llmBudget');
+const { usesPublicDiscovery } = require('../services/publicDiscovery');
+const { successResponse } = require('../utils/response');
+
+router.get('/usage', requireAuth, async (_req, res, next) => {
+  try {
+    res.set('Cache-Control', 'no-store');
+    return successResponse(res, { ...await guard.usage(), discoveryMode: usesPublicDiscovery() ? 'public' : 'ai' });
+  } catch (error) {
+    next(error);
+  }
+});
 
 const authRoutes = require('./auth');
 const workspaceRoutes = require('./workspaces');

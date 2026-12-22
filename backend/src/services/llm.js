@@ -1,9 +1,21 @@
 const { GoogleGenAI } = require('@google/genai');
+const { call, isQuotaError } = require('./llmBudget');
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
 
 class LLMProvider {
   constructor() {
-    this.ai = process.env.GEMINI_API_KEY ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY }) : null;
+    const sdk = process.env.GEMINI_API_KEY ? new GoogleGenAI({
+      apiKey: process.env.GEMINI_API_KEY,
+      httpOptions: { retryOptions: { attempts: 1 } },
+    }) : null;
+    this.ai = sdk && { models: {
+      generateContent: (request) => call(() => sdk.models.generateContent(request), {
+        provider: 'gemini', input: [request.config?.systemInstruction, request.contents],
+      }),
+      embedContent: (request) => call(() => sdk.models.embedContent(request), {
+        provider: 'gemini', input: request.contents,
+      }),
+    } };
   }
 
   /**
@@ -32,13 +44,14 @@ class LLMProvider {
   }
 
   /**
-   * Generates structured response using Gemini 2.5 Flash, with optional real-time Google Search Grounding
+   * Generates structured responses using the configured Gemini model.
    */
-  async generateGrounded({ prompt, system }) {
-    return this.generate({ prompt, system, useSearch: true, includeGrounding: true });
+  async generateGrounded({ prompt, system, maxOutputTokens = 1500 }) {
+    return this.generate({ prompt, system, useSearch: true, includeGrounding: true, maxOutputTokens });
   }
 
-  async generate({ prompt, system, useSearch = false, includeGrounding = false }) {
+  async generate({ prompt, system, useSearch = false, includeGrounding = false, maxOutputTokens, strict = false }) {
+    if (!this.ai && strict) throw new Error('Gemini is not configured.');
     if (!this.ai && includeGrounding) {
       throw Object.assign(new Error('Gemini discovery is unavailable'), { code: 'RESEARCH_UNAVAILABLE', statusCode: 503 });
     }
@@ -50,6 +63,8 @@ class LLMProvider {
     try {
       const config = {
         temperature: 0.2,
+        abortSignal: AbortSignal.timeout(25_000),
+        ...(maxOutputTokens ? { maxOutputTokens } : {}),
       };
 
       if (system) {
@@ -59,7 +74,7 @@ class LLMProvider {
       if (useSearch) {
         // Enable live Google Search grounding for real SMB business and executive discovery
         config.tools = [{ googleSearch: {} }];
-        if (includeGrounding) config.abortSignal = AbortSignal.timeout(20_000);
+        config.thinkingConfig = /^gemini-2\./.test(MODEL) ? { thinkingBudget: 0 } : { thinkingLevel: 'LOW' };
       } else {
         config.responseMimeType = "application/json";
       }
@@ -94,13 +109,10 @@ class LLMProvider {
         sources: chunks.flatMap(({ web }) => web?.uri ? [{ url: web.uri, title: web.title }] : []),
       };
     } catch (error) {
+      if (strict) throw error;
+      if (isQuotaError(error)) throw error;
       console.error("Gemini Generation Error:", error.message);
       if (includeGrounding) {
-        if (Number(error.status) === 429) {
-          throw Object.assign(new Error('Gemini discovery quota was exceeded. Try again when quota is available.', { cause: error }), {
-            code: 'RESEARCH_QUOTA_EXCEEDED', statusCode: 429,
-          });
-        }
         throw Object.assign(new Error('Gemini discovery failed', { cause: error }), {
           code: error instanceof SyntaxError ? 'RESEARCH_RESPONSE_INVALID' : 'RESEARCH_UNAVAILABLE',
           statusCode: error instanceof SyntaxError ? 502 : 503,
@@ -109,87 +121,6 @@ class LLMProvider {
       // Preserve fallback behavior for ICP and other generation callers.
       return null;
     }
-  }
-
-  /**
-   * Generates an ICP using Retrieval-Augmented Generation.
-   */
-  async generateICPWithRAG(businessProfile, contextDocs = []) {
-    console.log('[LLMProvider] Generating ICP with RAG for:', businessProfile.companyName);
-
-    const contextStr = contextDocs.length > 0
-      ? contextDocs.map(d => `[${d.title || 'Market Context'}]\n${d.content}`).join('\n\n')
-      : 'Standard B2B Sales & GTM Outbound Best Practices.';
-
-    const prompt = `
-      Based on the following business profile and retrieved market context, generate a detailed, hyper-targeted Ideal Customer Profile (ICP).
-
-      [Business Profile]
-      Company Name: ${businessProfile.companyName}
-      Industry: ${businessProfile.industry || 'B2B'}
-      Value Proposition: ${businessProfile.valueProposition}
-      Product Description: ${businessProfile.productDescription || ''}
-      Target Audience / Ideal Persona: ${businessProfile.targetAudience || 'Decision Makers'}
-      Target Territory / Geographic Region: ${businessProfile.region || 'Global'}
-      Typical Deal Size: ${businessProfile.typicalDealSize || ''}
-
-      [Retrieved Market/Industry Context & Frameworks]
-      ${contextStr}
-
-      Instructions:
-      - The ICP title, targetRoles, and targetIndustries must reflect the target audience: "${businessProfile.targetAudience || 'Decision Makers'}"
-      - Pain points should directly tie to the solution provided in the value proposition.
-
-      Respond STRICTLY in the following JSON format:
-      {
-        "title": "Clear target persona title (e.g. ${businessProfile.targetAudience || 'VP of Sales & Growth'})",
-        "targetIndustries": ["Industry Vertical 1", "Industry Vertical 2", "Industry Vertical 3"],
-        "targetRoles": ["Exact Job Title 1", "Exact Job Title 2", "Exact Job Title 3"],
-        "companySize": ["e.g. 10-50 employees", "e.g. 50-200 employees"],
-        "painPoints": [
-          "Specific pain point 1 that this product eliminates",
-          "Specific pain point 2 (operational bottleneck or CAC issue)",
-          "Specific pain point 3 (outbound conversion or pipeline friction)"
-        ]
-      }
-    `;
-
-    const generated = await this.generate({
-      prompt,
-      system: "You are a master B2B Go-To-Market strategist. Produce laser-focused, realistic ICP definitions grounded in market facts.",
-    });
-
-    if (generated && generated.title) {
-      return generated;
-    }
-
-    return this._dynamicIcpFallback(businessProfile);
-  }
-
-  _dynamicIcpFallback(businessProfile) {
-    const audience = businessProfile.targetAudience || "Founders & VP of Sales";
-    const industry = businessProfile.industry || "B2B Tech & Services";
-    const region = businessProfile.region || "Global & North America";
-
-    return {
-      title: audience.split(',')[0].trim() || "Head of Growth & Operations",
-      targetIndustries: [
-        industry,
-        `${industry} Scaleups`,
-        "High-Growth Companies"
-      ],
-      targetRoles: [
-        audience.split(',')[0]?.trim() || "VP of Sales",
-        audience.split(',')[1]?.trim() || "Head of Revenue",
-        "Founder & CEO"
-      ],
-      companySize: ["10-50 employees", "50-250 employees"],
-      painPoints: [
-        `High customer acquisition costs and friction finding qualified buyers in ${region}`,
-        "Manual prospecting wastes 15+ hours per week per rep instead of closing revenue",
-        "Low response rates due to generic cold outreach without verified real-time trigger evidence"
-      ]
-    };
   }
 
   _mockResponse() {
