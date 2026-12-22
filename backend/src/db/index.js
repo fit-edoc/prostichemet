@@ -1,4 +1,6 @@
 const { drizzle } = require('drizzle-orm/postgres-js');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
 const postgres = require('postgres');
 require('dotenv').config();
 
@@ -171,6 +173,12 @@ async function initDatabase() {
         created_at TIMESTAMP DEFAULT NOW() NOT NULL
       );
     `;
+
+    await client.unsafe(readFileSync(join(__dirname, 'migrations/0002_research_budget.sql'), 'utf8').replace(/^\uFEFF/, ''));
+    await client.begin(async (tx) => {
+      await tx`SELECT pg_advisory_xact_lock(738243)`;
+      await tx.unsafe(readFileSync(join(__dirname, 'migrations/0003_manual_intake.sql'), 'utf8'));
+    });
 
     console.log("✅ Database tables verified and initialized successfully.");
   } catch (error) {

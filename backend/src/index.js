@@ -161,7 +161,11 @@ app.get('/ready', async (_req, res) => {
         AND to_regclass('workspaces') IS NOT NULL
         AND to_regclass('workspace_members') IS NOT NULL
         AND to_regclass('crm_prospects') IS NOT NULL
-        AND to_regclass('ai_runs') IS NOT NULL AS ready
+        AND to_regclass('ai_runs') IS NOT NULL
+        AND to_regclass('llm_usage') IS NOT NULL
+        AND to_regclass('llm_cache') IS NOT NULL
+        AND to_regclass('crm_manual_content_unique') IS NOT NULL
+        AND to_regclass('lead_feedback') IS NOT NULL AS ready
     `;
     if (state.ready) return successResponse(res, { status: 'ready' });
   } catch (error) {

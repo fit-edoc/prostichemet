@@ -1,4 +1,4 @@
-const { pgTable, serial, text, timestamp, integer, jsonb, doublePrecision, boolean, real, index, uniqueIndex } = require('drizzle-orm/pg-core');
+const { pgTable, serial, text, timestamp, integer, date, bigint, primaryKey, check, jsonb, doublePrecision, boolean, real, index, uniqueIndex } = require('drizzle-orm/pg-core');
 const { sql } = require('drizzle-orm');
 
 // 1. Users Table
@@ -16,6 +16,7 @@ const users = pgTable('users', {
 const workspaces = pgTable('workspaces', {
   id: serial('id').primaryKey(),
   name: text('name').notNull(),
+  icpSegments: jsonb('icp_segments'),
   ownerId: integer('owner_id').references(() => users.id),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
@@ -41,6 +42,8 @@ const businessProfiles = pgTable('business_profiles', {
   targetAudience: text('target_audience'),
   typicalCustomer: text('typical_customer'),
   typicalDealSize: text('typical_deal_size'),
+  websiteUrl: text('website_url'),
+  siteSummary: text('site_summary'),
   region: text('region'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
@@ -91,6 +94,9 @@ const crmProspects = pgTable('crm_prospects', {
   evidence: jsonb('evidence'), // Quotes, signals, reasons
   signals: jsonb('signals'),   // Growth signals (funding, hiring, tech stack)
   status: text('status').notNull().default('New'), // 'New', 'Contacted', 'Qualified', 'Meeting Booked', 'Replied', 'Unresponsive'
+  fitScore: integer('fit_score'),
+  fitReasons: jsonb('fit_reasons'),
+  segmentKey: text('segment_key'),
   score: integer('score').default(0), // Fit & Intent score (0-100)
   source: text('source').default('gemini'), // 'gemini' | 'openai' | 'scraper'
   domain: text('domain'),
@@ -107,6 +113,9 @@ const crmProspects = pgTable('crm_prospects', {
   uniqueIndex('crm_prospects_workspace_domain_uidx')
     .on(table.workspaceId, table.domain)
     .where(sql`${table.domain} IS NOT NULL`),
+  uniqueIndex('crm_manual_content_unique')
+    .on(table.workspaceId, table.contentHash)
+    .where(sql`${table.source} = 'manual'`),
 ]);
 
 // 8. Generated Cold Outreach Emails Table
@@ -201,7 +210,33 @@ const crawlerRejections = pgTable('crawler_rejections', {
   index('crawler_rejections_workspace_run_idx').on(table.workspaceId, table.runId),
 ]);
 
+const llmUsage = pgTable('llm_usage', {
+  day: date('day').notNull(),
+  provider: text('provider').notNull(),
+  requests: integer('requests').notNull().default(0),
+  inputTokens: bigint('input_tokens', { mode: 'number' }).notNull().default(0),
+  outputTokens: bigint('output_tokens', { mode: 'number' }).notNull().default(0),
+  quotaExhausted: boolean('quota_exhausted').notNull().default(false),
+}, (table) => [primaryKey({ columns: [table.day, table.provider] })]);
+
+const llmCache = pgTable('llm_cache', {
+  key: text('key').primaryKey(),
+  value: jsonb('value').notNull(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+});
+
+const leadFeedback = pgTable('lead_feedback', {
+  leadId: integer('lead_id').notNull().references(() => crmProspects.id, { onDelete: 'cascade' }),
+  action: text('action').notNull(),
+}, (table) => [
+  primaryKey({ columns: [table.leadId, table.action] }),
+  check('lead_feedback_outcome_check', sql`${table.action} IN ('opened', 'contacted', 'replied', 'won', 'lost', 'bad_fit')`),
+]);
+
 module.exports = {
+  llmUsage,
+  llmCache,
+  leadFeedback,
   users,
   workspaces,
   workspaceMembers,
